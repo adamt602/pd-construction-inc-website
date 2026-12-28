@@ -1,0 +1,130 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+/* A modal dialog owns scrolling while it is open. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-body);
+  font: var(--weight-regular) 15px / 1.55 var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--color-ink);
+  font-weight: var(--weight-semibold);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+span,
+a,
+li,
+button {
+  overflow-wrap: break-word;
+}
+
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img,
+video,
+iframe {
+  display: block;
+  max-width: 100%;
+  border: 0;
+}
+
+/* Width and height attributes only reserve space; CSS decides the size. */
+img {
+  height: auto;
+}
+
+a {
+  color: var(--color-tan-text);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-gold);
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  color: var(--color-ink);
+}
+
+::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+::selection {
+  background: #f1e6d2;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-tan-text);
+  outline-offset: 3px;
+}
+
+/* An attribute rule would otherwise lose to any component that sets display. */
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

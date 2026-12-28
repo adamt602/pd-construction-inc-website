@@ -1,0 +1,63 @@
+---
+import type { Project } from '../../types/project';
+import Picture from '../ui/Picture.astro';
+
+interface Props {
+  photos: Project['gallery'];
+}
+
+const FULL_WIDTH = '(min-width: 1440px) 1328px, 100vw';
+const HALF_WIDTH = '(min-width: 1440px) 662px, (min-width: 760px) 50vw, 100vw';
+---
+
+<section class="gallery" aria-label="Gallery">
+  {Astro.props.photos.map(({ image, alt, shape }) => (
+    <div class={shape}>
+      <Picture
+        {image}
+        {alt}
+        sizes={shape === 'wide' ? FULL_WIDTH : HALF_WIDTH}
+        class="cover-image"
+        data-reveal="image"
+      />
+    </div>
+  ))}
+</section>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    align-items: start;
+    padding: 0 var(--gutter) 72px;
+  }
+
+  .gallery > div {
+    overflow: hidden;
+  }
+
+  .standard {
+    aspect-ratio: 4 / 3;
+  }
+
+  .tall {
+    aspect-ratio: 3 / 4;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+  }
+
+  @media (max-width: 760px) {
+    .gallery {
+      grid-template-columns: 1fr;
+      padding-bottom: 62px;
+    }
+
+    .wide {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import { routes } from '../../config/navigation';
+import { serviceAreas } from '../../data/company';
+import Button from '../ui/Button.astro';
+import SplitPanel from '../ui/SplitPanel.astro';
+
+interface Props {
+  /** Adds a link to the contact page. */
+  showContactLink?: boolean;
+}
+---
+
+<SplitPanel eyebrow="Where we build" title="We build close to home, so we stay close to yours.">
+  <p class="text-body">
+    We keep our radius deliberately tight so supervision stays daily and our trade relationships
+    stay local. If your site sits outside these areas, ask — we take select projects on their
+    merits.
+  </p>
+  {Astro.props.showContactLink && (
+    <Button href={routes.contact} arrow>
+      Check Your Address
+    </Button>
+  )}
+  <ul slot="aside">
+    {serviceAreas.map((area) => (
+      <li>{area}</li>
+    ))}
+  </ul>
+</SplitPanel>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  li {
+    padding: 11px 16px;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+</style>

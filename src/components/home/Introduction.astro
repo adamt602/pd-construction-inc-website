@@ -1,0 +1,68 @@
+---
+import { routes } from '../../config/navigation';
+import Button from '../ui/Button.astro';
+import Picture from '../ui/Picture.astro';
+---
+
+<section id="about" aria-label="Introduction" data-rail-section>
+  <div class="text">
+    <h2 class="title-lead">The home you pictured — built exactly the way you pictured it.</h2>
+    <hr class="rule" />
+    <p class="text-lead">
+      Our philosophy begins with a simple commitment: to build the most ambitious version of your
+      vision, and to be personally accountable for it from groundbreaking to move-in day. We want
+      you to feel, walking through the finished space, that you got exactly what you imagined — down
+      to the last detail. Decades of hands-on building experience mean the hard parts of your design
+      become problems we solve, never reasons to compromise.
+    </p>
+    <Button href={routes.about} arrow>
+      Read About the Firm
+    </Button>
+  </div>
+  <div class="media">
+    <Picture
+      image="projects/wasatch-residence/wasatch-04-living-fireplace"
+      alt="Wasatch Residence: double-height living room with a full-height library, linear fireplace and floating oak stair"
+      sizes="(min-width: 900px) 50vw, 100vw"
+      class="cover-image"
+      data-reveal="image"
+    />
+  </div>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 80px;
+    align-items: center;
+    padding: 150px var(--gutter);
+  }
+
+  .text,
+  .media {
+    flex: 1 1 460px;
+    min-width: min(280px, 100%);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .media {
+    overflow: hidden;
+  }
+
+  .media img {
+    height: auto;
+    min-height: 360px;
+  }
+
+  @media (max-width: 760px) {
+    section {
+      padding-bottom: 62px;
+    }
+  }
+</style>

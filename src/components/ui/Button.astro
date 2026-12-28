@@ -1,0 +1,75 @@
+---
+/** Outlined brand button. Renders a link when given `href`, otherwise a button. */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = {
+  /** `light` is for use over photographs. */
+  tone?: 'dark' | 'light';
+  arrow?: boolean;
+  /** Fill the width of the container. */
+  block?: boolean;
+} & (HTMLAttributes<'a'> | HTMLAttributes<'button'>);
+
+const {
+  tone = 'dark',
+  arrow = false,
+  block = false,
+  class: className,
+  ...attributes
+} = Astro.props;
+// One set of attributes serves both elements, so the pair is typed as a link.
+const Tag = ('href' in attributes ? 'a' : 'button') as 'a';
+---
+
+<Tag
+  class:list={['button', tone === 'light' && 'button--light', block && 'button--block', className]}
+  {...(attributes as HTMLAttributes<'a'>)}
+>
+  <slot />
+  {arrow && (
+    <span class="symbol" aria-hidden="true">
+      →
+    </span>
+  )}
+</Tag>
+
+<style>
+  .button {
+    display: inline-flex;
+    gap: 11px;
+    align-items: center;
+    padding: 13px 22px;
+    border: 2px solid var(--color-tan-light);
+    color: var(--color-ink);
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: 0.09em;
+    white-space: nowrap;
+    text-transform: uppercase;
+    transition:
+      background 0.15s,
+      color 0.15s,
+      border-color 0.15s;
+  }
+
+  .button--light {
+    border-color: rgb(255 255 255 / 65%);
+    color: #fff;
+  }
+
+  .button--block {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .button:hover:not(:disabled) {
+    border-color: var(--color-charcoal);
+    background: var(--color-charcoal);
+    color: #fff;
+  }
+
+  .button:disabled {
+    opacity: 0.58;
+    cursor: wait;
+  }
+</style>

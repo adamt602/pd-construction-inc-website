@@ -1,0 +1,48 @@
+---
+import { principles } from '../../data/company';
+import { padIndex } from '../../utils/format';
+---
+
+<ol class="grid">
+  {principles.map(({ title, body }, index) => (
+    <li data-reveal style={`--reveal-delay: ${index * 90}ms`}>
+      <span class="number">{padIndex(index + 1)}</span>
+      <h3>{title}</h3>
+      <hr class="rule rule--short" />
+      <p class="text-body">{body}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 1px;
+    margin-top: 44px;
+    border: 1px solid var(--color-line);
+    background: var(--color-line);
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 44px 32px;
+    background: #fff;
+  }
+
+  li:hover {
+    background: var(--color-surface);
+  }
+
+  .number {
+    color: var(--color-tan-text);
+    font: 13px var(--font-serif);
+  }
+
+  h3 {
+    font-family: var(--font-serif);
+    font-size: 19px;
+  }
+</style>

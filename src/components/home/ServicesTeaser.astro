@@ -1,0 +1,59 @@
+---
+import { routes } from '../../config/navigation';
+import Button from '../ui/Button.astro';
+import Picture from '../ui/Picture.astro';
+---
+
+<div class="teaser">
+  <div class="media">
+    <Picture
+      image="projects/wasatch-residence/wasatch-02-pool-dusk"
+      alt="Wasatch Residence at dusk: living spaces open to the pool deck"
+      sizes="(min-width: 900px) 55vw, 100vw"
+      class="cover-image"
+      data-reveal="image"
+    />
+  </div>
+  <div class="text">
+    <h3 class="title-sub">One Team, Responsible for Everything — Start to Finish</h3>
+    <hr class="rule" />
+    <p class="text-body">
+      From the first estimate to the final walkthrough, we carry every trade, deadline, and detail
+      so you don’t have to — one schedule, one budget, and one person who answers for both.
+    </p>
+    <Button href={routes.services} arrow>
+      View All Services
+    </Button>
+  </div>
+</div>
+
+<style>
+  .teaser {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    align-items: stretch;
+    background: #fff;
+  }
+
+  .media {
+    flex: 1 1 460px;
+    min-width: min(280px, 100%);
+    overflow: hidden;
+  }
+
+  .media img {
+    min-height: 320px;
+  }
+
+  .text {
+    display: flex;
+    flex: 1 1 380px;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+    min-width: min(280px, 100%);
+  }
+</style>

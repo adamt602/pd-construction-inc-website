@@ -1,0 +1,122 @@
+---
+/** Expandable list; one item open at a time. Works without scripts through native <details>. */
+interface Props {
+  /** Shared by the group so the browser closes the others. */
+  name: string;
+  items: { title: string; body: string }[];
+  numbered?: boolean;
+}
+
+import { padIndex } from '../../utils/format';
+
+const { name, items, numbered = false } = Astro.props;
+---
+
+<div class:list={['accordion', numbered && 'accordion--numbered']}>
+  {items.map((item, index) => (
+    <details {name} open={index === 0}>
+      <summary>
+        {numbered && <span class="text-index number">{padIndex(index + 1)}</span>}
+        <span class="title">{item.title}</span>
+        <span class="icon" aria-hidden="true">
+          +
+        </span>
+      </summary>
+      <p>{item.body}</p>
+    </details>
+  ))}
+</div>
+
+<style>
+  .accordion {
+    /* Lets the panel animate to its natural height where supported. */
+    interpolate-size: allow-keywords;
+    border-top: 1px solid var(--color-line);
+  }
+
+  details {
+    border-bottom: 1px solid var(--color-line);
+    transition: background 0.3s ease;
+  }
+
+  details[open],
+  summary:hover {
+    background: var(--color-surface);
+  }
+
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      height 0.45s var(--ease-out),
+      opacity 0.35s ease,
+      content-visibility 0.45s allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+
+  summary {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    padding: 20px 18px 20px 0;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .title {
+    flex: 1;
+    color: var(--color-ink);
+    font-size: 15px;
+    font-weight: var(--weight-semibold);
+    line-height: 1.4;
+    transition: color 0.25s ease;
+  }
+
+  .icon {
+    color: var(--color-muted);
+    font-size: 20px;
+    line-height: 1;
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  details[open] .icon {
+    transform: rotate(45deg);
+  }
+
+  details[open] :is(.title, .icon) {
+    color: var(--color-tan-text);
+  }
+
+  p {
+    max-width: 60ch;
+    padding: 0 18px 24px 0;
+    font: 15px / 1.75 var(--font-serif);
+  }
+
+  .accordion--numbered summary {
+    gap: 20px;
+    padding: 22px 18px;
+  }
+
+  .accordion--numbered .title {
+    font-size: clamp(15px, 1.5vw, 18px);
+  }
+
+  .accordion--numbered p {
+    max-width: calc(62ch + 82px);
+    padding: 0 18px 26px 64px;
+  }
+
+  .number {
+    flex: 0 0 26px;
+  }
+</style>

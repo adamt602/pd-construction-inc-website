@@ -1,0 +1,158 @@
+---
+/** Drag-to-compare photographs. Drifts on its own until someone takes hold of it. */
+import Picture from '../ui/Picture.astro';
+
+const sizes = '(min-width: 1440px) 1328px, 100vw';
+---
+
+<div
+  class="frame"
+  role="slider"
+  tabindex="0"
+  aria-label="Compare the before and after photos"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-valuenow="50"
+  data-before-after
+>
+  <Picture
+    image="homepage/letwika-after-finished"
+    alt="The finished Nichols Canyon residence: dark-clad hillside addition, pool, and garden"
+    {sizes}
+    class="backdrop-image"
+    draggable="false"
+  />
+  <Picture
+    image="homepage/letwika-before-construction"
+    alt="The same site mid-construction, with temporary fencing, rough grading, and retaining forms"
+    {sizes}
+    class="backdrop-image before"
+    draggable="false"
+  />
+  <div class="divider">
+    <span class="handle" aria-hidden="true">
+      ◂ ▸
+    </span>
+  </div>
+  <span class="tag tag--before">Before</span>
+  <span class="tag tag--after">After</span>
+</div>
+<p class="caption">
+  <span class="hint">Drag the slider to compare — a</span>
+  <span class="no-hint">A</span> Nichols Canyon hillside residence, mid-construction to complete.
+</p>
+
+<script>
+  import '../../scripts/before-after';
+</script>
+
+<style>
+  .frame {
+    --split: 50%;
+
+    position: relative;
+    aspect-ratio: 16 / 9;
+    min-height: 300px;
+    margin-top: 18px;
+    overflow: hidden;
+    background: #f2efe9;
+    cursor: ew-resize;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .before {
+    clip-path: inset(0 calc(100% - var(--split)) 0 0);
+    filter: grayscale(0.85) contrast(0.95);
+  }
+
+  .divider {
+    position: absolute;
+    inset-block: 0;
+    left: var(--split);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2px;
+    background: var(--color-tan);
+  }
+
+  .handle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    background: var(--color-tan);
+    box-shadow: 0 6px 20px -8px rgb(20 20 20 / 60%);
+    color: var(--color-ink);
+    font-size: 13px;
+    transition:
+      width 0.2s ease,
+      height 0.2s ease;
+  }
+
+  .frame:global(.is-dragging) {
+    cursor: grabbing;
+  }
+
+  .frame:global(.is-dragging) .handle {
+    width: 56px;
+    height: 56px;
+  }
+
+  .tag {
+    position: absolute;
+    top: 18px;
+    z-index: 3;
+    padding: 7px 12px;
+    font-size: 10px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  .tag--before {
+    left: 18px;
+    background: rgb(20 20 20 / 60%);
+    color: #fff;
+  }
+
+  .tag--after {
+    right: 18px;
+    background: var(--color-tan);
+    color: var(--color-ink);
+  }
+
+  .caption {
+    margin-top: 14px;
+    color: var(--color-muted);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .no-hint {
+    display: none;
+  }
+
+  /* On phones the comparison plays by itself, so dragging never fights scrolling. */
+  @media (max-width: 899px) {
+    .frame {
+      aspect-ratio: 4 / 5;
+      min-height: 360px;
+      cursor: auto;
+      touch-action: auto;
+    }
+
+    .handle,
+    .hint {
+      display: none;
+    }
+
+    .no-hint {
+      display: inline;
+    }
+  }
+</style>

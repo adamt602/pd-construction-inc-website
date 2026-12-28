@@ -1,0 +1,180 @@
+---
+import ContactForm from '../components/contact/ContactForm.astro';
+import OfficeMap from '../components/contact/OfficeMap.astro';
+import PageTitle from '../components/sections/PageTitle.astro';
+import ServiceArea from '../components/sections/ServiceArea.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import SplitPanel from '../components/ui/SplitPanel.astro';
+import { site } from '../config/site';
+import { officeHours } from '../data/company';
+import { inquirySteps } from '../data/process';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatPhone, mailHref, padIndex, telHref } from '../utils/format';
+
+const details = [
+  { label: 'Email', value: site.email, href: mailHref(site.email) },
+  { label: 'Office', value: formatPhone(site.phone), href: telHref(site.phone) },
+  { label: 'Service Area', value: site.region },
+  { label: 'Contractor License', value: site.license },
+];
+---
+
+<BaseLayout
+  title="Contact"
+  description="Tell us about your project. An owner of PD Construction Inc. reads every inquiry and responds within one business day."
+>
+  <PageTitle>Contact</PageTitle>
+  <section class="inquiry" aria-label="Contact details and inquiry form">
+    <dl>
+      {details.map(({ label, value, href }) => (
+        <div>
+          <dt class="text-label">{label}</dt>
+          <dd>{href ? <a {href}>{value}</a> : value}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="form">
+      <ContactForm />
+    </div>
+  </section>
+
+  <section class="section" aria-label="What happens next">
+    <SectionHeading
+      eyebrow="After you send"
+      title="What happens next."
+      note="No sales sequence and no automated follow-ups — three steps and a straight answer."
+    />
+    <ol>
+      {inquirySteps.map(({ title, body, when }, index) => (
+        <li>
+          <span class="text-index">{padIndex(index + 1)}</span>
+          <h3 class="title-card">{title}</h3>
+          <hr class="rule rule--short" />
+          <p class="text-body">{body}</p>
+          <span class="when">{when}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section" aria-label="Office and hours">
+    <SplitPanel eyebrow="Office" title="Come by, or we’ll come to the site.">
+      <p class="text-body">
+        Most first conversations happen on site, where the questions that matter are easiest to
+        answer. If you would rather meet at the office, call ahead — the team is usually in the
+        field.
+      </p>
+      <dl class="hours">
+        {officeHours.map(({ day, hours }) => (
+          <div>
+            <dt>{day}</dt>
+            <dd>{hours}</dd>
+          </div>
+        ))}
+      </dl>
+      <OfficeMap slot="aside" />
+    </SplitPanel>
+  </section>
+
+  <section class="section" aria-label="Service area">
+    <ServiceArea />
+  </section>
+</BaseLayout>
+
+<style>
+  .inquiry {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 72px;
+    padding: 80px var(--gutter) 140px;
+  }
+
+  .inquiry dl {
+    display: flex;
+    flex: 1 1 300px;
+    flex-direction: column;
+    gap: 24px;
+    min-width: min(260px, 100%);
+  }
+
+  .inquiry dl > div {
+    padding-top: 14px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .inquiry dd {
+    margin-top: 6px;
+    color: var(--color-ink);
+    font: 15px / 1.55 var(--font-serif);
+  }
+
+  .inquiry dd a {
+    border-bottom: 1px solid var(--color-tan);
+    color: inherit;
+  }
+
+  .form {
+    flex: 1 1 460px;
+    max-width: 560px;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 1px;
+    border: 1px solid var(--color-line);
+    background: var(--color-line);
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 34px 30px 30px;
+    background: #fff;
+  }
+
+  .when {
+    margin-top: 6px;
+    color: var(--color-tan-text);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hours {
+    width: 100%;
+    max-width: 380px;
+    margin-top: 8px;
+    border-top: 1px solid var(--color-line);
+    font-size: 13px;
+  }
+
+  .hours > div {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .hours dt {
+    color: var(--color-ink);
+  }
+
+  .hours dd {
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 760px) {
+    .inquiry {
+      gap: 48px;
+      padding-block: 46px 62px;
+    }
+
+    .inquiry dl,
+    .form {
+      flex-basis: 100%;
+    }
+  }
+</style>

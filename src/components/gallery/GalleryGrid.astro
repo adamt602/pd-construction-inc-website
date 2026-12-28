@@ -1,0 +1,160 @@
+---
+import type { GalleryPhoto } from '../../utils/gallery';
+import Picture from '../ui/Picture.astro';
+
+interface Props {
+  id: string;
+  photos: GalleryPhoto[];
+}
+
+const { id, photos } = Astro.props;
+---
+
+<ul {id} data-gallery>
+  {photos.map(({ image, alt, projectSlug, projectName, inOverview }) => (
+    <li
+      data-category={projectSlug}
+      data-overview={inOverview ? '' : undefined}
+      hidden={!inOverview}
+    >
+      <button type="button" data-lightbox-open data-project={projectName}>
+        {/* "auto" lets the browser use the real cell width, which changes with the filter. */}
+        <Picture
+          {image}
+          {alt}
+          sizes="auto, (min-width: 760px) 50vw, 100vw"
+          class="cover-image"
+          data-reveal="image"
+        />
+        <span class="caption" aria-hidden="true">
+          <span>{projectName}</span>
+          <span class="zoom">View ↗</span>
+        </span>
+      </button>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-flow: dense;
+    gap: 10px;
+    counter-reset: photo;
+  }
+
+  /*
+   * Mosaic that repeats every ten photographs. Counting only visible items keeps
+   * the rhythm intact when the gallery is filtered.
+   */
+  li {
+    grid-column: span 4;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--color-placeholder);
+    counter-increment: photo;
+  }
+
+  li:nth-child(10n + 1 of :not([hidden])),
+  li:nth-child(10n + 2 of :not([hidden])) {
+    grid-column: span 6;
+    aspect-ratio: 4 / 3;
+  }
+
+  li:nth-child(10n + 6 of :not([hidden])),
+  li:nth-child(10n + 9 of :not([hidden])) {
+    grid-column: span 8;
+    aspect-ratio: 3 / 2;
+  }
+
+  li:nth-child(10n of :not([hidden])) {
+    grid-column: span 12;
+    aspect-ratio: 21 / 9;
+  }
+
+  button {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+
+  button:focus-visible {
+    outline-offset: -4px;
+  }
+
+  button::before {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    z-index: 2;
+    color: #fff;
+    content: counter(photo, decimal-leading-zero) / '';
+    font-size: 10px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.16em;
+    text-shadow: 0 1px 12px rgb(0 0 0 / 45%);
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity 0.4s ease,
+      transform 0.5s var(--ease-out);
+  }
+
+  .caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: rgb(20 20 20 / 72%);
+    color: #fff;
+    font-size: 10px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transform: translateY(102%);
+    transition: transform 0.55s var(--ease-out);
+    backdrop-filter: blur(6px);
+  }
+
+  .zoom {
+    color: var(--color-tan-light);
+    font-weight: var(--weight-regular);
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  button:is(:hover, :focus-visible)::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  button:is(:hover, :focus-visible) .caption {
+    transform: none;
+  }
+
+  button:hover img:global(.is-revealed) {
+    transform: scale(1.055);
+  }
+
+  @media (max-width: 760px) {
+    ul {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    ul > li:nth-child(n of :not([hidden])) {
+      grid-column: auto;
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

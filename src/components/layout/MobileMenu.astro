@@ -1,0 +1,55 @@
+---
+/** Full-screen menu. A modal <dialog> supplies focus trapping, Escape and focus return. */
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  items: { label: string; href: string; isCurrent: boolean }[];
+}
+---
+
+<dialog aria-label="Menu" data-menu>
+  <button type="button" aria-label="Close menu" data-menu-close>
+    <Icon name="close" size={26} />
+  </button>
+  <nav aria-label="Mobile">
+    <ul>
+      {Astro.props.items.map(({ label, href, isCurrent }) => (
+        <li>
+          <a {href} aria-current={isCurrent ? 'page' : undefined}>
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</dialog>
+
+<style>
+  dialog {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 28px 32px;
+    border: 0;
+    background: #fff;
+  }
+
+  button {
+    display: block;
+    margin: 0 0 24px auto;
+    padding: 9px;
+    color: var(--color-ink);
+  }
+
+  a {
+    display: block;
+    padding: 12px 0;
+    color: var(--color-ink);
+    font: 30px / 1.55 var(--font-serif);
+  }
+
+  a[aria-current] {
+    color: var(--color-tan-text);
+  }
+</style>

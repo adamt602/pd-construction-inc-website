@@ -1,0 +1,115 @@
+---
+/** Document shell shared by every page: metadata, header, footer. */
+import { Font } from 'astro:assets';
+import Footer from '../components/layout/Footer.astro';
+import Header from '../components/layout/Header.astro';
+import { site } from '../config/site';
+import '../styles/global.css';
+import { organizationSchema } from '../utils/structured-data';
+
+interface Props {
+  /** Page name; the company name is appended. Omit on the homepage. */
+  title?: string;
+  description?: string;
+  /** Name of a file in public/images/social, without extension. */
+  socialImage?: string;
+  socialImageAlt?: string;
+  /** Additional schema.org objects for this page. */
+  structuredData?: object[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = site.description,
+  socialImage = 'home',
+  socialImageAlt = 'Modern residence built by PD Construction Inc.',
+  structuredData = [],
+  noindex = false,
+} = Astro.props;
+
+const pageTitle = title
+  ? `${title} | ${site.name}`
+  : `${site.name} | General Contractor in ${site.region}`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const socialImageUrl = new URL(`/images/social/${socialImage}.jpg`, Astro.site).href;
+// "<" is escaped so content can never close the script element early.
+const jsonLd = JSON.stringify([organizationSchema, ...structuredData]).replaceAll('<', '\\u003c');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonicalUrl} />
+    )}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <Font cssVariable="--font-archivo" preload />
+    <Font cssVariable="--font-source-serif" />
+    <script is:inline>
+      // Runs before first paint so entrance animations never flash; see styles/reveal.css.
+      document.documentElement.classList.add('js');
+    </script>
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="dialogs" />
+    <Footer />
+    <script>
+      import '../scripts/reveal';
+      import '../scripts/parallax';
+    </script>
+  </body>
+</html>
+
+<style>
+  main {
+    max-width: var(--page-width);
+    margin: 0 auto;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    z-index: 200;
+    padding: 12px 18px;
+    background: var(--color-ink);
+    color: #fff;
+    transform: translateY(-120%);
+  }
+
+  .skip-link:focus {
+    transform: translateY(12px);
+  }
+</style>
