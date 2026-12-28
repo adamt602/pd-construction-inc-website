@@ -1,0 +1,117 @@
+{
+  "order": 11,
+  "name": "Palos Verdes Residence",
+  "category": "Residential",
+  "scope": "High-End Residential Renovation and Exterior Improvements",
+  "location": "Palos Verdes Estates, CA",
+  "architect": "Peter Borrego",
+  "summary": "A renovation of a 1954 Mid-Century Modern home in Palos Verdes Estates that refreshes the interiors and gives the property a more cohesive indoor-outdoor identity while preserving the character of the original single-story residence.",
+  "story": [
+    "The Palos Verdes Residence is a renovation of a 1954 Mid-Century Modern home positioned on a large corner property in Palos Verdes Estates, with three bedrooms, multiple outdoor entertaining areas, a swimming pool, and views toward the surrounding landscape and Palos Verdes Golf Club. The project focused on preserving the character of the original single-story residence while refreshing the interiors, improving the connection to the landscape, and giving the property a more cohesive indoor-outdoor identity. Low rooflines, broad overhangs, open-beamed ceilings, brick fireplaces, and extensive glazing retain the architectural language of the original house, used as the foundation for a cleaner and more contemporary interior.",
+    "The main living room demonstrates that approach particularly well: a vaulted ceiling with an exposed central beam preserves the scale of the original room, while large glass walls bring in views of the gardens and pool, and the existing white-painted brick fireplace remains a major architectural feature against a restrained palette of polished concrete, white walls, and built-in shelving. A continuous polished concrete floor unifies the renovated living spaces, with recessed lighting and simplified finishes giving the interior a cleaner appearance while keeping the masonry fireplaces and exposed ceiling structure visible.",
+    "The residence is organized around several distinct exterior environments: a central brick-paved courtyard forms an intimate outdoor living room enclosed by the surrounding wings of the house, while elsewhere the landscape takes on a more formal Asian-inspired character, with stone pathways moving through gardens of sculpted trees, bonsai-style plantings, and river rock, and decorative red panels and circular motifs carried through the gates, fencing, and a raised garden pavilion. A separate pool terrace on the opposite side of the residence includes an integrated spa, masonry paving, lounge areas, and a covered outdoor structure, with landscape lighting connecting all of the property’s gathering areas after dark."
+  ],
+  "challenge": "The primary challenge was modernizing a mid-century residence without stripping away the architectural characteristics that made the original home distinctive — existing rooflines, open-beamed ceilings, masonry fireplaces, courtyard geometry, and large areas of glazing all had to absorb new finishes, lighting, mechanical systems, and exterior upgrades without feeling disconnected from the original structure. Working within the existing single-story footprint required coordinating updated doors and windows with original framing and masonry, and running polished concrete floors and recessed lighting through rooms whose exposed structure remained part of the finished design. The property’s several distinct landscape zones — courtyard, front gardens, raised pavilion, stone paths, and pool terrace — needed to feel connected while retaining their individual character, and construction had to work around mature trees, palms, and established plantings while introducing new lighting, paving, fencing, and drainage.",
+  "materials": "Existing mid-century single-story structure, open-beamed vaulted ceilings, painted masonry fireplaces, polished concrete flooring, large-format glazing, sliding glass doors, recessed LED lighting, built-in shelving, refreshed interior finishes, stone and marble surfaces, a landscaped internal courtyard, original brick paving, a swimming pool and integrated spa, masonry pool terrace, covered outdoor seating area, a raised garden pavilion, custom decorative wood panels, Asian-inspired gates and screens, stone garden paths, river rock, mature specimen trees, palms, sculpted shrubs, bonsai-style plantings, integrated landscape lighting, architectural wall lighting, privacy fencing, and a paved driveway with attached two-car garage.",
+  "cover": {
+    "image": "projects/palos-verdes-residence/palosverdes-01-aerial-dusk-corner",
+    "alt": "The renovated 1954 Mid-Century residence at dusk on its corner lot, sculpted gardens and landscape lighting leading to the entry gate"
+  },
+  "gallery": [
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-02-pavilion-dusk",
+      "alt": "The raised garden pavilion at dusk, framed by decorative red panels and exposed wood construction",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-03-entry-hall",
+      "alt": "Entry hallway with a textured white door opening onto polished concrete, exposed brick, and a console beneath a black-and-white photograph",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-04-living-vaulted-dusk",
+      "alt": "The main living room at dusk: a vaulted open-beamed ceiling, white-painted brick fireplace, and glass walls open to the garden",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-05-living-pool-view",
+      "alt": "Living room glazing looking straight through to the pool terrace and golf course views beyond",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-06-living-console",
+      "alt": "Living room console beneath a large black-and-white photograph, polished concrete floor continuing to the fireplace",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-07-hall-stained-glass",
+      "alt": "Interior hallway framing a pair of art-glass entry doors in wood paneling",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-08-pool-pergola-dusk",
+      "alt": "Pool terrace at dusk with an open pergola, lounge seating, and landscape lighting along the fence line",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-09-patio-dining",
+      "alt": "Covered breezeway between the dining room and the courtyard, art-glass doors reflected in the glazing",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-10-courtyard-dusk",
+      "alt": "The central brick-paved courtyard at dusk, built-in seating wrapping the corner beneath the original brick chimney",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-11-courtyard-night",
+      "alt": "Courtyard seating at night, sliding glass doors opening to the bedroom, kitchen, and living room around it",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-12-pool-twilight-fence",
+      "alt": "The pool and spa at blue hour, masonry paving and a covered lounge structure along the back fence",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-13-pool-dusk-palms",
+      "alt": "Pool terrace at dusk beneath mature palms, the residence’s glazed wall glowing alongside",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-14-garden-path-gate",
+      "alt": "Stone garden path at dusk past a circular red gate motif, sculpted trees lit from below",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-15-pavilion-dusk-close",
+      "alt": "The pavilion seating area up close, decorative red panels and bonsai plantings along the stone path",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-16-pool-night",
+      "alt": "Pool terrace after dark, lit palms and wall sconces framing the illuminated water",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-17-living-wave-mural",
+      "alt": "Living room at night, a large-format ocean photograph lit above the brick fireplace",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-18-aerial-golf-course",
+      "alt": "Aerial view at dusk showing the property’s position beside Palos Verdes Golf Club",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-19-aerial-night-property",
+      "alt": "Night aerial of the full property: main house, pavilion, gardens, and illuminated pool",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/palos-verdes-residence/palosverdes-20-pool-terrace",
+      "alt": "The pool terrace, masonry paving and covered structure at the far end of the yard",
+      "shape": "standard"
+    }
+  ]
+}

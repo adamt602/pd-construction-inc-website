@@ -1,0 +1,68 @@
+{
+  "order": 6,
+  "name": "Wasatch Residence",
+  "category": "Residential",
+  "scope": "Ground-Up Custom Residence",
+  "location": "Los Angeles, CA",
+  "year": "2023",
+  "architect": "Minarc",
+  "summary": "A three-level Los Angeles residence built around an exterior stair that crosses the facade — a stairway to the stars — with a glazed interior court, a 3′ × 16′ wood entry door, and a below-grade theatre, club room and guest apartment.",
+  "story": [
+    "The Wasatch Residence was designed by Minarc around the light and color of its Los Angeles street. The view runs clear from the moment you pass the 3′ × 16′ wood entry door straight through to the backyard — the house reads as entirely transparent while staying completely private from the street.",
+    "A front courtyard buys that privacy and holds a descending stair down to the private movie theatre, club room, and a separate guest apartment. On the main level the plan stays deliberately open: everything is reachable, nothing is corridor. The powder room sits in the middle of the volume under a glass ceiling, so even the most enclosed room in the house takes daylight. Bedrooms and the master bath are upstairs by way of the Minarc-designed floating stair — white oak treads on blackened steel — with a glass shower room, a freestanding tub, and matched stone sinks in neutral tones.",
+    "The exterior is where the design shows its hand. The stair carried across the facade is the project’s idea in one move — a stairway to the stars — and the cantilevered slatted wood volume above the glass makes the upper floor read as floating. Out back, a full-length pool anchors the entertaining terraces, an outdoor kitchen and a gym."
+  ],
+  "challenge": "A house whose whole premise is transparency leaves nowhere to hide the build. The cantilevered upper volume, the exterior stair crossing the facade, the 3′ × 16′ pivoting entry door, and the glazed-on-four-sides interior court each had to be framed, waterproofed and finished to tolerances that stay invisible — all while excavating a full lower level for the theatre, club room and guest apartment on a tight urban lot.",
+  "materials": "Slatted ipe rainscreen and soffits, board-formed and troweled plaster concrete, thermally broken steel window walls and full-height sliders, white oak flooring and millwork, blackened steel stair stringers with glass balustrades, honed stone counters and trough sinks.",
+  "cover": {
+    "image": "projects/wasatch-residence/wasatch-01-facade",
+    "alt": "Street elevation of the Wasatch Residence: slatted wood volume cantilevered over glass, with the exterior stair crossing the facade"
+  },
+  "gallery": [
+    {
+      "image": "projects/wasatch-residence/wasatch-02-pool-dusk",
+      "alt": "Rear elevation at dusk, living spaces open to the pool deck and entertaining terraces",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/wasatch-residence/wasatch-03-living-pingpong",
+      "alt": "Main living volume with slatted wood ceiling, freestanding art wall and glass walls open to the courtyard",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/wasatch-residence/wasatch-04-living-fireplace",
+      "alt": "Double-height living room with full-height library, linear fireplace and the floating oak stair",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/wasatch-residence/wasatch-05-kitchen",
+      "alt": "Kitchen in white oak and honed dark stone, with a window wall onto the bamboo court",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/wasatch-residence/wasatch-07-courtyard-swing",
+      "alt": "Interior court glazed on all sides, planted with bamboo and open to the kitchen beyond",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/wasatch-residence/wasatch-09-shower",
+      "alt": "Guest bath: plaster walls, frameless glass shower and a honed stone trough sink",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/wasatch-residence/wasatch-06-stair-dog",
+      "alt": "Floating white oak treads on blackened steel stringers with a glass balustrade",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/wasatch-residence/wasatch-10-entry-path",
+      "alt": "Entry approach: concrete pavers through lava rock and grasses to the slatted wood gate",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/wasatch-residence/wasatch-08-master-bath",
+      "alt": "Master bath with troweled plaster walls, freestanding tub and a glass shower room",
+      "shape": "wide"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "order": 9,
+  "name": "Letwika Residence",
+  "category": "Residential",
+  "scope": "High-End Custom Residence and Hillside Site Development",
+  "location": "Nichols Canyon, Los Angeles, CA",
+  "year": "2017",
+  "architect": "Peter Borrego",
+  "summary": "Set within the steep terrain of Nichols Canyon, the Letwika Residence pairs an existing hillside home with a contemporary dark-clad addition, a detached hillside structure, a swimming pool, and layered outdoor living spaces that extend the property into the surrounding canyon.",
+  "story": [
+    "The property occupies an unusually dramatic site between steep natural slopes. Rather than separating the residence from that landscape, the project uses the canyon as part of the architecture — large windows and sliding glass openings frame the surrounding hills, while broad exterior decks create direct transitions from interior living spaces to the gardens, pool, and outdoor entertaining areas. A restrained material palette of horizontal dark cladding, black window frames, and deep overhangs gives the newer architecture a strong, simple identity against the dry golden hills.",
+    "One of the property’s most distinctive elements is the detached hillside structure positioned near the edge of the canyon — a rectangular volume that projects over the steep terrain, appearing as a dark box suspended above the hillside. Inside, the architecture turns notably lighter: white walls, continuous ceilings, large-format glazing, and warm wood flooring let the landscape become the dominant visual element. The pool forms the center of the outdoor program, with wood decking linking it to lounge spaces, garden paths, and a freestanding dining pavilion whose single dark column and cantilevered canopy shelter the outdoor table.",
+    "At night, the relationship between architecture and landscape changes completely. Rather than flooding the property with light, the lighting design selectively illuminates trees, planting beds, pathways, walls, stairs, rock faces, decks, and gathering areas, so the black building surfaces largely disappear into the canyon after dark — leaving illuminated landscape and outdoor rooms suspended against the surrounding hills."
+  ],
+  "challenge": "The Nichols Canyon setting made the site itself one of the most significant construction challenges — steep slopes, exposed rock, mature vegetation, narrow access conditions, and substantial changes in elevation required careful coordination between the buildings, structural work, exterior improvements, drainage, retaining conditions, and landscaping. The detached hillside structure was especially demanding: positioned directly against the slope and projecting toward the canyon, it required structural solutions capable of creating a simple rectangular exterior despite the irregular terrain beneath it, while concealing that complexity behind clean, minimal detailing. Long runs of horizontal cladding, flush corners, dark window frames, and large areas of near floor-to-ceiling glazing left little tolerance for inconsistent alignment, and narrow site passages were transformed into intentional architectural spaces using dark walls, raised planters, landscape lighting, and a distinctive blue walking surface.",
+  "materials": "Dark horizontal exterior cladding, black architectural metalwork, large-format glazing, sliding glass doors, warm wood flooring, polished concrete flooring, broad wood decks and terraces, and hillside landscape and retaining work.",
+  "cover": {
+    "image": "projects/letwika-residence/letwika-00-hero-pergola-dining",
+    "alt": "Cantilevered black-clad dining pergola beneath a mature tree, overlooking the Nichols Canyon hillside and dining table below"
+  },
+  "gallery": [
+    {
+      "image": "projects/letwika-residence/letwika-01-pavilion-canyon-view",
+      "alt": "The dining pavilion’s single dark column and cantilevered canopy, framed by trees with the city beyond",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/letwika-residence/letwika-02-pool-black-volume",
+      "alt": "The pool and dark-clad hillside structure beyond, with a palm tree and canyon views past the garden",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/letwika-residence/letwika-03-living-room-glass-wall",
+      "alt": "Living room glazing sliding open onto the wood deck, lawn and canyon hillside beyond",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/letwika-residence/letwika-04-rooftop-lounge",
+      "alt": "Raised outdoor lounge terrace enclosed by dark horizontal walls, set against the exposed hillside rock",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/letwika-residence/letwika-05-dining-pavilion-night",
+      "alt": "The dining pavilion and pool lit at night, the black building surfaces receding into the canyon",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/letwika-residence/letwika-06-blue-walkway-night",
+      "alt": "Night circulation path in distinctive blue, with landscape lighting selectively illuminating the rock face and plantings",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/letwika-residence/letwika-07-blue-walkway-day",
+      "alt": "The blue walking surface by day, threading between the dark walls and a hillside planted with flowering perennials",
+      "shape": "tall"
+    }
+  ]
+}

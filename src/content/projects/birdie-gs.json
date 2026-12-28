@@ -1,0 +1,53 @@
+{
+  "order": 8,
+  "name": "Birdie G’s",
+  "category": "Commercial",
+  "scope": "Restaurant Build-Out and Adaptive Reuse",
+  "location": "Santa Monica, CA",
+  "year": "2019",
+  "architect": "Montalba Architects",
+  "summary": "Birdie G’s transformed an industrial space at Santa Monica’s Bergamot Station into a 5,000-square-foot restaurant built around the character of the original structure rather than concealing it, pairing warehouse-scale steel and masonry with the warmth of a neighborhood dining room.",
+  "story": [
+    "Designed by Montalba Architects for chef Jeremy Fox, the restaurant preserves the height and openness of the industrial shell it occupies. Exposed steel framing, corrugated roof decking, visible ductwork, concrete masonry and large steel-framed window assemblies establish the architecture, while walnut tables, light wood seating and deep blue upholstered banquettes soften the room at the level people actually occupy. The finished restaurant seats roughly 150 guests across the main dining room, bar, chef’s table, private dining area and outdoor spaces.",
+    "Lighting does much of the work of bringing those two scales together. Oversized enamel pendants drop from the high structure over perimeter tables, suspended black lighting bars organize the center of the room, and smaller wall fixtures wash the masonry behind the banquettes. Daylight enters through the tall industrial glazing and roof openings, so the room reads as a bright daytime space and a far more intimate one after dark — and a full-height blue-and-white graphic wall at the end of the dining room gives the large open space a clear visual destination.",
+    "The bar occupies a more compressed section of the building, deliberately changing scale: a long metal-topped counter beside blue upholstered booths, backed by dark millwork, integrated refrigeration and wine storage, open bottle shelving and a warm wood-slat ceiling. An alley breezeway draws guests in from Michigan Avenue and expands into outdoor dining, and the program continues inside with an open kitchen built around wood-fired cooking, a chef’s table and private dining toward the rear."
+  ],
+  "challenge": "The job was making a large industrial volume operate at the scale and precision of a full-service restaurant without losing the qualities that made the building worth preserving. Structural steel, masonry, glazing, ductwork, roof decking and lighting all remain exposed and part of the visual composition, which put a premium on coordinating mechanical, electrical and structural work so it would read as deliberate rather than incidental. The restaurant also had to fold several distinct environments — a high-volume dining room, an intimate bar, an open kitchen, a chef’s table, private dining and exterior seating — into one shell, each with its own lighting, acoustic and finish requirements, while the exposed masonry and concrete left little room to hide an imprecise transition.",
+  "materials": "Exposed structural steel and corrugated roof decking, exposed architectural ductwork, concrete and concrete-masonry walls, polished concrete flooring, black steel-framed industrial glazing, walnut dining tables, custom deep-blue upholstered banquettes and booths, wood-slat ceilings and soffits, dark-stained bar millwork with integrated wine refrigeration, oversized enamel pendant fixtures, suspended track lighting, a full-height graphic feature wall, an open exhibition kitchen and indoor-outdoor dining areas.",
+  "cover": {
+    "image": "projects/birdie-gs/birdiegs-01-dining-room",
+    "alt": "Birdie G’s main dining room: exposed steel trusses and skylights above walnut tables and deep blue banquettes"
+  },
+  "gallery": [
+    {
+      "image": "projects/birdie-gs/birdiegs-02-graphic-wall",
+      "alt": "Full-height blue-and-white graphic wall anchoring the dining room, framed by concrete masonry and a wood ceiling",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/birdie-gs/birdiegs-03-bar",
+      "alt": "The bar: a long metal-topped counter, blue booths and open bottle shelving beneath tall steel-framed glazing",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/birdie-gs/birdiegs-04-pendant-light",
+      "alt": "Oversized enamel pendant fixture suspended from the exposed structure above the dining room",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/birdie-gs/birdiegs-05-table-detail",
+      "alt": "Wall-mounted accent lighting washing the concrete masonry behind a walnut table",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/birdie-gs/birdiegs-06-signage",
+      "alt": "Cast signage set into the building’s original concrete masonry facade",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/birdie-gs/birdiegs-07-place-setting",
+      "alt": "Table setting against the graphic feature wall, with house dinnerware",
+      "shape": "standard"
+    }
+  ]
+}

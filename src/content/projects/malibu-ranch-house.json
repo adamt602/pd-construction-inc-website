@@ -1,0 +1,53 @@
+{
+  "order": 4,
+  "name": "Malibu Ranch House",
+  "category": "Residential",
+  "scope": "Interior Reconstruction",
+  "location": "Malibu, CA",
+  "year": "2024",
+  "architect": "Jorge Pardo (artist)",
+  "summary": "An interior reconstruction of a surviving Malibu ranch house, executed as a total work of art: CNC-engraved wall, ceiling and door assemblies, hand-laid ceramic floors and custom lighting, all built inside the original footprint and envelope.",
+  "story": [
+    "This project began with a constraint that shaped every decision: keep the original footprint and the existing envelope of a ranch house that had survived decades of wildfire seasons on a remote 200-acre stretch of non-coastal Malibu. Everything new had to happen inside that shell.",
+    "What went inside is a single continuous artwork by Jorge Pardo — floors, walls, ceilings, doors and furniture engraved, perforated and machined into one system. Our scope was making it buildable: coordinating hundreds of CNC-machined plywood panels so patterns register across walls and ceilings, setting hand-laid ceramic tile floors that read as one field from the sunken living room through to the bedrooms, and building the shingle-clad storage volume that divides the kitchen from the living room as the one quiet, orthogonal object in the plan.",
+    "The plan holds a primary suite at one end, two guest rooms at the other, a kitchen and dining zone, and the sunken living room. Perforated door and window panels with glass inserts do the work of both light fixtures and walls — they had to hang dead flat and stay flat, since any twist shows immediately in the pattern and in the light they cast. Late afternoon is when the house pays that off."
+  ],
+  "challenge": "Fabrication tolerance was the whole job. Hundreds of CNC-machined panels had to align pattern-to-pattern across planes that were never square in the original structure, backlit perforated doors had to stay perfectly flat, and a continuous hand-laid tile field had to run through a sunken floor level — all delivered on a remote ranch site with a long haul road, no margin for on-site refabrication, and the existing envelope and footprint held exactly as found.",
+  "materials": "CNC-engraved and perforated plywood wall, ceiling, door and shutter panels with glass inserts; hand-laid glazed ceramic tile floors and bath surfaces; lacquered millwork; prefab wood shingle cladding; laser-cut wood, plastic and aluminum pendant fixtures; CNC-inlaid custom furniture.",
+  "cover": {
+    "image": "projects/malibu-ranch-house/pardo-01-exterior",
+    "alt": "Shingled ranch house on a Malibu hillside with three CNC-cut, brightly lacquered perforated door panels"
+  },
+  "gallery": [
+    {
+      "image": "projects/malibu-ranch-house/pardo-04-living",
+      "alt": "Sunken living room under a patterned CNC-engraved ceiling, anchored by a shingle-clad storage volume",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/malibu-ranch-house/pardo-02-kitchen-dining",
+      "alt": "Kitchen and dining zone in lacquered orange millwork over a hand-laid ceramic tile floor",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/malibu-ranch-house/pardo-07-dining-pendants",
+      "alt": "Dining room beneath a cluster of laser-cut pendant lights",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/malibu-ranch-house/pardo-05-valley",
+      "alt": "The ranch house in its 200-acre setting, live oaks and mountains beyond",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/malibu-ranch-house/pardo-03-hallway",
+      "alt": "Corridor lined with engraved wall panels and backlit perforated doors",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/malibu-ranch-house/pardo-06-detail",
+      "alt": "Detail: engraved panel, perforated lacquered door and a CNC-inlaid table on tile",
+      "shape": "tall"
+    }
+  ]
+}

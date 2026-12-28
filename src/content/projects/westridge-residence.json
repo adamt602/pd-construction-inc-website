@@ -1,0 +1,507 @@
+{
+  "order": 5,
+  "name": "Westridge Residence",
+  "category": "Residential",
+  "scope": "Ground-Up Custom Residence",
+  "location": "Los Angeles, CA",
+  "year": "2024",
+  "architect": "Peter Borrego",
+  "summary": "A contemporary hillside residence constructed around mature trees and panoramic canyon views. Custom wood screens, expansive glazing, elevated decks, refined millwork, and carefully executed stone and tile create a warm modern home with an effortless indoor-outdoor connection.",
+  "story": [
+    "Perched above a wooded canyon, the Westridge Residence is a site-responsive contemporary home that opens toward sweeping hillside and distant skyline views. The architecture was carefully constructed around mature trees, allowing the landscape to become part of the home’s courtyards, walkways, windows, and daily experience.",
+    "A restrained exterior palette of dark metal, warm wood, and expansive glass gives the residence a distinctly modern character. Vertical wood screens provide privacy and filtered light, while cantilevered rooflines, elevated decks, and finely detailed metal railings extend the home across its sloping site. Inside, the kitchen, dining, and living spaces flow together beneath a bright, uninterrupted ceiling plane — custom wood cabinetry, integrated appliances, waterfall-edge stone, wide-plank floors, and a sculptural brick fireplace bring warmth and texture to the open interior, and oversized sliding glass walls disappear to connect the main living area with a generous covered deck.",
+    "Private spaces are equally considered, with custom built-ins, view-facing bedrooms, integrated work areas, and spa-like bathrooms. Distinctive tile installations, frameless glass showers, soaking tubs, skylights, and carefully framed windows give each room its own identity while maintaining a cohesive material language throughout the home."
+  ],
+  "challenge": "As general contractor, we coordinated the residence’s complex hillside structure, extensive glazing, custom millwork, exterior wood screens, elevated decking, metalwork, stone, tile, and architectural finishes — with mature trees preserved and integrated throughout construction. Precise execution across these interconnected systems resulted in a home that feels both refined and deeply rooted in its natural setting.",
+  "materials": "Dark metal cladding and architectural metal railings, vertical wood screens, expansive sliding-glass wall systems, custom cabinetry with integrated appliances, waterfall-edge stone island and backsplash, wide-plank wood floors, floor-to-ceiling brick fireplace, blue and gray tile, skylights and clerestory windows.",
+  "cover": {
+    "image": "projects/westridge-residence/westridge-69-aerial-dusk",
+    "alt": "Westridge Residence at dusk from across the canyon: two lit levels of glass and wood cantilevered on steel above the hillside"
+  },
+  "gallery": [
+    {
+      "image": "projects/westridge-residence/westridge-68-canyon-elevation-dusk",
+      "alt": "The house from the canyon at dusk: living level over the lower suite, carried on steel columns down the slope",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-70-canyon-structure-dusk",
+      "alt": "Canyon elevation showing the structure plainly — steel columns and caissons stepping down to the hillside below the decks",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-71-canyon-wide-dusk",
+      "alt": "The house in its canyon at dusk, lit rooms reading through the treeline",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-82-canyon-sunset-elevation",
+      "alt": "Canyon elevation at sunset, decks stacked over the steel columns and cut slope",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-83-canyon-two-levels",
+      "alt": "Both levels lit at last light, the long deck running the width of the house",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-84-canyon-angle",
+      "alt": "Angled view from the canyon: house set into the hillside among the neighbors",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-02-entry-open",
+      "alt": "Entry: pivoting vertical wood screen open onto the deck, with a canyon view straight through the house",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-01-entry-screen",
+      "alt": "Street elevation: vertical wood screen wall under a slim roof plane, brick paving and drought planting",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-50-street-carport",
+      "alt": "Street frontage: metal-panel garage volume with a slatted wood door, screen wall and planting beyond",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-52-street-long",
+      "alt": "The full street elevation under the preserved oak, low and screened along the sidewalk",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-51-entry-golden",
+      "alt": "Entry screen at golden hour, pivot door open to the canyon view through the house",
+      "shape": "standard",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-64-street-dusk",
+      "alt": "Street elevation at dusk, the entry lit behind the wood screen beneath the oak",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-65-street-dusk-oak",
+      "alt": "Dusk from up the street: screen wall, garage volume and the preserved oak",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-66-garage-dusk",
+      "alt": "Garage and screen wall lit along the sidewalk at last light",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-03-deck-court",
+      "alt": "Deck courtyard built around a mature tree, with a built-in bench along the screened wall",
+      "shape": "standard",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-10-deck-dining",
+      "alt": "Covered deck between the dining room and the study, sliding glass walls open on both sides",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-05-court-tree",
+      "alt": "Stepped deck around the preserved tree, looking through the study’s full-height opening",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-04-deck-steps",
+      "alt": "Deck steps up to the study’s sliding glass wall, wood screen and metal railing detail",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-06-study",
+      "alt": "Study with corner glazing onto the canyon and a second opening to the deck",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-11-living-fireplace",
+      "alt": "Living room anchored by a floor-to-ceiling brick fireplace, glass wall sliding open to the deck court",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-13-living-view",
+      "alt": "Living room corner glazing over the canyon, with the brick hearth to the right",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-12-living-hearth",
+      "alt": "Brick hearth volume seen along the living room, wide-plank oak floors throughout",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-14-living-open-plan",
+      "alt": "Open plan looking from the living room through dining to the kitchen, canyon views on the right",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-15-living-to-kitchen",
+      "alt": "Sunken living area with built-in seating, stepping up past the wood screen wall to the kitchen",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-16-dining-deck",
+      "alt": "Dining area with the sliding glass wall fully open to the view deck",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-17-dining-millwork",
+      "alt": "Dining under a linear fixture between full-height custom millwork and the kitchen",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-18-dining-island",
+      "alt": "Dining table set against the wood-paneled core, with the island and entry beyond",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-19-kitchen-island",
+      "alt": "Kitchen with waterfall-edge marble island, integrated appliances and a skylight above",
+      "shape": "standard",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-20-kitchen-marble",
+      "alt": "Kitchen detail: bookmatched marble backsplash and counters against custom wood cabinetry",
+      "shape": "tall",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-21-kitchen-range",
+      "alt": "Range wall in marble with an integrated hood and a view window over the prep counter",
+      "shape": "standard",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-22-kitchen-island-view",
+      "alt": "Kitchen island looking back through dining to the living room and hearth",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-23-dining-hearth",
+      "alt": "From the island across the dining table to the hearth and the glazed deck court",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-24-bedroom-view",
+      "alt": "Bedroom opening to a sliding glass wall over the canyon and distant hills",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-25-bedroom-suite",
+      "alt": "Bedroom suite with view seating, ensuite beyond and a sliding panel to the main living spaces",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-26-bedroom-wardrobe",
+      "alt": "Bedroom with full-height custom wardrobe wall and sheer-curtained glazing",
+      "shape": "tall",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-30-bedroom-millwork",
+      "alt": "Custom bedroom storage detail: pale wood fronts with slim inset pulls",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-31-hall-millwork",
+      "alt": "Hall past a full-height wood core into a built-in workspace niche",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-32-bedroom-desk",
+      "alt": "Bedroom with integrated wood desk run and the corridor beyond",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-33-bedroom-vanity",
+      "alt": "Bedroom seating corner opposite the built-in vanity and dressing area",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-34-bedroom-guest",
+      "alt": "Guest bedroom with a slot window, upholstered headboard wall and reading corner",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-56-primary-open",
+      "alt": "Primary suite with the glass wall fully open to a deck cantilevered into the canopy",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-55-primary-steel",
+      "alt": "Primary suite along its exposed steel frame, ensuite and deck beyond the sliding glass",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-54-primary-deck",
+      "alt": "Primary bedroom opening onto the ipe deck, painted steel bracing to the hillside",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-53-primary-stair",
+      "alt": "Primary suite beside the glazed stair, treads lit against the cut hillside",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-38-family-skylight",
+      "alt": "Family room under a linear skylight, opening to the corridor and the hillside window",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-39-family-glazing",
+      "alt": "Family room glazed corner onto the tree canopy and the wood-screened deck",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-40-deck-living",
+      "alt": "From the covered deck through the open glass wall to the hearth and dining table",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-41-deck-walkway",
+      "alt": "Deck walkway along the wood-clad elevation, metal railing open to the canyon",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-42-deck-kitchen",
+      "alt": "Kitchen sliding fully open to the view deck and its outdoor seating",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-43-deck-lounge",
+      "alt": "Deck lounge above the treetops, looking across the canyon to the hills",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-46-court-glazing",
+      "alt": "Exterior corner: wood screen, metal panel and glazing framed by the preserved tree",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-47-court-tree-kitchen",
+      "alt": "Across the deck court past the tree trunk into the kitchen and dining room",
+      "shape": "standard",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-48-court-figure",
+      "alt": "Deck court in use, the house reading as rooms around the tree",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-49-stair-glazed",
+      "alt": "Open stair with wood treads against a saturated wall, glazed to the hillside at every riser",
+      "shape": "tall",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-44-canyon-view",
+      "alt": "The view the house is built for: wooded canyon out to the distant skyline",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-45-skyline-view",
+      "alt": "Panoramic canyon and skyline outlook from the upper deck",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-07-lounge",
+      "alt": "Lounge with built-in seating, poured floor and framed views into the trees",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-08-primary-bath",
+      "alt": "Primary bath: floating vanities, honed stone counters and a skylit shower beyond",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-09-bath-shower",
+      "alt": "Frameless glass shower and soaking tub set into vertical gray tile under a skylight",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-28-bath-view",
+      "alt": "Ensuite bath with a built-in tub set into concrete beneath a corner of view glazing",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-27-bath-tub",
+      "alt": "Bath vanity in pale wood and honed concrete, with towel niche and the tub beyond",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-29-bath-shower-tile",
+      "alt": "Shower detail: patterned white marble tile behind frameless glass",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-35-bath-blue-vanity",
+      "alt": "Bath with double floating vanities in dark millwork against a blue and bronze tile wall",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-36-bath-blue-tub",
+      "alt": "Soaking tub set into stone beneath a full wall of blue and bronze glazed tile",
+      "shape": "tall",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-37-bath-blue-shower",
+      "alt": "Wet room: glass-partitioned shower and tub sharing the tiled wall",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-58-primary-bath-tubs",
+      "alt": "Primary bath: long vanity in pale wood with a freestanding tub glazed on three sides",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-59-bath-tub-deck",
+      "alt": "Freestanding tub set against glass, deck and hillside stair beyond",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-57-bath-deck-walk",
+      "alt": "Deck along the primary bath, steel columns and railing above the canyon",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-60-shower-stone",
+      "alt": "Curbless shower in large-format stone with a linear drain and plaster walls",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-61-closet",
+      "alt": "Walk-in closet: white oak frames around adjustable shelving and drawer banks",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-62-spa-dusk",
+      "alt": "Spa set flush into the deck at dusk, skyline beyond the railing",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-63-spa-deck",
+      "alt": "Spa deck under the steel frame, sliding walls open to the bath and outdoor shower",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-85-court-sunset",
+      "alt": "Deck court at sunset, the tree between the study and the lit dining room",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-86-dining-sunset",
+      "alt": "Dining and living at sunset, glass wall open to the deck and the skyline beyond",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-88-living-sunset",
+      "alt": "Living room at sunset, brick hearth and wood core lit warm through the open plan",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-90-living-open-sunset",
+      "alt": "Living and kitchen at golden hour with both glass walls slid open",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-89-living-deck-sunset",
+      "alt": "From the deck into the living room at last light, the plan open end to end",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-87-bedroom-sunset",
+      "alt": "Bedroom at sunset: sliding glass onto the deck, ensuite and living spaces beyond",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-91-stair-orange",
+      "alt": "Stair volume looking up: saturated walls against the brick chimney and a skylit slot",
+      "shape": "tall",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-92-spa-sunset",
+      "alt": "Spa deck at sunset, the sun setting behind the skyline under the steel frame",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-72-court-night",
+      "alt": "Deck court after dark: warm-lit slat walls, stepped benches and the study glowing beyond",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-73-court-night-screen",
+      "alt": "Night at the entry court, wood screens lit from above and the gate open to the drive",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-74-court-night-tree",
+      "alt": "The preserved tree in the lit court at blue hour, kitchen and dining visible through glass",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-75-spa-night",
+      "alt": "Spa deck at night, city lights along the horizon under the steel frame",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-67-skyline-dusk",
+      "alt": "Dusk over the canyon to the Westside and downtown skyline",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-81-sunburst",
+      "alt": "Sun breaking over the ridge from the deck, canyon canopy below",
+      "shape": "wide",
+      "highlight": true
+    },
+    {
+      "image": "projects/westridge-residence/westridge-80-sunset-wide",
+      "alt": "Sunset behind the skyline, seen across the canyon from the deck",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-79-sunset-skyline",
+      "alt": "Downtown and Century City ranged along the horizon at sunset",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-78-sunset-canyon",
+      "alt": "Late color over the canyon, the neighborhood settling into the trees",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-77-skyline-blue-hour",
+      "alt": "Blue hour: a thin band of orange behind the skyline from the view deck",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/westridge-residence/westridge-76-skyline-night",
+      "alt": "Night over the canyon: neighborhood lights and the downtown skyline beyond",
+      "shape": "wide"
+    }
+  ]
+}

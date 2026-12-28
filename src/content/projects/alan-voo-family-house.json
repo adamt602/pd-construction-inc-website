@@ -1,0 +1,43 @@
+{
+  "order": 12,
+  "name": "Alan-Voo Family House",
+  "category": "Residential",
+  "scope": "Custom Renovation and 1,000 SF Addition",
+  "location": "Los Angeles, CA",
+  "year": "2007",
+  "architect": "Neil M. Denari Architects",
+  "summary": "A renovation and 1,000 SF addition to a 1940s Los Angeles house by Neil M. Denari Architects, doubling its area with a bold, brightly colored sculptural insertion.",
+  "story": [
+    "The Alan-Voo Family House is a highly expressive renovation and expansion of an existing Los Angeles residence by Neil M. Denari Architects. Completed in 2007, the project transformed an approximately 1,000-square-foot 1940s house through a roughly 1,000-square-foot addition, effectively doubling the home’s usable area while preserving and reorganizing much of the original structure, for a completed renovation of approximately 2,000 square feet. The design was developed around the needs of a creative family of five: rather than a conventional rear extension, the architects conceived a new approximately 16-foot-wide linear house inserted through the existing residence, with the original and new construction deliberately legible as different layers through bold geometry, extensive glazing, and an unusually vivid exterior color palette.",
+    "The plan divides the residence into distinct family zones, with one portion of the original house dedicated to the daughters’ bedrooms and the opposite half incorporated into an expanded public area and new private spaces for the parents. The rear addition is the architectural centerpiece: a large glass-encased living volume opens nearly completely to the landscape, with floor-to-ceiling glazing wrapping the ground floor, while the primary bedroom above is enclosed within a sculptural upper volume whose irregular openings and flowing profile depart dramatically from conventional residential construction. Color is used as architecture rather than decoration — layers of magenta, pink, orange, and red wrap the upper exterior, a graphic expression related to the visual culture of a family whose parents worked in film trailer direction, graphic design, and illustration.",
+    "Against that vivid exterior, the interior is intentionally restrained: white walls and ceilings, polished light-colored floors, stainless steel, glass, and minimal cabinetry create an almost gallery-like environment. The central stair is one of the home’s most technically distinctive interior elements, with open white treads that appear to project from the wall alongside minimal metal handrails and glass guards, while exposed diagonal structural members cross portions of the adjacent living space, turning necessary structural support into a visible part of the architectural composition."
+  ],
+  "challenge": "The primary construction challenge was integrating a highly unconventional addition into a much smaller existing residence while maintaining a clear distinction between the original building and the new architecture. Inserting a new linear house through the existing structure required extensive coordination between existing framing, new structural systems, foundations, floor elevations, roofing, glazing, mechanical systems, and interior circulation, with the completed project needing to read as one functional home even as the architecture intentionally expresses the difference between old and new. The rear facade presented especially demanding geometry — flowing exterior lines, irregular window openings, rounded transitions, and changing wall profiles all had to be followed precisely by framing, sheathing, waterproofing, and glazing — while large areas of floor-to-ceiling glass required minimal structural support so the enclosure would appear as transparent as possible. The exposed diagonal structural elements and floating stair system demanded an unusually high level of finish quality since they remain fully visible within the completed rooms, and the minimal white interior finishes throughout left little opportunity to disguise uneven framing or inconsistent alignment.",
+  "materials": "Custom steel structural framing, floor-to-ceiling glazing, irregular custom window openings, glass-enclosed ground-floor living space, sculptural upper-level addition, multitone magenta, pink, red, and orange exterior finishes, smooth white interior walls and ceilings, polished flooring, custom floating stair system, glass stair guards, exposed metal handrails, visible diagonal structural bracing, large skylights, recessed architectural lighting, flush white cabinetry, integrated refrigeration, stainless steel kitchen surfaces and appliances, monolithic kitchen island, custom doors and glazing, landscaped rear courtyard, and extensive indoor-outdoor living connections.",
+  "cover": {
+    "image": "projects/alan-voo-family-house/alanvoo-02-house-night",
+    "alt": "The rear addition at dusk: a sculptural magenta, pink and orange upper volume cantilevered over glass-walled living spaces"
+  },
+  "gallery": [
+    {
+      "image": "projects/alan-voo-family-house/alanvoo-03-living-room",
+      "alt": "Ground-floor living area beneath the sculptural addition, angled steel braces crossing the glazed volume",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/alan-voo-family-house/alanvoo-01-family-kitchen",
+      "alt": "A gathering around the monolithic white kitchen island, flush cabinetry and integrated refrigeration beyond",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/alan-voo-family-house/alanvoo-04-stairs-motion",
+      "alt": "A figure in motion on the floating stair, skylights above washing the stairwell in daylight",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/alan-voo-family-house/alanvoo-02-house-night",
+      "alt": "Rear elevation at dusk: the magenta and orange addition floating above glass-enclosed rooms and a landscaped garden",
+      "shape": "wide"
+    }
+  ]
+}

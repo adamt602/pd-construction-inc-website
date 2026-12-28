@@ -1,0 +1,48 @@
+{
+  "order": 1,
+  "name": "The Wild Beast, CalArts",
+  "category": "Commercial",
+  "scope": "Performance Pavilion",
+  "location": "Valencia, CA",
+  "year": "2009",
+  "architect": "Hodgetts + Fung",
+  "summary": "A recital hall at CalArts that opens into an outdoor performance shell — a copper-shingled acoustic volume with a curved soundboard structure, servo-operated clerestory panes, and monumental retracting panels the full width of the room.",
+  "story": [
+    "The Wild Beast was built the way an instrument is built. The main volume is a curving, three-dimensional form that serves as both primary structure and acoustic cavity — the soundboard of the building — so the geometry that carries the loads is the same geometry that carries the sound. There is no forgiving layer between the two.",
+    "Above it, a rank of regulating window panes forms a clerestory on computer-controlled servos, tuning the room’s resonance as a performance calls for it. Below the clerestory, monumental panels retract across the full width of the room and turn the hall into an open-air shell facing the lawn and the amphitheater steps. Both systems had to be framed, aligned and commissioned to tolerances where a few millimeters of drift is audible, not just visible.",
+    "The exterior is clad in copper-hued shingles and set into the berm flanking the entry drive, so the pavilion reads as part of the landform rather than an object dropped on it. Inside, shaped acoustic panels carry point and linear sources within the ceiling assembly, lighting the stage without breaking the surface that shapes the sound."
+  ],
+  "challenge": "Structure, acoustics, and moving parts were one problem, not three. The curved soundboard volume doubles as the primary structure, so acoustic geometry drove steel fabrication and erection tolerances; the servo-operated clerestory and the full-width retracting panels required precise framing, alignment and commissioning against acoustic performance criteria; and the whole pavilion had to be set into an existing berm alongside a live campus entry drive, keeping the drive and adjacent buildings in service.",
+  "materials": "Copper-hued shingle cladding, curved structural steel and glue-laminated framing, shaped plywood acoustic panels with integrated lighting, servo-operated glazed clerestory panes, monumental retracting panel assemblies, and poured concrete stage and amphitheater steps.",
+  "cover": {
+    "image": "projects/wild-beast-calarts/wildbeast-01-open-shell",
+    "alt": "The Wild Beast at dusk with its retracting panels fully open, lit acoustic ceiling above a piano on the stage floor"
+  },
+  "gallery": [
+    {
+      "image": "projects/wild-beast-calarts/wildbeast-04-exterior-day",
+      "alt": "Copper-shingled drum and curving roof set into the berm along the entry drive",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/wild-beast-calarts/wildbeast-02-interior",
+      "alt": "Interior looking up the curved acoustic soundboard wall to the clerestory",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/wild-beast-calarts/wildbeast-03-ceiling",
+      "alt": "Acoustic ceiling detail: shaped panels with integrated point and linear sources",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/wild-beast-calarts/wildbeast-05-model",
+      "alt": "Study model of the shell, clerestory and amphitheater seating",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/wild-beast-calarts/wildbeast-06-model-aerial",
+      "alt": "Aerial study model showing the pavilion nested into the contoured berm",
+      "shape": "standard"
+    }
+  ]
+}
