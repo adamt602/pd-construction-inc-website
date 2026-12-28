@@ -1,0 +1,2260 @@
+{
+  "company/team-diane-reulein": {
+    "width": 1002,
+    "height": 1570,
+    "widths": [
+      640,
+      960,
+      1002
+    ],
+    "fingerprint": "v1-08d94ea19bc136ac"
+  },
+  "company/team-kristen-potter": {
+    "width": 1122,
+    "height": 1402,
+    "widths": [
+      640,
+      960,
+      1122
+    ],
+    "fingerprint": "v1-ee1d9d12426397aa"
+  },
+  "homepage/hero-cycle-01-terrace": {
+    "width": 3840,
+    "height": 2554,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "fingerprint": "v1-55ba1741dfcbfead"
+  },
+  "homepage/hero-cycle-02-westridge": {
+    "width": 5464,
+    "height": 3070,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "fingerprint": "v1-d7fba106a5e361b7"
+  },
+  "homepage/hero-cycle-03-preston-dusk": {
+    "width": 3840,
+    "height": 2560,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "fingerprint": "v1-3f537b1e47b7a922"
+  },
+  "homepage/letwika-after-finished": {
+    "width": 1452,
+    "height": 1650,
+    "widths": [
+      640,
+      960,
+      1280,
+      1452
+    ],
+    "fingerprint": "v1-eb6cafcdec3dd215"
+  },
+  "homepage/letwika-before-construction": {
+    "width": 1936,
+    "height": 1936,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920,
+      1936
+    ],
+    "fingerprint": "v1-1108b1abbca1cb69"
+  },
+  "homepage/photo-hero-dusk": {
+    "width": 3840,
+    "height": 2628,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "fingerprint": "v1-d663eabd475a4a4a"
+  },
+  "projects/alan-voo-family-house/alanvoo-01-family-kitchen": {
+    "width": 3840,
+    "height": 2567,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-b213af1c5dccdb06"
+  },
+  "projects/alan-voo-family-house/alanvoo-02-house-night": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      640,
+      960,
+      1280,
+      1800
+    ],
+    "fingerprint": "v1-907ff6195adf8a23"
+  },
+  "projects/alan-voo-family-house/alanvoo-03-living-room": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      640,
+      960,
+      1280,
+      1800
+    ],
+    "fingerprint": "v1-a3f4efe2291ae8f0"
+  },
+  "projects/alan-voo-family-house/alanvoo-04-stairs-motion": {
+    "width": 2546,
+    "height": 3840,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-bb0381d0e041f294"
+  },
+  "projects/alma-switch-house/alma-01-exterior": {
+    "width": 1080,
+    "height": 720,
+    "widths": [
+      640,
+      960,
+      1080
+    ],
+    "fingerprint": "v1-f3edc38852894547"
+  },
+  "projects/alma-switch-house/alma-02-dining": {
+    "width": 1080,
+    "height": 720,
+    "widths": [
+      640,
+      960,
+      1080
+    ],
+    "fingerprint": "v1-0bc3cb532e0dd8ff"
+  },
+  "projects/alma-switch-house/alma-03-courtyard": {
+    "width": 1080,
+    "height": 720,
+    "widths": [
+      640,
+      960,
+      1080
+    ],
+    "fingerprint": "v1-a21043674cb4e39c"
+  },
+  "projects/alma-switch-house/alma-04-terrace": {
+    "width": 1080,
+    "height": 720,
+    "widths": [
+      640,
+      960,
+      1080
+    ],
+    "fingerprint": "v1-a364fa4b83e6c475"
+  },
+  "projects/alma-switch-house/alma-05-court-glazing": {
+    "width": 1080,
+    "height": 720,
+    "widths": [
+      640,
+      960,
+      1080
+    ],
+    "fingerprint": "v1-694021ca5b2c5b20"
+  },
+  "projects/birdie-gs/birdiegs-01-dining-room": {
+    "width": 5886,
+    "height": 4000,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "fingerprint": "v1-29d58077a02afebe"
+  },
+  "projects/birdie-gs/birdiegs-02-graphic-wall": {
+    "width": 6000,
+    "height": 4000,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-30a7debb37b4bea5"
+  },
+  "projects/birdie-gs/birdiegs-03-bar": {
+    "width": 6000,
+    "height": 4000,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-68046dacabce3a00"
+  },
+  "projects/birdie-gs/birdiegs-04-pendant-light": {
+    "width": 6000,
+    "height": 4000,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-6b46967a920867ca"
+  },
+  "projects/birdie-gs/birdiegs-05-table-detail": {
+    "width": 3942,
+    "height": 5908,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-63242354ca8e97a3"
+  },
+  "projects/birdie-gs/birdiegs-06-signage": {
+    "width": 6000,
+    "height": 4000,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-a5ddab86a2acae08"
+  },
+  "projects/birdie-gs/birdiegs-07-place-setting": {
+    "width": 4391,
+    "height": 6586,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-50bcb61ab5414ab6"
+  },
+  "projects/carne-y-arena/carnearena-01-director-portrait": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      640,
+      960,
+      1200
+    ],
+    "fingerprint": "v1-bda20763754b1d4c"
+  },
+  "projects/carne-y-arena/carnearena-02-vr-silhouette": {
+    "width": 1200,
+    "height": 674,
+    "widths": [
+      640,
+      960,
+      1200
+    ],
+    "fingerprint": "v1-49f48595cb5b88ea"
+  },
+  "projects/carne-y-arena/carnearena-03-inarritu-cannes": {
+    "width": 1200,
+    "height": 675,
+    "widths": [
+      640,
+      960,
+      1200
+    ],
+    "fingerprint": "v1-0a645556a45c35ae"
+  },
+  "projects/carne-y-arena/carnearena-04-behind-the-scenes": {
+    "width": 1200,
+    "height": 1182,
+    "widths": [
+      640,
+      960,
+      1200
+    ],
+    "fingerprint": "v1-8ac23932cc1d913d"
+  },
+  "projects/carne-y-arena/carnearena-05-heart-map-key-art": {
+    "width": 1200,
+    "height": 623,
+    "widths": [
+      640,
+      960,
+      1200
+    ],
+    "fingerprint": "v1-a91860ee5b46a1c4"
+  },
+  "projects/coop-editorial/coop-01-corridor": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      640,
+      960,
+      1086
+    ],
+    "fingerprint": "v1-40af7b455cabb58d"
+  },
+  "projects/coop-editorial/coop-02-lounge": {
+    "width": 1397,
+    "height": 1126,
+    "widths": [
+      640,
+      960,
+      1280,
+      1397
+    ],
+    "fingerprint": "v1-c733359f6d4c2391"
+  },
+  "projects/coop-editorial/coop-03-wood-wall": {
+    "width": 1099,
+    "height": 1431,
+    "widths": [
+      640,
+      960,
+      1099
+    ],
+    "fingerprint": "v1-961fcfee04451b04"
+  },
+  "projects/coop-editorial/coop-04-blue-conference": {
+    "width": 1424,
+    "height": 1105,
+    "widths": [
+      640,
+      960,
+      1280,
+      1424
+    ],
+    "fingerprint": "v1-d059ea2332dcd484"
+  },
+  "projects/coop-editorial/coop-05-wood-edge-detail": {
+    "width": 1444,
+    "height": 1089,
+    "widths": [
+      640,
+      960,
+      1280,
+      1444
+    ],
+    "fingerprint": "v1-2ae13a83df770bab"
+  },
+  "projects/house-that-america-built/houseamerica-01-exterior-split": {
+    "width": 3840,
+    "height": 2157,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "fingerprint": "v1-39206a8a3194f5c9"
+  },
+  "projects/house-that-america-built/houseamerica-02-artist-portrait": {
+    "width": 2636,
+    "height": 3840,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-3ad3707e5cd39456"
+  },
+  "projects/house-that-america-built/houseamerica-03-exterior-gallery": {
+    "width": 3840,
+    "height": 2565,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-585ac5503c62791b"
+  },
+  "projects/house-that-america-built/houseamerica-04-transport": {
+    "width": 3840,
+    "height": 2534,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-412213ad86d0e9a8"
+  },
+  "projects/letwika-residence/letwika-00-hero-pergola-dining": {
+    "width": 1000,
+    "height": 1400,
+    "widths": [
+      640,
+      960,
+      1000
+    ],
+    "fingerprint": "v1-d2c4ab38b7fa8dde"
+  },
+  "projects/letwika-residence/letwika-01-pavilion-canyon-view": {
+    "width": 1650,
+    "height": 1230,
+    "widths": [
+      640,
+      960,
+      1280,
+      1650
+    ],
+    "fingerprint": "v1-7ca2a9aaf1f735b4"
+  },
+  "projects/letwika-residence/letwika-02-pool-black-volume": {
+    "width": 1320,
+    "height": 1650,
+    "widths": [
+      640,
+      960,
+      1280,
+      1320
+    ],
+    "fingerprint": "v1-b2c4c58276f0e2b3"
+  },
+  "projects/letwika-residence/letwika-03-living-room-glass-wall": {
+    "width": 1400,
+    "height": 1108,
+    "widths": [
+      640,
+      960,
+      1280,
+      1400
+    ],
+    "fingerprint": "v1-def2ce34a3733c42"
+  },
+  "projects/letwika-residence/letwika-04-rooftop-lounge": {
+    "width": 1400,
+    "height": 1166,
+    "widths": [
+      640,
+      960,
+      1280,
+      1400
+    ],
+    "fingerprint": "v1-4a8bfb21858087c8"
+  },
+  "projects/letwika-residence/letwika-05-dining-pavilion-night": {
+    "width": 1398,
+    "height": 1650,
+    "widths": [
+      640,
+      960,
+      1280,
+      1398
+    ],
+    "fingerprint": "v1-a5744150c384f77c"
+  },
+  "projects/letwika-residence/letwika-06-blue-walkway-night": {
+    "width": 1320,
+    "height": 1650,
+    "widths": [
+      640,
+      960,
+      1280,
+      1320
+    ],
+    "fingerprint": "v1-04beee510ce3f0a9"
+  },
+  "projects/letwika-residence/letwika-07-blue-walkway-day": {
+    "width": 985,
+    "height": 1400,
+    "widths": [
+      640,
+      960,
+      985
+    ],
+    "fingerprint": "v1-64a001616d187e6d"
+  },
+  "projects/lhuillier-flagship/lhuillier-01-showroom": {
+    "width": 1680,
+    "height": 1261,
+    "widths": [
+      640,
+      960,
+      1280,
+      1680
+    ],
+    "fingerprint": "v1-b99f83fcc9d37f5c"
+  },
+  "projects/lhuillier-flagship/lhuillier-02-lounge": {
+    "width": 520,
+    "height": 390,
+    "widths": [
+      520
+    ],
+    "fingerprint": "v1-bfacf3c7365a2a39"
+  },
+  "projects/lhuillier-flagship/lhuillier-03-vitrine": {
+    "width": 3630,
+    "height": 2465,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-f1f624a536147604"
+  },
+  "projects/malibu-ranch-house/pardo-01-exterior": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      960,
+      1280,
+      1600
+    ],
+    "fingerprint": "v1-f5b4de6e98399b2d"
+  },
+  "projects/malibu-ranch-house/pardo-02-kitchen-dining": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      960,
+      1280,
+      1600
+    ],
+    "fingerprint": "v1-90d6f9bf9b16df0a"
+  },
+  "projects/malibu-ranch-house/pardo-03-hallway": {
+    "width": 1600,
+    "height": 2399,
+    "widths": [
+      640,
+      960,
+      1280,
+      1600
+    ],
+    "fingerprint": "v1-553f63f647b99b92"
+  },
+  "projects/malibu-ranch-house/pardo-04-living": {
+    "width": 2580,
+    "height": 1451,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-ca80e43e48edb5e7"
+  },
+  "projects/malibu-ranch-house/pardo-05-valley": {
+    "width": 2048,
+    "height": 1151,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-dc49aab1e93fe365"
+  },
+  "projects/malibu-ranch-house/pardo-06-detail": {
+    "width": 2048,
+    "height": 2750,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-ff22e59f65ec5311"
+  },
+  "projects/malibu-ranch-house/pardo-07-dining-pendants": {
+    "width": 2048,
+    "height": 1366,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-84da08b1101201a3"
+  },
+  "projects/palos-verdes-residence/palosverdes-01-aerial-dusk-corner": {
+    "width": 5279,
+    "height": 2965,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "fingerprint": "v1-d6587e7f576312fc"
+  },
+  "projects/palos-verdes-residence/palosverdes-02-pavilion-dusk": {
+    "width": 5476,
+    "height": 3652,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-24a767b9cbc5a03b"
+  },
+  "projects/palos-verdes-residence/palosverdes-03-entry-hall": {
+    "width": 3654,
+    "height": 5476,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-4e83be03dbe4d6b4"
+  },
+  "projects/palos-verdes-residence/palosverdes-04-living-vaulted-dusk": {
+    "width": 5478,
+    "height": 3655,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-405d03586ee4bf4c"
+  },
+  "projects/palos-verdes-residence/palosverdes-05-living-pool-view": {
+    "width": 5476,
+    "height": 3652,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-c3687c0e9fc78381"
+  },
+  "projects/palos-verdes-residence/palosverdes-06-living-console": {
+    "width": 5475,
+    "height": 3653,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-bd799186fa2456ca"
+  },
+  "projects/palos-verdes-residence/palosverdes-07-hall-stained-glass": {
+    "width": 3653,
+    "height": 5476,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-0690f724d88656f9"
+  },
+  "projects/palos-verdes-residence/palosverdes-08-pool-pergola-dusk": {
+    "width": 5477,
+    "height": 3654,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-69d92b23226ba96b"
+  },
+  "projects/palos-verdes-residence/palosverdes-09-patio-dining": {
+    "width": 5476,
+    "height": 3654,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-d72a30eab33b2e9c"
+  },
+  "projects/palos-verdes-residence/palosverdes-10-courtyard-dusk": {
+    "width": 5477,
+    "height": 3652,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-68c0fd56dcca37e9"
+  },
+  "projects/palos-verdes-residence/palosverdes-11-courtyard-night": {
+    "width": 5475,
+    "height": 3652,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-c82df3e3900ae819"
+  },
+  "projects/palos-verdes-residence/palosverdes-12-pool-twilight-fence": {
+    "width": 5481,
+    "height": 3656,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-cfbb93a8b44ecc94"
+  },
+  "projects/palos-verdes-residence/palosverdes-13-pool-dusk-palms": {
+    "width": 5478,
+    "height": 3654,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-fa5a433a7f59c299"
+  },
+  "projects/palos-verdes-residence/palosverdes-14-garden-path-gate": {
+    "width": 5475,
+    "height": 3653,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-e4b7ae8b63bb5796"
+  },
+  "projects/palos-verdes-residence/palosverdes-15-pavilion-dusk-close": {
+    "width": 5476,
+    "height": 3653,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-2deb3c54b6eb72fa"
+  },
+  "projects/palos-verdes-residence/palosverdes-16-pool-night": {
+    "width": 5476,
+    "height": 3654,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-634d79e367606af7"
+  },
+  "projects/palos-verdes-residence/palosverdes-17-living-wave-mural": {
+    "width": 5481,
+    "height": 3664,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-1ee8b11a49ce202a"
+  },
+  "projects/palos-verdes-residence/palosverdes-18-aerial-golf-course": {
+    "width": 5479,
+    "height": 3653,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-a85617afa5d3c9cc"
+  },
+  "projects/palos-verdes-residence/palosverdes-19-aerial-night-property": {
+    "width": 5275,
+    "height": 2966,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-d322e0448e0171b6"
+  },
+  "projects/palos-verdes-residence/palosverdes-20-pool-terrace": {
+    "width": 5276,
+    "height": 2963,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-42ab5172ace7747c"
+  },
+  "projects/preston-residence/preston-01-bocce-dusk": {
+    "width": 1629,
+    "height": 1080,
+    "widths": [
+      640,
+      960,
+      1280,
+      1629
+    ],
+    "fingerprint": "v1-b3826e18532d84b1"
+  },
+  "projects/preston-residence/preston-02-bocce-day": {
+    "width": 1620,
+    "height": 1080,
+    "widths": [
+      640,
+      960,
+      1280,
+      1620
+    ],
+    "fingerprint": "v1-3f66d487c20d2251"
+  },
+  "projects/preston-residence/preston-03-pool-day": {
+    "width": 1620,
+    "height": 1080,
+    "widths": [
+      640,
+      960,
+      1280,
+      1620
+    ],
+    "fingerprint": "v1-a5b4b2f0d347b656"
+  },
+  "projects/preston-residence/preston-04-pool-dusk": {
+    "width": 1625,
+    "height": 1080,
+    "widths": [
+      640,
+      960,
+      1280,
+      1625
+    ],
+    "fingerprint": "v1-5f2e4a6739fd2099"
+  },
+  "projects/preston-residence/preston-05-pool-deck-east": {
+    "width": 1620,
+    "height": 1080,
+    "widths": [
+      640,
+      960,
+      1280,
+      1620
+    ],
+    "fingerprint": "v1-f0780b66a352ff54"
+  },
+  "projects/preston-residence/preston-06-pool-balcony-elevation": {
+    "width": 1080,
+    "height": 1620,
+    "widths": [
+      640,
+      960,
+      1080
+    ],
+    "fingerprint": "v1-62c2092f1676442a"
+  },
+  "projects/preston-residence/preston-07-living-dining-pool-day": {
+    "width": 1621,
+    "height": 1080,
+    "widths": [
+      640,
+      960,
+      1280,
+      1621
+    ],
+    "fingerprint": "v1-ba795308c13c81f6"
+  },
+  "projects/preston-residence/preston-08-living-dining-pool-dusk": {
+    "width": 1620,
+    "height": 1080,
+    "widths": [
+      640,
+      960,
+      1280,
+      1620
+    ],
+    "fingerprint": "v1-0d04e848efb0d3f7"
+  },
+  "projects/preston-residence/preston-09-living-room-dusk": {
+    "width": 1620,
+    "height": 1080,
+    "widths": [
+      640,
+      960,
+      1280,
+      1620
+    ],
+    "fingerprint": "v1-265036271a6e70b8"
+  },
+  "projects/preston-residence/preston-10-kitchen-day": {
+    "width": 1613,
+    "height": 1080,
+    "widths": [
+      640,
+      960,
+      1280,
+      1613
+    ],
+    "fingerprint": "v1-8d29eca78a3aadc9"
+  },
+  "projects/preston-residence/preston-11-kitchen-elevation-night": {
+    "width": 1625,
+    "height": 1080,
+    "widths": [
+      640,
+      960,
+      1280,
+      1625
+    ],
+    "fingerprint": "v1-0cf666a73c3b5421"
+  },
+  "projects/preston-residence/preston-12-sculpture-lounge": {
+    "width": 1620,
+    "height": 1080,
+    "widths": [
+      640,
+      960,
+      1280,
+      1620
+    ],
+    "fingerprint": "v1-d9825e97a6b4acb8"
+  },
+  "projects/preston-residence/preston-13-stairs-day": {
+    "width": 1080,
+    "height": 1620,
+    "widths": [
+      640,
+      960,
+      1080
+    ],
+    "fingerprint": "v1-ddb2959c16743e8e"
+  },
+  "projects/preston-residence/preston-14-stairs-skylight": {
+    "width": 1080,
+    "height": 1620,
+    "widths": [
+      640,
+      960,
+      1080
+    ],
+    "fingerprint": "v1-4b5e2062b205fcc0"
+  },
+  "projects/preston-residence/preston-15-upstairs-hall": {
+    "width": 1620,
+    "height": 1080,
+    "widths": [
+      640,
+      960,
+      1280,
+      1620
+    ],
+    "fingerprint": "v1-896e5e6613ce4c6f"
+  },
+  "projects/preston-residence/preston-16-primary-nook": {
+    "width": 1080,
+    "height": 1522,
+    "widths": [
+      640,
+      960,
+      1080
+    ],
+    "fingerprint": "v1-4577f816e479b8d8"
+  },
+  "projects/preston-residence/preston-17-primary-bath": {
+    "width": 1020,
+    "height": 1080,
+    "widths": [
+      640,
+      960,
+      1020
+    ],
+    "fingerprint": "v1-6fdd8848e0845781"
+  },
+  "projects/preston-residence/preston-18-guest-bedroom": {
+    "width": 1620,
+    "height": 1080,
+    "widths": [
+      640,
+      960,
+      1280,
+      1620
+    ],
+    "fingerprint": "v1-0026b45536a9bf11"
+  },
+  "projects/preston-residence/preston-19-guesthouse-living": {
+    "width": 1622,
+    "height": 1080,
+    "widths": [
+      640,
+      960,
+      1280,
+      1622
+    ],
+    "fingerprint": "v1-ad0d4dfd9c199cfb"
+  },
+  "projects/preston-residence/preston-20-guesthouse-bedroom": {
+    "width": 1620,
+    "height": 1080,
+    "widths": [
+      640,
+      960,
+      1280,
+      1620
+    ],
+    "fingerprint": "v1-268a962ab2b10d5b"
+  },
+  "projects/scandinavian-design-lacma/scandinavian-01-green-platforms": {
+    "width": 3840,
+    "height": 2319,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-4c4a0680845a35c6"
+  },
+  "projects/scandinavian-design-lacma/scandinavian-02-marimekko-textiles": {
+    "width": 3840,
+    "height": 2531,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-e5a730f42b2cdf68"
+  },
+  "projects/scandinavian-design-lacma/scandinavian-03-blue-platform-chairs": {
+    "width": 3840,
+    "height": 2560,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-da611b3a3a79351f"
+  },
+  "projects/scandinavian-design-lacma/scandinavian-04-coral-room": {
+    "width": 3840,
+    "height": 2296,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "fingerprint": "v1-8e39386df7264a30"
+  },
+  "projects/wasatch-residence/wasatch-01-facade": {
+    "width": 6720,
+    "height": 4480,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "fingerprint": "v1-3adbc0a55b0162fa"
+  },
+  "projects/wasatch-residence/wasatch-02-pool-dusk": {
+    "width": 6639,
+    "height": 4411,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-52b2733aa7f0e8d7"
+  },
+  "projects/wasatch-residence/wasatch-03-living-pingpong": {
+    "width": 6720,
+    "height": 4480,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-e343eec688446a62"
+  },
+  "projects/wasatch-residence/wasatch-04-living-fireplace": {
+    "width": 6720,
+    "height": 4480,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-6463d77d1e1272f3"
+  },
+  "projects/wasatch-residence/wasatch-05-kitchen": {
+    "width": 6720,
+    "height": 4480,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-394d82034b7d6685"
+  },
+  "projects/wasatch-residence/wasatch-06-stair-dog": {
+    "width": 6648,
+    "height": 4454,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-b15e23d8e9294656"
+  },
+  "projects/wasatch-residence/wasatch-07-courtyard-swing": {
+    "width": 4188,
+    "height": 6478,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-7ea5306ed2d0a761"
+  },
+  "projects/wasatch-residence/wasatch-08-master-bath": {
+    "width": 6720,
+    "height": 4480,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-bf3ee152cb1b1530"
+  },
+  "projects/wasatch-residence/wasatch-09-shower": {
+    "width": 4480,
+    "height": 6720,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-09c3bc1b51c01c8d"
+  },
+  "projects/wasatch-residence/wasatch-10-entry-path": {
+    "width": 4480,
+    "height": 6720,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-76383b8642a727c6"
+  },
+  "projects/westridge-residence/westridge-01-entry-screen": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-0b57ba99712c3940"
+  },
+  "projects/westridge-residence/westridge-02-entry-open": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-e816fced86ec6978"
+  },
+  "projects/westridge-residence/westridge-03-deck-court": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-ddf536ec89cf2e60"
+  },
+  "projects/westridge-residence/westridge-04-deck-steps": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-fed250d85435ac73"
+  },
+  "projects/westridge-residence/westridge-05-court-tree": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-24c38aae815f3557"
+  },
+  "projects/westridge-residence/westridge-06-study": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-93db7236a6be8659"
+  },
+  "projects/westridge-residence/westridge-07-lounge": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-1922d367a934ff79"
+  },
+  "projects/westridge-residence/westridge-08-primary-bath": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-c4a3cccb6e6aa293"
+  },
+  "projects/westridge-residence/westridge-09-bath-shower": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-eb666487f40598b4"
+  },
+  "projects/westridge-residence/westridge-10-deck-dining": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-5e0c487172c2cdfd"
+  },
+  "projects/westridge-residence/westridge-11-living-fireplace": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-aec38c844a975659"
+  },
+  "projects/westridge-residence/westridge-12-living-hearth": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-e64b647db15b954d"
+  },
+  "projects/westridge-residence/westridge-13-living-view": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-a50b62df107ade65"
+  },
+  "projects/westridge-residence/westridge-14-living-open-plan": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-a3fa52ff0eef0b4d"
+  },
+  "projects/westridge-residence/westridge-15-living-to-kitchen": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-1d9dfa720033e52f"
+  },
+  "projects/westridge-residence/westridge-16-dining-deck": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-ca8b2af23f711f7c"
+  },
+  "projects/westridge-residence/westridge-17-dining-millwork": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-04c97e4bc8ab61ec"
+  },
+  "projects/westridge-residence/westridge-18-dining-island": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-907aa73befa1db2b"
+  },
+  "projects/westridge-residence/westridge-19-kitchen-island": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-0d98b220a895f057"
+  },
+  "projects/westridge-residence/westridge-20-kitchen-marble": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-89729898d54be004"
+  },
+  "projects/westridge-residence/westridge-21-kitchen-range": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-5119b736c2e5cc27"
+  },
+  "projects/westridge-residence/westridge-22-kitchen-island-view": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-b696bf2d82b25d91"
+  },
+  "projects/westridge-residence/westridge-23-dining-hearth": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-11cc77c4b0cea40f"
+  },
+  "projects/westridge-residence/westridge-24-bedroom-view": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-9e5df486622e14aa"
+  },
+  "projects/westridge-residence/westridge-25-bedroom-suite": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-937a2b4c9eaa2250"
+  },
+  "projects/westridge-residence/westridge-26-bedroom-wardrobe": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-f6dfadb8edeced9f"
+  },
+  "projects/westridge-residence/westridge-27-bath-tub": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-3f11b50c1b985217"
+  },
+  "projects/westridge-residence/westridge-28-bath-view": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-b4520bf515eb7d13"
+  },
+  "projects/westridge-residence/westridge-29-bath-shower-tile": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-36bc2ebcf592feb7"
+  },
+  "projects/westridge-residence/westridge-30-bedroom-millwork": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-fd3e3871a830b208"
+  },
+  "projects/westridge-residence/westridge-31-hall-millwork": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-8fcc5fc19805fadf"
+  },
+  "projects/westridge-residence/westridge-32-bedroom-desk": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-d4a8695c8b898073"
+  },
+  "projects/westridge-residence/westridge-33-bedroom-vanity": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-e40ecdf0cd54bb6d"
+  },
+  "projects/westridge-residence/westridge-34-bedroom-guest": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-53f854bc5ba305ae"
+  },
+  "projects/westridge-residence/westridge-35-bath-blue-vanity": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-47e361b688d5d2e5"
+  },
+  "projects/westridge-residence/westridge-36-bath-blue-tub": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      640,
+      960,
+      1024
+    ],
+    "fingerprint": "v1-761f6aa5221390d4"
+  },
+  "projects/westridge-residence/westridge-37-bath-blue-shower": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-76235679614b7779"
+  },
+  "projects/westridge-residence/westridge-38-family-skylight": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-44530ad9294ded65"
+  },
+  "projects/westridge-residence/westridge-39-family-glazing": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-22ecb1913321162d"
+  },
+  "projects/westridge-residence/westridge-40-deck-living": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-443f49043fb32c20"
+  },
+  "projects/westridge-residence/westridge-41-deck-walkway": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-4a6ff9f878ff8df8"
+  },
+  "projects/westridge-residence/westridge-42-deck-kitchen": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-03c27ffd6913d636"
+  },
+  "projects/westridge-residence/westridge-43-deck-lounge": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-2c23b4e5eb263d9f"
+  },
+  "projects/westridge-residence/westridge-44-canyon-view": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-210c40ed8b550f54"
+  },
+  "projects/westridge-residence/westridge-45-skyline-view": {
+    "width": 2048,
+    "height": 766,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-99cf338c58871b1b"
+  },
+  "projects/westridge-residence/westridge-46-court-glazing": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-2d1be5dafde4c0ed"
+  },
+  "projects/westridge-residence/westridge-47-court-tree-kitchen": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-e9539e41d7235648"
+  },
+  "projects/westridge-residence/westridge-48-court-figure": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-1d6673346b57812c"
+  },
+  "projects/westridge-residence/westridge-49-stair-glazed": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-3544fcf7ce159c89"
+  },
+  "projects/westridge-residence/westridge-50-street-carport": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-458dbfabcc974778"
+  },
+  "projects/westridge-residence/westridge-51-entry-golden": {
+    "width": 2048,
+    "height": 1366,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-c81b240a54c46f81"
+  },
+  "projects/westridge-residence/westridge-52-street-long": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-6e99782de68a7521"
+  },
+  "projects/westridge-residence/westridge-53-primary-stair": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-2bf2afba542550cf"
+  },
+  "projects/westridge-residence/westridge-54-primary-deck": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-4f0414c06cd9b6a1"
+  },
+  "projects/westridge-residence/westridge-55-primary-steel": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-8e667ab61378e04c"
+  },
+  "projects/westridge-residence/westridge-56-primary-open": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-f64667956a8c8102"
+  },
+  "projects/westridge-residence/westridge-57-bath-deck-walk": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-f357e77dbad62471"
+  },
+  "projects/westridge-residence/westridge-58-primary-bath-tubs": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-717edc9546044bd3"
+  },
+  "projects/westridge-residence/westridge-59-bath-tub-deck": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      640,
+      960,
+      1024
+    ],
+    "fingerprint": "v1-5eda106a38f41d0c"
+  },
+  "projects/westridge-residence/westridge-60-shower-stone": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      640,
+      960,
+      1024
+    ],
+    "fingerprint": "v1-359bdbb98b7ee0f3"
+  },
+  "projects/westridge-residence/westridge-61-closet": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      640,
+      960,
+      1024
+    ],
+    "fingerprint": "v1-0115068565ce709b"
+  },
+  "projects/westridge-residence/westridge-62-spa-dusk": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-106c5532d1be1818"
+  },
+  "projects/westridge-residence/westridge-63-spa-deck": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-6025e28f07686c1d"
+  },
+  "projects/westridge-residence/westridge-64-street-dusk": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-432a0375f76ee259"
+  },
+  "projects/westridge-residence/westridge-65-street-dusk-oak": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-7f860bf503e18245"
+  },
+  "projects/westridge-residence/westridge-66-garage-dusk": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-c114234408ffa648"
+  },
+  "projects/westridge-residence/westridge-67-skyline-dusk": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-992d67b6e690f5ac"
+  },
+  "projects/westridge-residence/westridge-68-canyon-elevation-dusk": {
+    "width": 2048,
+    "height": 1151,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-d7d8c0dde3022e11"
+  },
+  "projects/westridge-residence/westridge-69-aerial-dusk": {
+    "width": 2048,
+    "height": 1151,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920,
+      2048
+    ],
+    "fingerprint": "v1-5575a9652ca7b50f"
+  },
+  "projects/westridge-residence/westridge-70-canyon-structure-dusk": {
+    "width": 2048,
+    "height": 1151,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-bcbffaea1a2a1be0"
+  },
+  "projects/westridge-residence/westridge-71-canyon-wide-dusk": {
+    "width": 2048,
+    "height": 1151,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-63389a57a840f956"
+  },
+  "projects/westridge-residence/westridge-72-court-night": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-307d726150b2414d"
+  },
+  "projects/westridge-residence/westridge-73-court-night-screen": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-80f0acd78613152b"
+  },
+  "projects/westridge-residence/westridge-74-court-night-tree": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-ce1f432560510293"
+  },
+  "projects/westridge-residence/westridge-75-spa-night": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-21b678fc2276154a"
+  },
+  "projects/westridge-residence/westridge-76-skyline-night": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-72b3378eee24c569"
+  },
+  "projects/westridge-residence/westridge-77-skyline-blue-hour": {
+    "width": 2048,
+    "height": 1151,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-cdc407e92d8d1c08"
+  },
+  "projects/westridge-residence/westridge-78-sunset-canyon": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-9dc0acce7699dfca"
+  },
+  "projects/westridge-residence/westridge-79-sunset-skyline": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-36bbd375920049bf"
+  },
+  "projects/westridge-residence/westridge-80-sunset-wide": {
+    "width": 2048,
+    "height": 1151,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-405fadce29441a0d"
+  },
+  "projects/westridge-residence/westridge-81-sunburst": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-b62afab0b86663f9"
+  },
+  "projects/westridge-residence/westridge-82-canyon-sunset-elevation": {
+    "width": 2048,
+    "height": 1151,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-6dee4403d3d95b86"
+  },
+  "projects/westridge-residence/westridge-83-canyon-two-levels": {
+    "width": 2048,
+    "height": 1151,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-4b96798c542783fd"
+  },
+  "projects/westridge-residence/westridge-84-canyon-angle": {
+    "width": 2048,
+    "height": 1151,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-1acb0503ad5ddd61"
+  },
+  "projects/westridge-residence/westridge-85-court-sunset": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-883e88684f8a0255"
+  },
+  "projects/westridge-residence/westridge-86-dining-sunset": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-478c268e67433878"
+  },
+  "projects/westridge-residence/westridge-87-bedroom-sunset": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-baa23abda23ea240"
+  },
+  "projects/westridge-residence/westridge-88-living-sunset": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-67edbddd5f0f513b"
+  },
+  "projects/westridge-residence/westridge-89-living-deck-sunset": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-fe8e5b95abcdbb83"
+  },
+  "projects/westridge-residence/westridge-90-living-open-sunset": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-0d581a39579d4c57"
+  },
+  "projects/westridge-residence/westridge-91-stair-orange": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      640,
+      960,
+      1024
+    ],
+    "fingerprint": "v1-2f48be06617d758e"
+  },
+  "projects/westridge-residence/westridge-92-spa-sunset": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-a412029282c57a88"
+  },
+  "projects/wild-beast-calarts/wildbeast-01-open-shell": {
+    "width": 900,
+    "height": 657,
+    "widths": [
+      640,
+      900
+    ],
+    "fingerprint": "v1-8e281334d5ca3ac0"
+  },
+  "projects/wild-beast-calarts/wildbeast-02-interior": {
+    "width": 512,
+    "height": 768,
+    "widths": [
+      512
+    ],
+    "fingerprint": "v1-81bd8a8c1e15c3f2"
+  },
+  "projects/wild-beast-calarts/wildbeast-03-ceiling": {
+    "width": 512,
+    "height": 768,
+    "widths": [
+      512
+    ],
+    "fingerprint": "v1-7471f946d17822d3"
+  },
+  "projects/wild-beast-calarts/wildbeast-04-exterior-day": {
+    "width": 792,
+    "height": 528,
+    "widths": [
+      640,
+      792
+    ],
+    "fingerprint": "v1-d8ecd1c30303c21f"
+  },
+  "projects/wild-beast-calarts/wildbeast-05-model": {
+    "width": 1985,
+    "height": 1200,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "fingerprint": "v1-93c4c351814f12ee"
+  },
+  "projects/wild-beast-calarts/wildbeast-06-model-aerial": {
+    "width": 877,
+    "height": 600,
+    "widths": [
+      640,
+      877
+    ],
+    "fingerprint": "v1-0c09baea8fa6278a"
+  }
+}
