@@ -1,11 +1,24 @@
-/** The four ways to work with the firm, shown on the homepage. */
+/** The four engagement models shown on the homepage and services page. */
 export const capabilities = [
-  { title: 'Preconstruction', body: 'A real budget and schedule before your drawings are final.' },
-  { title: 'General contracting', body: 'Your whole project under one contract.' },
-  { title: 'Construction management', body: 'We oversee work you’ve contracted elsewhere.' },
   {
-    title: 'Hands-on craftsmanship',
+    title: 'Preconstruction',
+    body: 'A real budget and schedule before your drawings are final.',
+    points: ['A real number, early', 'A schedule you can plan around'],
+  },
+  {
+    title: 'General Contracting',
+    body: 'Your whole project under one contract.',
+    points: ['Every trade managed for you', 'An owner on site'],
+  },
+  {
+    title: 'Construction Management',
+    body: 'We oversee work you’ve contracted elsewhere.',
+    points: ['Your budget, tracked', 'A clear record of every decision'],
+  },
+  {
+    title: 'Hands-On Craftsmanship',
     body: 'Our own crews do the critical structure and finishes.',
+    points: ['Structure done right', 'Finishes you’ll touch and see'],
   },
 ];
 
@@ -29,4 +42,28 @@ export const includedWithEveryContract = [
   'A budget you can read',
   'Every last detail finished',
   'Full records and warranty',
+];
+
+export const trades = [
+  'Structural Steel',
+  'Board-Formed Concrete',
+  'Window Walls',
+  'White Oak',
+  'Blackened Steel',
+  'Polished Concrete',
+  'Plaster',
+  'Cast Stone',
+  'Linear Lighting',
+  'Thermal Glazing',
+];
+
+export const disciplines = [
+  'Preconstruction',
+  'Ground-Up Construction',
+  'Custom Residences',
+  'Commercial Buildouts',
+  'Major Renovations',
+  'Construction Management',
+  'Design-Build',
+  'Tenant Improvements',
 ];

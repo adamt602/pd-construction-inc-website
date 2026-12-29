@@ -1,0 +1,176 @@
+---
+/** Sticky progress bar with one jump link per phase; driven by scripts/phase-tracker.ts. */
+import type { ProcessPhase } from '../../data/process';
+import { padIndex } from '../../utils/format';
+
+interface Props {
+  phases: ProcessPhase[];
+}
+
+const { phases } = Astro.props;
+---
+
+<nav aria-label="Project phases" data-phase-tracker>
+  <div class="status" aria-hidden="true">
+    <span class="position">
+      Phase <span data-phase-number>01</span> of {padIndex(phases.length)}
+    </span>
+    <span class="name" data-phase-name>
+      {phases[0]?.title}
+    </span>
+    <span class="percent">
+      <span data-phase-percent>0</span>% complete
+    </span>
+  </div>
+  <div class="bar" aria-hidden="true"></div>
+  <ol>
+    {phases.map(({ title }, index) => (
+      <li>
+        <a href={`#phase-${index + 1}`}>
+          <span class="number">{padIndex(index + 1)}</span>
+          <span class="title">{title}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  nav {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 8px;
+    padding: 18px 56px;
+    border-block: 1px solid var(--color-line);
+    background: rgb(255 255 255 / 93%);
+    backdrop-filter: blur(10px);
+  }
+
+  .status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: baseline;
+  }
+
+  .position {
+    color: var(--color-tan-text);
+    font-size: 12px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .name {
+    color: var(--color-ink);
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.01em;
+  }
+
+  .percent {
+    margin-left: auto;
+    color: var(--color-muted);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+  }
+
+  .bar {
+    height: 2px;
+    background: linear-gradient(var(--color-tan-light), var(--color-tan-light)) no-repeat
+      var(--color-track);
+    background-size: calc(var(--progress, 0) * 100%) 100%;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1px;
+    margin-top: 2px;
+    border: 1px solid var(--color-track);
+    background: var(--color-track);
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+    padding: 10px 12px;
+    background: #fff;
+    color: var(--color-muted);
+    transition: background 0.3s ease;
+  }
+
+  a:is(:hover, [aria-current]) {
+    background: #faf6ee;
+  }
+
+  a[aria-current] {
+    color: var(--color-ink);
+  }
+
+  .number {
+    font-size: 12px;
+    font-weight: var(--weight-heavy);
+    letter-spacing: 0.14em;
+  }
+
+  a:is([aria-current], :global(.is-done)) .number {
+    color: var(--color-tan-text);
+  }
+
+  .title {
+    overflow: hidden;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* On phones the phase list collapses to a row of segments. */
+  @media (max-width: 899px) {
+    nav {
+      padding: 14px 22px;
+    }
+
+    ol {
+      gap: 4px;
+      border: 0;
+      background: none;
+    }
+
+    a {
+      position: relative;
+      height: 3px;
+      padding: 0;
+      background: var(--color-line);
+    }
+
+    /* Enlarges the touch target around a thin segment. */
+    a::after {
+      position: absolute;
+      inset: -11px 0;
+      content: '';
+    }
+
+    a:global(.is-done) {
+      background: var(--color-tan);
+    }
+
+    a[aria-current] {
+      background: var(--color-tan-light);
+      transform: scaleY(1.9);
+    }
+
+    a > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+</style>

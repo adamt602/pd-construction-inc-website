@@ -18,7 +18,7 @@ const mapUrl =
     tabindex="-1"
   ></iframe>
   <div class="pin" aria-hidden="true">
-    <img src="/images/branding/pd-logo.svg" alt="" width="34" height="15" />
+    <img src="/images/branding/pd-logo.svg" alt="" width="42" height="14" />
   </div>
   <div class="pin-shadow" aria-hidden="true"></div>
   <a
@@ -27,7 +27,7 @@ const mapUrl =
     rel="noreferrer noopener"
     aria-label={`Open directions to ${fullAddress}`}
   >
-    <span>{street}</span>
+    <span>{shortAddress}</span>
   </a>
 </div>
 
@@ -80,7 +80,8 @@ const mapUrl =
     padding: 8px 14px;
     background: rgb(255 255 255 / 88%);
     color: var(--color-ink);
-    font-size: 16px;
+    font-size: 15px;
+    letter-spacing: 0.02em;
   }
 
   a:hover span {

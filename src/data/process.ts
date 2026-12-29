@@ -60,7 +60,15 @@ export const weeklyReport = [
 
 /** What happens after the contact form is sent. */
 export const inquirySteps = [
-  { title: 'An owner reads it', when: 'Within 1 business day' },
-  { title: 'We have a 20-minute call', when: 'Within the first week' },
-  { title: 'We walk the site and send a written range', when: '1–2 weeks' },
+  {
+    title: 'An owner reads it',
+    body: 'If we’re not the right fit, we’ll say so.',
+    when: 'Within 1 business day',
+  },
+  {
+    title: 'A short call',
+    body: 'Twenty minutes on scope, site, timeline and budget.',
+    when: 'Within the first week',
+  },
+  { title: 'Site walk and a written range', body: 'No obligation.', when: '1–2 weeks' },
 ];

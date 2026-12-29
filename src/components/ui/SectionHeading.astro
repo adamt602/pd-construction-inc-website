@@ -1,0 +1,53 @@
+---
+/** Eyebrow, title and an optional aside (a note or a button) aligned to the right. */
+interface Props {
+  title: string;
+  eyebrow?: string;
+  note?: string;
+  font?: 'sans' | 'serif';
+}
+
+const { title, eyebrow, note, font = 'sans' } = Astro.props;
+---
+
+<div class:list={['heading', `heading--${font}`]}>
+  <div>
+    {eyebrow && <span class="text-eyebrow">{eyebrow}</span>}
+    <h2 class:list={['title-section', `title-section--${font}`]} data-motion="lines">
+      {title}
+    </h2>
+  </div>
+  {note && <p class="note">{note}</p>}
+  <slot />
+</div>
+
+<style>
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 44px;
+  }
+
+  .heading--serif {
+    margin-bottom: 40px;
+  }
+
+  .heading--serif h2 {
+    margin-bottom: 40px;
+  }
+
+  .note {
+    max-width: 320px;
+    color: var(--color-muted);
+    font: 17px / 1.6 var(--font-serif);
+  }
+
+  @media (max-width: 760px) {
+    .heading--serif h2 {
+      margin-bottom: 0;
+    }
+  }
+</style>

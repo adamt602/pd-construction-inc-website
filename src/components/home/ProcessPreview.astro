@@ -1,0 +1,110 @@
+---
+import { processPhases } from '../../data/process';
+import { padIndex } from '../../utils/format';
+---
+
+<ol data-reveal="custom">
+  {processPhases.map(({ title, duration }, index) => (
+    <li data-reveal="drop" style={`--reveal-delay: ${200 + index * 120}ms`}>
+      <span class="text-index">{padIndex(index + 1)}</span>
+      <h3>{title}</h3>
+      <span class="duration">{duration}</span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+    padding-top: 8px;
+  }
+
+  /* The line joining the phases; it draws itself once the list scrolls into view. */
+  ol::before {
+    position: absolute;
+    top: 14px;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--color-track);
+    content: '';
+    transform-origin: left;
+    transition: transform 1.1s var(--ease-out) 120ms;
+  }
+
+  :global(.js) ol:not(:global(.is-revealed))::before {
+    transform: scaleX(0);
+  }
+
+  li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  li::before {
+    width: 12px;
+    height: 12px;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    background: var(--color-tan);
+    box-shadow: 0 0 0 5px #fff;
+    content: '';
+  }
+
+  .text-index {
+    font-weight: var(--weight-heavy);
+    letter-spacing: 0.14em;
+  }
+
+  h3 {
+    font-size: 17px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .duration {
+    margin-top: 6px;
+    color: var(--color-muted);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 899px) {
+    ol {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    ol::before {
+      top: 16px;
+      right: auto;
+      bottom: 24px;
+      left: 5px;
+      width: 2px;
+      height: auto;
+      background: linear-gradient(var(--color-tan-light), var(--color-tan));
+      transform-origin: top;
+    }
+
+    :global(.js) ol:not(:global(.is-revealed))::before {
+      transform: scaleY(0);
+    }
+
+    li {
+      padding-left: 30px;
+    }
+
+    li::before {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      background: var(--color-tan-light);
+    }
+  }
+</style>

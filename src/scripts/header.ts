@@ -1,9 +1,15 @@
-import { requireElement } from './dom';
+import { onScrollFrame, requireElement } from './dom';
+
+const COMPACT_AFTER = 40;
 
 const header = requireElement('[data-header]');
-const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
-window.addEventListener('scroll', updateHeader, { passive: true });
-updateHeader();
+const progress = requireElement('[data-scroll-progress]');
+
+onScrollFrame(() => {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.transform = `scaleX(${Math.min(1, window.scrollY / Math.max(1, scrollable))})`;
+  header.classList.toggle('is-compact', window.scrollY > COMPACT_AFTER);
+});
 
 const menu = requireElement<HTMLDialogElement>('[data-menu]');
 requireElement('[data-menu-open]').addEventListener('click', () => menu.showModal());

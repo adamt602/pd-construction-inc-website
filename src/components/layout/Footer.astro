@@ -1,109 +1,196 @@
 ---
-import { primaryNavigation, routes } from '../../config/navigation';
+import { routes } from '../../config/navigation';
 import { site } from '../../config/site';
-import { formatPhone, mailHref, telHref } from '../../utils/format';
+import { formatPhone, telHref } from '../../utils/format';
+import Icon from '../ui/Icon.astro';
 import NewsletterForm from './NewsletterForm.astro';
-
-const links = [
-  ...primaryNavigation,
-  { label: 'Photos', href: routes.gallery },
-  { label: 'Contact', href: routes.contact },
-];
+import SocialLink from './SocialLink.astro';
 ---
 
 <footer>
+  <div class="wordmark" data-reveal aria-hidden="true">
+    PD Construction
+  </div>
+  <a class="back-to-top" href="#main">
+    <Icon name="arrow-up" size={16} strokeWidth={1.8} />
+    Back to top
+  </a>
   <div class="columns">
-    <address>
-      <h2>{site.name}</h2>
-      <a href={telHref(site.phone)}>{formatPhone(site.phone)}</a>
-      <a href={mailHref(site.email)}>{site.email}</a>
-      <span>
-        {site.address.street}
-        <br />
-        {site.address.city}, {site.address.state} {site.address.postalCode}
-      </span>
-    </address>
-    <nav aria-label="Footer">
-      <ul>
-        {links.map(({ label, href }) => (
-          <li>
-            <a {href}>{label}</a>
-          </li>
-        ))}
+    <div class="column">
+      <img
+        src="/images/branding/pd-logo.svg"
+        alt={site.name}
+        width="168"
+        height="55"
+        loading="lazy"
+      />
+      <p class="blurb">
+        Licensed general contractor in {site.region} since {site.foundingYear}.
+      </p>
+    </div>
+    <div class="column">
+      <h2>Contact</h2>
+      <a href={telHref(site.phone)}>{formatPhone(site.phone, '-')}</a>
+      <a class="project-link" href={routes.contact}>
+        Start a project &nbsp;
+        <span class="symbol" aria-hidden="true">
+          →
+        </span>
+      </a>
+    </div>
+    <div class="column">
+      <h2>Credentials</h2>
+      <ul class="facts">
+        <li>{site.license}</li>
+        <li>Licensed, bonded &amp; insured</li>
+        <li>{site.region}</li>
       </ul>
-    </nav>
-    <NewsletterForm />
+    </div>
+    <div class="column column--follow">
+      <h2>Follow</h2>
+      <SocialLink network="instagram" label="Instagram" href={site.social.instagram} />
+      <NewsletterForm />
+    </div>
   </div>
   <div class="legal">
     <span>
-      © {site.copyrightYear} {site.name}
+      © {site.copyrightYear} {site.name} — All rights reserved
     </span>
-    <span>{site.license}. Licensed, bonded and insured.</span>
-    <a href={site.social.instagram} target="_blank" rel="noreferrer noopener">
-      Instagram
-    </a>
-    <a href={routes.privacy}>Privacy</a>
+    <a href={routes.privacy}>Privacy Policy</a>
   </div>
 </footer>
 
 <style>
   footer {
-    max-width: var(--page-width);
+    padding: 36px var(--gutter) 28px;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-ink);
+  }
+
+  .wordmark {
+    margin-bottom: 40px;
+    color: transparent;
+    font-size: clamp(38px, 11vw, 150px);
+    font-weight: var(--weight-heavy);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-align: center;
+    text-transform: uppercase;
+    user-select: none;
+    -webkit-text-stroke: 1px #ded8cc;
+  }
+
+  .back-to-top {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    width: max-content;
+    margin: 0 auto 28px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .columns,
+  .legal {
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 64px var(--gutter) 32px;
-    font-size: 16px;
+    border-top: 1px solid var(--color-line);
   }
 
   .columns {
     display: grid;
-    grid-template-columns: 1.2fr 1fr 1.2fr;
-    gap: 48px;
+    grid-template-columns: 1.4fr 0.9fr 0.9fr 1.5fr;
+    gap: 40px;
     align-items: start;
+    padding-top: 34px;
   }
 
-  address {
-    display: grid;
-    gap: 6px;
-    justify-items: start;
-    font-style: normal;
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .column--follow {
+    gap: 8px;
+    align-items: stretch;
   }
 
   h2 {
-    margin-bottom: 8px;
-    font-size: 18px;
+    margin-bottom: 2px;
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.55;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
   }
 
-  ul {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 24px;
+  .blurb {
+    max-width: 34ch;
+    color: var(--color-body);
+    font: 16px / 1.6 var(--font-serif);
+    text-wrap: pretty;
   }
 
-  a {
-    display: inline-block;
-    padding: 5px 0;
+  .project-link {
+    color: var(--color-muted);
+    font-size: 12px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+  }
+
+  .project-link:hover {
     color: var(--color-ink);
   }
 
-  a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .facts {
+    display: grid;
+    gap: 12px;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .legal {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 24px;
+    gap: 16px;
     align-items: center;
-    margin-top: 56px;
+    justify-content: space-between;
+    margin-top: 46px;
     padding-top: 20px;
-    border-top: 1px solid var(--color-line);
+    border-color: #f0ece3;
     color: var(--color-muted);
-    font-size: 14px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .legal a {
+    border-bottom: 1px solid #ddd7cc;
     color: inherit;
+    transition:
+      color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .legal a:hover {
+    border-color: var(--color-tan);
+    color: var(--color-ink);
+  }
+
+  @media (max-width: 760px) {
+    .wordmark {
+      font-size: 10.4vw;
+    }
   }
 
   @media (max-width: 899px) {

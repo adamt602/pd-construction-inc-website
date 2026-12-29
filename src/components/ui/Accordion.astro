@@ -4,25 +4,29 @@ interface Props {
   /** Shared by the group so the browser closes the others. */
   name: string;
   items: { title: string; body: string | string[] }[];
+  numbered?: boolean;
+  /** Whether the first item starts open. */
+  startOpen?: boolean;
 }
 
-const { name, items } = Astro.props;
+import { padIndex } from '../../utils/format';
+
+const { name, items, numbered = false, startOpen = true } = Astro.props;
 ---
 
-<div class="accordion">
-  {items.map(({ title, body }) => (
-    <details {name}>
+<div class:list={['accordion', numbered && 'accordion--numbered']}>
+  {items.map((item, index) => (
+    <details {name} open={startOpen && index === 0}>
       <summary>
-        <h3 class="subtitle">{title}</h3>
+        {numbered && <span class="text-index number">{padIndex(index + 1)}</span>}
+        <span class="title">{item.title}</span>
         <span class="icon" aria-hidden="true">
           +
         </span>
       </summary>
-      <div class="body prose">
-        {[body].flat().map((paragraph) => (
-          <p>{paragraph}</p>
-        ))}
-      </div>
+      {[item.body].flat().map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
     </details>
   ))}
 </div>
@@ -36,6 +40,12 @@ const { name, items } = Astro.props;
 
   details {
     border-bottom: 1px solid var(--color-line);
+    transition: background 0.3s ease;
+  }
+
+  details[open],
+  summary:hover {
+    background: var(--color-surface);
   }
 
   details::details-content {
@@ -57,7 +67,7 @@ const { name, items } = Astro.props;
     display: flex;
     gap: 18px;
     align-items: center;
-    padding: 24px 0;
+    padding: 20px 18px 20px 0;
     list-style: none;
     cursor: pointer;
   }
@@ -66,17 +76,18 @@ const { name, items } = Astro.props;
     display: none;
   }
 
-  h3 {
+  .title {
     flex: 1;
-  }
-
-  summary:hover h3 {
-    color: var(--color-tan-text);
+    color: var(--color-ink);
+    font-size: 17px;
+    font-weight: var(--weight-semibold);
+    line-height: 1.4;
+    transition: color 0.25s ease;
   }
 
   .icon {
     color: var(--color-muted);
-    font-size: 28px;
+    font-size: 20px;
     line-height: 1;
     transition: transform 0.35s var(--ease-out);
   }
@@ -85,9 +96,31 @@ const { name, items } = Astro.props;
     transform: rotate(45deg);
   }
 
-  .body {
-    display: grid;
-    gap: 18px;
-    padding: 0 0 30px;
+  details[open] :is(.title, .icon) {
+    color: var(--color-tan-text);
+  }
+
+  p {
+    max-width: 60ch;
+    padding: 0 18px 24px 0;
+    font: 17px / 1.75 var(--font-serif);
+  }
+
+  .accordion--numbered summary {
+    gap: 20px;
+    padding: 22px 18px;
+  }
+
+  .accordion--numbered .title {
+    font-size: clamp(15px, 1.5vw, 18px);
+  }
+
+  .accordion--numbered p {
+    max-width: calc(62ch + 82px);
+    padding: 0 18px 26px 64px;
+  }
+
+  .number {
+    flex: 0 0 26px;
   }
 </style>

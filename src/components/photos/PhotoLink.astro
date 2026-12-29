@@ -26,7 +26,8 @@ const { full, srcset } = resolveImage(image);
   <Picture {image} {alt} {sizes} class="cover-image" />
   {label && (
     <span class="label" aria-hidden="true">
-      {label}
+      <span>{label}</span>
+      <span class="zoom">View ↗</span>
     </span>
   )}
 </a>
@@ -55,21 +56,30 @@ const { full, srcset } = resolveImage(image);
 
   .label {
     position: absolute;
-    bottom: 14px;
-    left: 14px;
-    padding: 6px 12px;
-    background: #fff;
-    color: var(--color-ink);
-    font-size: 15px;
-    opacity: 0;
-    transform: translateY(8px);
-    transition:
-      opacity 0.25s ease,
-      transform 0.35s var(--ease-out);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    gap: 14px;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: rgb(20 20 20 / 72%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transform: translateY(102%);
+    transition: transform 0.55s var(--ease-out);
+    backdrop-filter: blur(6px);
+  }
+
+  .zoom {
+    color: var(--color-tan-light);
+    white-space: nowrap;
   }
 
   a:is(:hover, :focus-visible) .label {
-    opacity: 1;
     transform: none;
   }
 </style>

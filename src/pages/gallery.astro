@@ -1,9 +1,9 @@
 ---
 import GalleryGrid from '../components/gallery/GalleryGrid.astro';
-import WorkTabs from '../components/projects/WorkTabs.astro';
-import CallToAction from '../components/sections/CallToAction.astro';
-import PageHead from '../components/sections/PageHead.astro';
+import PageTitle from '../components/sections/PageTitle.astro';
+import Button from '../components/ui/Button.astro';
 import FilterBar from '../components/ui/FilterBar.astro';
+import { routes } from '../config/navigation';
 import { getProjects } from '../data/projects';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { collectGalleryPhotos } from '../utils/gallery';
@@ -23,26 +23,57 @@ const filters = [
 ---
 
 <BaseLayout
-  title="Photos"
-  description="Photos of homes and commercial spaces built by PD Construction Inc. in Southern California."
+  title="Gallery"
+  description="A closer look at the details, textures, and finishes in homes and commercial spaces built by PD Construction Inc."
 >
-  <PageHead title="Photos">
-    <WorkTabs />
-  </PageHead>
-  <section class="section" aria-label="All photos">
-    <div class="filter">
-      <FilterBar label="Filter photos by project" target={GRID_ID} options={filters} />
-    </div>
+  <PageTitle>Gallery</PageTitle>
+  <section class="intro" aria-label="Gallery introduction">
+    <p>Filter by project, or open any photo full screen.</p>
+    <FilterBar label="Filter photographs by project" target={GRID_ID} options={filters} />
+  </section>
+  <section class="photographs" aria-label="Photographs">
     <GalleryGrid id={GRID_ID} {photos} />
   </section>
-  <CallToAction
-    image="projects/alma-switch-house/alma-05-court-glazing"
-    alt="Alma Switch House central courtyard ringed by steel-framed glazing"
-  />
+  <section class="closing" aria-label="Gallery call to action">
+    <h2 class="title-section title-section--sans">Want this level of finish?</h2>
+    <Button href={routes.contact} arrow>
+      Contact us
+    </Button>
+  </section>
 </BaseLayout>
 
 <style>
-  .filter {
-    margin-bottom: 24px;
+  .intro,
+  .closing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 var(--gutter) 44px;
+  }
+
+  .intro p {
+    max-width: 560px;
+    margin-top: 14px;
+    color: var(--color-muted);
+    font: 17px / 1.55 var(--font-serif);
+  }
+
+  .photographs {
+    padding: 0 var(--gutter) 110px;
+  }
+
+  .closing {
+    gap: 32px;
+    align-items: center;
+    padding-bottom: 130px;
+  }
+
+  @media (max-width: 760px) {
+    .photographs,
+    .closing {
+      padding-bottom: 62px;
+    }
   }
 </style>

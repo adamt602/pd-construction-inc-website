@@ -1,6 +1,6 @@
 import { expect, test } from './fixtures';
 
-const destinations = ['Projects', 'Services', 'Process', 'About'];
+const destinations = ['Projects', 'Gallery', 'Services', 'Process', 'About'];
 
 test('primary navigation and contact button reach every page', async ({ page, isMobile }) => {
   test.skip(isMobile, 'desktop only');
@@ -44,19 +44,10 @@ test('mobile menu opens, closes, returns focus and navigates', async ({ page, is
   await expect(menu).toBeHidden();
 });
 
-test('projects and photos are two views of the same work', async ({ page }) => {
-  await page.goto('/projects/');
-  const views = page.getByRole('navigation', { name: 'View work as' });
-  await views.getByRole('link', { name: 'All photos' }).click();
-  await expect(page).toHaveURL('/gallery/');
-  await views.getByRole('link', { name: 'Projects' }).click();
-  await expect(page).toHaveURL('/projects/');
-});
-
 test('unknown addresses show the 404 page', async ({ page, failures }) => {
   const response = await page.goto('/no-such-page/');
   expect(response?.status()).toBe(404);
-  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '404' })).toBeVisible();
   await page.getByRole('link', { name: 'Go to the homepage' }).click();
   await expect(page).toHaveURL('/');
   failures.length = 0; // The 404 itself is expected.
@@ -64,5 +55,5 @@ test('unknown addresses show the 404 page', async ({ page, failures }) => {
 
 test('the original homepage address still works', async ({ page }) => {
   await page.goto('/index.html');
-  await expect(page.locator('h1')).toContainText('We build custom homes');
+  await expect(page.locator('h1')).toContainText('Building Modern Spaces');
 });

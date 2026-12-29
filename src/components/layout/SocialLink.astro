@@ -1,0 +1,78 @@
+---
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  network: 'instagram';
+  label: string;
+  href: string;
+}
+
+const { network, label, href } = Astro.props;
+---
+
+<a {href} target="_blank" rel="noreferrer noopener" aria-label={`PD Construction on ${label}`}>
+  <Icon name={network} size={15} strokeWidth={1.7} />
+  <span>{label}</span>
+  <span class="arrow" aria-hidden="true">
+    ↗
+  </span>
+</a>
+
+<style>
+  a {
+    position: relative;
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    padding: 13px 16px;
+    overflow: hidden;
+    border: 1px solid #ddd7cc;
+    color: var(--color-ink);
+    font-size: 12px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: color 0.35s ease;
+  }
+
+  /* Dark panel that slides up behind the label. */
+  a::before {
+    position: absolute;
+    inset: 0;
+    background: var(--color-ink);
+    content: '';
+    transform: translateY(101%);
+    transition: transform 0.5s cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  a > :global(*) {
+    position: relative;
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.75, 0.25, 1),
+      opacity 0.35s ease;
+  }
+
+  .arrow {
+    margin-left: auto;
+    font-size: 14px;
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+
+  a:is(:hover, :focus-visible) {
+    color: #fff;
+  }
+
+  a:is(:hover, :focus-visible)::before {
+    transform: none;
+  }
+
+  a:is(:hover, :focus-visible) .arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  a:hover > :global(svg) {
+    transform: rotate(-8deg) scale(1.12);
+  }
+</style>

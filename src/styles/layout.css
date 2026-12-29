@@ -1,17 +1,19 @@
 .section {
-  max-width: var(--page-width);
-  margin-inline: auto;
   padding: 0 var(--gutter) var(--section-gap);
 }
 
-/* Section heading with an optional link on the right. */
-.section-head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 32px;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: clamp(28px, 4vw, 56px);
+.rule {
+  width: 100%;
+  max-width: 420px;
+  height: 1px;
+  margin: 2px 0 10px;
+  border: 0;
+  background: var(--color-tan);
+}
+
+.rule--short {
+  width: 64px;
+  margin-bottom: 8px;
 }
 
 .cover-image {

@@ -1,31 +1,42 @@
 ---
 import { routes } from '../../config/navigation';
 import { serviceAreas } from '../../data/company';
+import Button from '../ui/Button.astro';
+import SplitPanel from '../ui/SplitPanel.astro';
+
+interface Props {
+  /** Adds a link to the contact page. */
+  showContactLink?: boolean;
+}
 ---
 
-<section class="section">
-  <h2 class="title" data-motion="lines">
-    Where we build
-  </h2>
-  <p class="areas" data-motion="rise">
-    {serviceAreas.join(', ')}.
-  </p>
-  <p class="lead">
-    Somewhere else? <a href={routes.contact}>Ask us.</a>
-  </p>
-</section>
+<SplitPanel eyebrow="Where we build" title="We build close to home.">
+  <p class="text-body">That keeps an owner on site daily. Somewhere else? Ask us.</p>
+  {Astro.props.showContactLink && (
+    <Button href={routes.contact} arrow>
+      Ask about your site
+    </Button>
+  )}
+  <ul slot="aside">
+    {serviceAreas.map((area) => (
+      <li>{area}</li>
+    ))}
+  </ul>
+</SplitPanel>
 
 <style>
-  .areas {
-    max-width: 34ch;
-    margin: 24px 0 18px;
-    color: var(--color-ink);
-    font-size: clamp(20px, 2.3vw, 30px);
-    line-height: 1.4;
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
-  a {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  li {
+    padding: 11px 16px;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 14px;
+    letter-spacing: 0.05em;
   }
 </style>
