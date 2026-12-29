@@ -1,72 +1,231 @@
 ---
 /**
- * A house that goes up as the page scrolls, one stage per project phase
+ * A house built from the ground up, played once when it is first seen
  * (scripts/house-build.ts). The markup is the finished house, so that is what shows
- * without scripts or with reduced motion. Decorative: the phase list says it in words.
+ * without scripts or with reduced motion.
  *
- * `data-build` is how a part arrives, `data-at` when, on a scale where each phase
- * lasts 1 and construction 3. Parts with `data-until` are only there while building.
+ * `data-build` is how a part arrives, `data-at` when, in seconds. Parts with
+ * `data-until` are only there while building. Crew and machines are moved by the script.
  */
+import { houseSteps } from '../../data/house-build';
 import { processPhases } from '../../data/process';
 import { padIndex } from '../../utils/format';
 
 const COLUMNS = [392, 466, 540, 614, 688, 826];
+const UPPER_COLUMNS = [332, 480, 548, 616, 695];
 const LOWER_PANES = [397, 471, 545, 619];
 /** Left edge and width; the last bay is wider. */
 const UPPER_PANES = [
   [485, 63],
   [553, 63],
   [621, 74],
+] as const;
+const range = (count: number) => Array.from({ length: count }, (_, index) => index);
+const DIG_WIDTH = 85;
+const CREW = ['surveyor', 'assistant', 'foreman', 'ironworker', 'carpenter', 'inspector'];
+const OWNERS = [
+  { id: 'owner', scale: 1 },
+  { id: 'partner', scale: 0.94 },
+  { id: 'child', scale: 0.62 },
 ];
-const BOARDS = Array.from({ length: 13 }, (_, index) => 350 + index * 10);
+const CHECKS = [
+  [610, 422],
+  [420, 232],
+  [584, 232],
+  [510, 160],
+  [784, 352],
+] as const;
+const finalStep = houseSteps.at(-1)!;
 ---
 
-<div class="house" data-house aria-hidden="true">
-  <svg viewBox="0 0 1200 470" preserveAspectRatio="xMidYMid slice" fill="none">
-    {/* Discovery: the bare site, staked out */}
-    <path class="ink" d="M0 400H1200" data-build="draw" data-at="0"></path>
-    <g data-build="drop" data-at="0.4" data-until="3.3" class="tan">
-      <path d="M372 400v-34l16 7-16 7M838 400v-34l16 7-16 7"></path>
-      <path d="M372 388H838" stroke-dasharray="5 6"></path>
-    </g>
+<div class="house" data-house>
+  <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="house-dusk" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#31465f"></stop>
+        <stop offset="0.55" stop-color="#8d8f9c"></stop>
+        <stop offset="1" stop-color="#e9b98a"></stop>
+      </linearGradient>
+      <radialGradient id="house-glow">
+        <stop offset="0" stop-color="#ffdf9e" stop-opacity="0.55"></stop>
+        <stop offset="1" stop-color="#ffdf9e" stop-opacity="0"></stop>
+      </radialGradient>
+      <clipPath id="house-pit">
+        <path d="M346 396H872L856 446H362Z"></path>
+      </clipPath>
+      <clipPath id="house-pool">
+        <path d="M120 396H300V438H168L120 420Z"></path>
+      </clipPath>
+    </defs>
 
-    {/* Preconstruction: the drawing */}
-    <g data-build="draw" data-at="1" data-until="5" class="tan">
+    {/* Sky and land */}
+    <g data-build="fade" data-at="41" data-for="3">
+      <rect width="1200" height="402" fill="url(#house-dusk)"></rect>
+      <path
+        class="stars"
+        d="M150 60h.1M262 118h.1M348 44h.1M470 92h.1M610 38h.1M742 82h.1M866 48h.1M980 104h.1M1090 58h.1"
+      ></path>
+    </g>
+    <path
+      class="hills"
+      d="M0 330Q120 262 250 306T520 296Q660 236 800 292T1040 270Q1130 252 1200 296V400H0Z"
+    ></path>
+    <rect class="soil" y="400" width="1200" height="120"></rect>
+    <path class="strata" d="M0 456Q300 446 600 460T1200 452M0 492Q320 500 640 488T1200 496"></path>
+    <path class="ground" d="M0 400H1200"></path>
+
+    {/* Discovery: stakes, string and the survey */}
+    <g data-build="drop" data-at="1.8" data-until="13.4" class="tan">
+      <path d="M346 402v-34l16 7-16 7M872 402v-34l16 7-16 7M609 402v-26"></path>
+    </g>
+    <path class="tan" d="M346 386H872" data-build="draw" data-at="2.4" data-until="13.4"></path>
+    <g data-person-gear class="ink" data-build="fade" data-at="0.9" data-until="4.2">
+      <path d="M226 400l12-34 12 34M238 366v34"></path>
+      <rect class="gold" x="230" y="356" width="17" height="10"></rect>
+    </g>
+    <path class="laser" d="M248 361H868" data-build="draw" data-at="1.8" data-until="3.8"></path>
+
+    {/* Preconstruction: the drawing, then its dimensions */}
+    <g data-build="draw" data-at="4.2" data-for="2" data-until="26" class="tan">
       <path d="M330 282V182H700V282Z"></path>
       <path d="M384 400V292H834V400"></path>
       <path d="M318 182V170H716V182ZM700 292V282H858V292Z"></path>
       <path d="M704 400V146H742V400"></path>
       <path d="M480 182V282M548 182V282M616 182V282M466 292V400M540 292V400M614 292V400"></path>
+      <path d="M366 400V414H850V400"></path>
     </g>
-
-    {/* Planning: measured, and the materials and crane are booked */}
-    <g data-build="draw" data-at="2" data-until="4.6" class="tan">
+    <g data-build="draw" data-at="6.4" data-for="1.4" data-until="13" class="tan">
       <path d="M330 126H700M330 118v16M700 118v16"></path>
-      <path d="M290 182V400M282 182h16M282 400h16"></path>
-    </g>
-    <g data-build="rise" data-at="2.4" data-until="5.6" class="ink">
-      <path d="M884 400V66M898 400V66"></path>
-      <path
-        d="M884 400l14-26-14-26 14-26-14-26 14-26-14-26 14-26-14-26 14-26-14-26 14-26-14-26"
-        stroke-width="1"
-      ></path>
-      <path d="M470 76H944M470 88H898M891 44L520 76M891 44L940 76M891 44V66"></path>
-      <path class="solid" d="M924 76h20v22h-20z"></path>
-    </g>
-    <g data-build="crane" data-at="3" data-until="5.6" class="ink">
-      <path d="M600 88V136M592 136h16"></path>
+      <path d="M290 182V400M282 182h16"></path>
+      <path d="M742 260H858M742 252v16M858 252v16"></path>
     </g>
 
-    {/* Construction: slab, frame, floors, roof, walls */}
+    {/* Planning: permit board and materials */}
+    <g data-build="drop" data-at="9.3" data-until="36.6" class="ink">
+      <path d="M306 400v-44"></path>
+      <rect class="paper" x="286" y="328" width="40" height="30"></rect>
+      <path stroke-width="1.5" d="M293 336h26M293 342h26M293 348h14"></path>
+      <path class="stamp" d="M311 349l3 3 6-7"></path>
+    </g>
+    <g data-stack="lumber" data-until="33">
+      {range(3).map((row) => (
+        <rect class="lumber" x="1046" y={391 - row * 9} width="86" height="8" />
+      ))}
+    </g>
+    <g data-stack="steel" data-until="28">
+      {range(2).map((row) => (
+        <rect class="steel" x="960" y={393 - row * 8} width="78" height="5" />
+      ))}
+    </g>
+
+    {/* Construction, below ground: dig, rebar, footings, backfill */}
+    <path
+      class="pile"
+      d="M1000 400Q1030 350 1066 346T1150 400Z"
+      data-build="rise"
+      data-at="13.8"
+      data-for="3.6"
+      data-until="22"
+    ></path>
+    <g clip-path="url(#house-pool)">
+      {range(2).map((index) => (
+        <rect
+          class="pit"
+          x={210 - index * 92}
+          y="396"
+          width="93"
+          height="50"
+          data-build="dig"
+          data-at={14.2 + index * 0.5}
+        />
+      ))}
+    </g>
+    <path class="shell" d="M121 402V420L168 437H299V402" data-build="draw" data-at="19.6"></path>
+    <g clip-path="url(#house-pit)">
+      {range(7).map((index) => (
+        <rect
+          class="pit"
+          x={330 + index * DIG_WIDTH}
+          y="396"
+          width={DIG_WIDTH + 1}
+          height="52"
+          data-build="dig"
+          data-at={15 + index * 0.36}
+        />
+      ))}
+      <path
+        class="backfill"
+        d="M340 414H880V448H340Z"
+        data-build="rise"
+        data-at="20.8"
+        data-for="0.8"
+      ></path>
+      <path
+        class="backfill"
+        d="M340 400H366V416H340ZM850 400H880V416H850Z"
+        data-build="rise"
+        data-at="21.2"
+      ></path>
+    </g>
+    {COLUMNS.map((x, index) => (
+      <g>
+        <path
+          class="rebar"
+          d={`M${x - 14} 440h33M${x - 14} 435h33M${x - 2} 440V404M${x + 7} 440V404`}
+          data-build="draw"
+          data-at={18 + index * 0.12}
+        />
+        <rect
+          class="concrete"
+          x={x - 17}
+          y="430"
+          width="39"
+          height="15"
+          data-build="rise"
+          data-at={19.4 + index * 0.14}
+        />
+        <rect
+          class="concrete"
+          x={x - 5}
+          y="412"
+          width="15"
+          height="19"
+          data-build="rise"
+          data-at={20 + index * 0.12}
+        />
+      </g>
+    ))}
+    <path
+      class="rebar"
+      d="M372 408H844M396 402v10M444 402v10M492 402v10M540 402v10M588 402v10M636 402v10M684 402v10M732 402v10M780 402v10M828 402v10"
+      data-build="draw"
+      data-at="21.3"
+    ></path>
     <rect
       class="concrete"
       x="366"
       y="400"
       width="484"
       height="14"
-      data-build="grow"
-      data-at="3"
+      data-build="pour"
+      data-at="22"
+      data-for="1.3"
     ></rect>
+
+    {/* Construction, structure: crane, core, steel, decks */}
+    <g data-build="rise" data-at="23" data-for="1" data-until="33.4" class="ink">
+      <path d="M884 400V66M898 400V66"></path>
+      <path
+        stroke-width="1"
+        d="M884 400l14-26-14-26 14-26-14-26 14-26-14-26 14-26-14-26 14-26-14-26 14-26-14-26"
+      ></path>
+      <path d="M440 76H944M440 88H898M891 44L500 76M891 44L940 76M891 44V66"></path>
+      <path class="solid" d="M924 76h20v22h-20z"></path>
+    </g>
+    <g data-hook data-build="fade" data-at="23.9" data-until="29.6" class="ink">
+      <path class="solid" d="M-8 84h16v7H-8z"></path>
+      <path data-cable d="M0 91V92"></path>
+    </g>
     <rect
       class="core"
       x="704"
@@ -74,7 +233,8 @@ const BOARDS = Array.from({ length: 13 }, (_, index) => 350 + index * 10);
       width="38"
       height="254"
       data-build="rise"
-      data-at="3.3"
+      data-at="23.6"
+      data-for="1.6"
     ></rect>
     {COLUMNS.map((x, index) => (
       <rect
@@ -84,19 +244,11 @@ const BOARDS = Array.from({ length: 13 }, (_, index) => 350 + index * 10);
         width="5"
         height="108"
         data-build="rise"
-        data-at={3.4 + index * 0.08}
+        data-at={23.9 + index * 0.12}
       />
     ))}
-    <rect
-      class="steel"
-      x="330"
-      y="282"
-      width="374"
-      height="10"
-      data-build="drop"
-      data-at="4"
-    ></rect>
-    {[332, 480, 548, 616, 695].map((x, index) => (
+    <rect class="steel" x="330" y="282" width="374" height="10" data-lift="24.8"></rect>
+    {UPPER_COLUMNS.map((x, index) => (
       <rect
         class="steel"
         {x}
@@ -104,136 +256,261 @@ const BOARDS = Array.from({ length: 13 }, (_, index) => 350 + index * 10);
         width="5"
         height="100"
         data-build="rise"
-        data-at={4.3 + index * 0.07}
+        data-at={26.4 + index * 0.1}
       />
     ))}
-    <rect
-      class="roof"
-      x="742"
-      y="282"
-      width="118"
-      height="10"
-      data-build="drop"
-      data-at="4.5"
-    ></rect>
-    <rect
-      class="roof"
-      x="316"
-      y="170"
-      width="388"
-      height="12"
-      data-build="drop"
-      data-at="4.8"
-    ></rect>
-    <rect
-      class="wood"
-      x="337"
-      y="182"
-      width="143"
-      height="100"
-      data-build="rise"
-      data-at="5.2"
-    ></rect>
-    <rect
-      class="wall"
-      x="742"
-      y="292"
-      width="84"
-      height="108"
-      data-build="rise"
-      data-at="5.3"
-    ></rect>
+    <rect class="roof" x="742" y="282" width="118" height="10" data-lift="26.4"></rect>
+    <rect class="roof" x="316" y="170" width="388" height="12" data-lift="28"></rect>
 
-    {/* Quality control: glass and finishes */}
-    {UPPER_PANES.map(([x, width], index) => (
+    {/* Construction, walls: studs, then pipes and wires, then sheathing */}
+    {range(9).map((index) => (
       <rect
-        class="glass"
-        {x}
+        class="lumber"
+        x={341 + index * 16.5}
         y="182"
-        {width}
+        width="4"
         height="100"
-        data-build="fade"
-        data-at={6 + index * 0.1}
+        data-build="rise"
+        data-at={29.6 + index * 0.07}
       />
     ))}
-    {LOWER_PANES.map((x, index) => (
+    {range(5).map((index) => (
       <rect
-        class="glass"
-        {x}
+        class="lumber"
+        x={746 + index * 18.5}
         y="292"
-        width="69"
+        width="4"
         height="108"
-        data-build="fade"
-        data-at={6.2 + index * 0.1}
+        data-build="rise"
+        data-at={30.1 + index * 0.07}
       />
     ))}
     <path
-      class="board"
-      d={BOARDS.map((x) => `M${x} 182V282`).join('')}
+      class="pipe"
+      d="M717 408V300H756V372M717 300V188M717 300H400V318"
       data-build="draw"
-      data-at="6.1"
+      data-at="31.1"
+      data-for="1.4"
+      data-until="34"
     ></path>
-    <rect
-      class="wood"
-      x="762"
-      y="314"
-      width="44"
-      height="86"
-      data-build="fade"
-      data-at="6.5"
-    ></rect>
-    <path class="ink" d="M798 352v16" data-build="fade" data-at="6.6"></path>
-
-    {/* Handover: lights on, garden in */}
-    {UPPER_PANES.map(([x, width], index) => (
+    <path
+      class="wire"
+      d="M729 408V306H812V350M729 306V276H352V232H470M600 276V206M506 306V318"
+      data-build="draw"
+      data-at="31.5"
+      data-for="1.4"
+      data-until="34"
+    ></path>
+    <path
+      class="board"
+      d="M742 292H826V400H742Z"
+      fill="#fff"
+      stroke="none"
+      data-build="sweep"
+      data-at="33.4"
+      data-for="1"
+    ></path>
+    {range(13).map((index) => (
       <rect
-        class="light"
-        {x}
+        class="siding"
+        x={337 + index * 11}
         y="182"
-        {width}
+        width="11"
         height="100"
-        data-build="fade"
-        data-at={7.3 + index * 0.1}
+        data-build="hang"
+        data-at={33.6 + index * 0.2}
       />
     ))}
-    {LOWER_PANES.map((x, index) => (
-      <rect
-        class="light"
-        {x}
-        y="292"
-        width="69"
-        height="108"
-        data-build="fade"
-        data-at={7 + index * 0.1}
-      />
+
+    {/* Glass, door and rooms */}
+    {[
+      ...LOWER_PANES.map((x) => [x, 292, 69, 108]),
+      ...UPPER_PANES.map(([x, w]) => [x, 182, w, 100]),
+    ].map(([x, y, width, height], index) => (
+      <g>
+        <rect
+          class="glass"
+          {x}
+          {y}
+          {width}
+          {height}
+          data-build="slide"
+          data-at={33.6 + index * 0.4}
+        />
+        <rect
+          class="light"
+          {x}
+          {y}
+          {width}
+          {height}
+          data-build="fade"
+          data-at={42.2 + ((index * 3) % 7) * 0.24}
+        />
+        <path
+          class="glint"
+          d={`M${x! + 12} ${y! + 44}l22-32M${x! + 20} ${y! + 48}l14-20`}
+          data-build="fade"
+          data-at={34.1 + index * 0.4}
+        />
+      </g>
     ))}
-    <g data-build="fade" data-at="7.4" class="furniture">
-      <path d="M506 294v22M496 316h20l-4 8h-12z"></path>
+    <g data-build="fade" data-at="36.2" class="furniture">
+      <path d="M506 292v24M496 316h20l-4 8h-12z"></path>
       <path d="M560 400v-26h48v26M560 384h48"></path>
-      <path d="M414 400v-20h34v20M431 380v-14"></path>
+      <path d="M412 400v-20h40v20M420 380v-10M444 380v-10"></path>
+      <path d="M632 400v-46h40v46M632 370h40M632 385h40"></path>
+      <path d="M572 282v-16h44v16M572 266v-10"></path>
+      <path d="M650 182v18M643 200h14l3 8h-20z"></path>
     </g>
-    <g data-build="rise" data-at="7" class="tree">
-      <path d="M232 400V268M232 330l-22-26M232 312l20-24"></path>
-      <ellipse cx="232" cy="248" rx="54" ry="62"></ellipse>
+    <g data-build="hang" data-at="36">
+      <rect class="siding" x="762" y="314" width="44" height="86"></rect>
+      <path class="ink" d="M798 352v16"></path>
     </g>
-    <g data-build="rise" data-at="7.2" class="tree">
-      <path d="M992 400V290M992 346l20-24"></path>
-      <ellipse cx="992" cy="272" rx="44" ry="52"></ellipse>
+
+    {/* Scaffold in front of the siding */}
+    <g data-build="rise" data-at="32.6" data-for="0.8" data-until="36.8" class="scaffold">
+      <path d="M326 400V176M378 400V176M430 400V176M484 400V176"></path>
+      <path d="M326 400l52-54-52-54 52-54M484 400l-54-54 54-54-54-54" stroke-width="1"></path>
+      <path d="M320 346H490M320 292H490M320 238H490" stroke-width="4"></path>
     </g>
-    <g data-build="rise" data-at="7.4" class="tree">
-      <ellipse cx="340" cy="391" rx="24" ry="13"></ellipse>
-      <ellipse cx="872" cy="389" rx="22" ry="16"></ellipse>
-      <ellipse cx="904" cy="393" rx="18" ry="11"></ellipse>
+
+    {/* Quality control */}
+    {CHECKS.map(([x, y], index) => (
+      <g data-build="pop" data-at={37.7 + index * 0.45} data-until="40.8">
+        <circle class="check" cx={x} cy={y} r="13" />
+        <path class="tick" d={`M${x - 6} ${y}l4 5 8-9`} />
+      </g>
+    ))}
+
+    {/* Handover: water, garden, evening light */}
+    <path
+      class="water"
+      d="M124 406H296V434H169L124 418Z"
+      data-build="rise"
+      data-at="40.6"
+      data-for="1.2"
+    ></path>
+    <path class="paving" d="M304 400H366M850 400H1200" data-build="draw" data-at="40.6"></path>
+    <g data-build="rise" data-at="40.7" data-for="1.3" class="tree">
+      <path d="M66 400V272M66 332l-20-24M66 316l20-24"></path>
+      <ellipse cx="66" cy="250" rx="50" ry="60"></ellipse>
+    </g>
+    <g data-build="rise" data-at="41" data-for="1.3" class="tree">
+      <path d="M936 400V286M936 340l18-22"></path>
+      <ellipse cx="936" cy="268" rx="40" ry="50"></ellipse>
+    </g>
+    <g data-build="rise" data-at="41.3" data-for="1" class="tree">
+      <ellipse cx="334" cy="391" rx="22" ry="12"></ellipse>
+      <ellipse cx="1098" cy="389" rx="24" ry="16"></ellipse>
+      <ellipse cx="1132" cy="393" rx="20" ry="11"></ellipse>
+    </g>
+    <rect
+      class="evening"
+      y="402"
+      width="1200"
+      height="118"
+      data-build="fade"
+      data-at="41"
+      data-for="3"
+    ></rect>
+    <ellipse
+      cx="560"
+      cy="320"
+      rx="330"
+      ry="190"
+      fill="url(#house-glow)"
+      data-build="fade"
+      data-at="43"
+      data-for="1.6"
+    ></ellipse>
+
+    {/* Machines, drawn with their wheels on y = 0 and moved by the script */}
+    <g transform="translate(0 400)">
+      <g data-machine="flatbed">
+        <path class="solid" d="M44-18H190v6H44z"></path>
+        <path class="cab" d="M4-14V-36L14-54H40V-14Z"></path>
+        <path class="window" d="M11-36L18-48H32V-36Z"></path>
+        <g data-load>
+          <rect class="lumber" x="106" y="-42" width="80" height="8"></rect>
+          <rect class="lumber" x="106" y="-33" width="80" height="8"></rect>
+          <rect class="steel" x="52" y="-32" width="50" height="5"></rect>
+          <rect class="steel" x="52" y="-25" width="50" height="5"></rect>
+        </g>
+        {[22, 142, 170].map((x) => (
+          <g data-wheel>
+            <circle class="wheel" cx={x} cy="-10" r="10" />
+            <path class="spoke" d={`M${x - 5}-10h10M${x}-15v10`} />
+          </g>
+        ))}
+      </g>
+      <g data-machine="excavator">
+        <g data-boom>
+          <g data-stick>
+            <path class="arm" d="M-30-78L-60-36"></path>
+            <path class="solid" d="M-68-40l16 6 4 16-14 4-10-10z"></path>
+          </g>
+          <path class="arm" d="M14-34L-6-72L-30-78"></path>
+        </g>
+        <path class="cab" d="M8-14V-38H66V-14Z"></path>
+        <path class="cab" d="M12-38V-62H38V-38Z"></path>
+        <path class="window" d="M16-42V-58H33V-42Z"></path>
+        <rect class="solid" x="0" y="-15" width="72" height="15" rx="7.5"></rect>
+        <path class="spoke" d="M10-7.5h52" stroke-dasharray="4 6"></path>
+      </g>
+      <g data-machine="mixer">
+        <path class="ink" d="M14-30L-30-6" stroke-width="5" data-chute></path>
+        <path class="solid" d="M8-20H140v6H8z"></path>
+        <path class="drum" d="M14-34L30-58L78-64L98-44V-24H30Z"></path>
+        <path class="stripe" d="M22-34L92-54M30-24L98-36" data-drum></path>
+        <path class="cab" d="M104-14V-54H128L140-36V-14Z"></path>
+        <path class="window" d="M112-36V-48H125L133-36Z"></path>
+        {[28, 54, 122].map((x) => (
+          <g data-wheel>
+            <circle class="wheel" cx={x} cy="-10" r="10" />
+            <path class="spoke" d={`M${x - 5}-10h10M${x}-15v10`} />
+          </g>
+        ))}
+      </g>
+      <path class="pour" d="M848-4V34" data-pour></path>
+
+      {/* Crew in hard hats, then the owners */}
+      {CREW.map((id) => (
+        <g data-person={id}>
+          <path class="limb" d="M0-24L-3 0" data-leg />
+          <path class="limb" d="M0-24L3 0" data-leg />
+          <rect class="vest" x="-6" y="-43" width="12" height="21" rx="4" />
+          <path class="limb" d="M2-39L9-28" data-arm />
+          <circle class="skin" cx="0" cy="-49" r="5" />
+          <path class="hat" d="M-6.5-50a6.5 6.5 0 0 1 13 0h2v1.500h-15z" />
+          {id === 'inspector' && <rect class="paper" x="6" y="-34" width="9" height="12" />}
+        </g>
+      ))}
+      {OWNERS.map(({ id, scale }) => (
+        <g data-person={id}>
+          <g transform={`scale(${scale})`}>
+            <path class="limb" d="M0-24L-3 0" data-leg />
+            <path class="limb" d="M0-24L3 0" data-leg />
+            <rect class={`coat coat--${id}`} x="-6" y="-43" width="12" height="22" rx="4" />
+            <circle class="skin" cx="0" cy="-49" r="5" />
+            <path class="hair" d="M-5.5-49a5.5 5.5 0 0 1 11 0z" />
+          </g>
+        </g>
+      ))}
     </g>
   </svg>
-  <p class="caption" data-house-caption>
-    {processPhases.map(({ title }, index) => (
-      <span class:list={[index === processPhases.length - 1 && 'is-current']}>
-        <b>{padIndex(index + 1)}</b>
-        {title}
-      </span>
-    ))}
-  </p>
+
+  <div class="bar">
+    <p aria-hidden="true">
+      <b data-house-phase>
+        {padIndex(finalStep.phase + 1)} {processPhases[finalStep.phase]!.title}
+      </b>
+      <span data-house-step>{finalStep.label}</span>
+    </p>
+    <button type="button" data-house-toggle>
+      Pause
+    </button>
+    <span class="progress" data-house-progress></span>
+  </div>
 </div>
 
 <script>
@@ -242,24 +519,102 @@ const BOARDS = Array.from({ length: 13 }, (_, index) => 350 + index * 10);
 
 <style>
   .house {
-    position: relative;
-    margin-bottom: 40px;
-    overflow: hidden;
-    background: linear-gradient(var(--color-surface), var(--color-placeholder));
+    margin-bottom: 44px;
+    border: 1px solid var(--color-line);
   }
 
   svg {
     display: block;
     width: 100%;
-    aspect-ratio: 1200 / 470;
-    max-height: 68vh;
+    aspect-ratio: 1200 / 520;
+    max-height: 72vh;
+    background: linear-gradient(#f4f6f5, #faf6ec);
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-width: 2;
   }
 
-  [data-until] {
+  /* Only there while building, so not part of the finished house. */
+  [data-until],
+  [data-machine],
+  [data-person],
+  [data-pour] {
     opacity: 0;
+  }
+
+  [data-person='inspector'],
+  [data-person='owner'],
+  [data-person='partner'],
+  [data-person='child'] {
+    opacity: 1;
+  }
+
+  [data-person='inspector'] {
+    transform: translateX(838px);
+  }
+
+  [data-person='owner'] {
+    transform: translateX(872px);
+  }
+
+  [data-person='partner'] {
+    transform: translateX(894px);
+  }
+
+  [data-person='child'] {
+    transform: translateX(912px);
+  }
+
+  .stars {
+    stroke: #fff;
+    stroke-width: 2.5;
+    opacity: 0.8;
+  }
+
+  .hills {
+    fill: #b9b49d;
+    fill-opacity: 0.32;
+  }
+
+  .soil {
+    fill: #d8c9ae;
+  }
+
+  .evening {
+    fill: #31465f;
+    fill-opacity: 0.2;
+  }
+
+  .strata {
+    stroke: #c7b594;
+  }
+
+  .ground {
+    stroke: #7d7f5f;
+    stroke-width: 4;
+  }
+
+  .pit {
+    fill: #f3ebdb;
+  }
+
+  .pile,
+  .backfill {
+    fill: #bda681;
+  }
+
+  .shell {
+    stroke: #a9a595;
+    stroke-width: 6;
+  }
+
+  .water {
+    fill: #7fb4c0;
+  }
+
+  .paving {
+    stroke: #cfc9b9;
+    stroke-width: 5;
   }
 
   .ink {
@@ -271,43 +626,127 @@ const BOARDS = Array.from({ length: 13 }, (_, index) => 350 + index * 10);
     stroke-width: 1.5;
   }
 
+  .laser {
+    stroke: #c4553b;
+    stroke-width: 1.5;
+  }
+
   .solid,
   .roof,
   .steel {
     fill: var(--color-ink);
   }
 
+  .gold,
+  .cab,
+  .hat {
+    fill: #d9a441;
+  }
+
+  .arm {
+    stroke: #d9a441;
+    stroke-width: 9;
+  }
+
+  .window {
+    fill: #dfe8ea;
+  }
+
+  .drum {
+    fill: #cdc7b6;
+    stroke: var(--color-ink);
+  }
+
+  .stripe {
+    stroke: #fff;
+    stroke-width: 5;
+    stroke-dasharray: 14 10;
+  }
+
+  .wheel {
+    fill: #2b2f33;
+  }
+
+  .spoke {
+    stroke: #8f9296;
+  }
+
+  .paper {
+    fill: #fff;
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
+  }
+
+  .stamp {
+    stroke: #6f8a5c;
+    stroke-width: 2.5;
+  }
+
+  .rebar {
+    stroke: #9a5a3a;
+    stroke-width: 1.5;
+  }
+
   .concrete {
-    fill: var(--color-tan);
+    fill: #a9a595;
   }
 
   .core {
     fill: #bdb8a6;
   }
 
-  .wall {
-    fill: #fff;
+  .pour {
+    stroke: #a9a595;
+    stroke-width: 6;
   }
 
-  .wood {
+  .lumber {
+    fill: #d3a873;
+  }
+
+  .siding {
     fill: #a87a4c;
+    stroke: #8b6239;
+    stroke-width: 1;
   }
 
-  .board {
-    stroke: #855c35;
-    stroke-width: 1.5;
+  .pipe {
+    stroke: #4f86a0;
+    stroke-width: 3;
+  }
+
+  .wire {
+    stroke: #d08a2e;
   }
 
   .glass {
-    fill: #c3ced2;
+    fill: #c3d3d9;
+  }
+
+  .glint {
+    stroke: #fff;
+    stroke-opacity: 0.6;
   }
 
   .light {
-    fill: #f3cf8b;
+    fill: #f7cf83;
   }
 
   .furniture {
-    stroke: #7a5a30;
+    stroke: #6d5330;
+  }
+
+  .scaffold {
+    stroke: #8a8f94;
+  }
+
+  .check {
+    fill: #6f8a5c;
+  }
+
+  .tick {
+    stroke: #fff;
+    stroke-width: 3;
   }
 
   .tree path {
@@ -316,13 +755,99 @@ const BOARDS = Array.from({ length: 13 }, (_, index) => 350 + index * 10);
   }
 
   .tree ellipse {
-    fill: #8b9478;
-    fill-opacity: 0.88;
+    fill: #7f8b69;
   }
 
-  /* The list is below the house on phones, so the current phase is named here. */
-  .caption {
+  .limb {
+    stroke: #2f3a4a;
+    stroke-width: 4;
+  }
+
+  .vest {
+    fill: #d9783a;
+  }
+
+  .skin {
+    fill: #c99672;
+  }
+
+  .hair {
+    fill: #3a2c22;
+  }
+
+  .coat {
+    fill: #4d6a80;
+  }
+
+  .coat--partner {
+    fill: #8f4a45;
+  }
+
+  .coat--child {
+    fill: #d9a441;
+  }
+
+  .bar {
+    position: relative;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    padding: 8px 10px 8px 24px;
+    background: #fff;
+  }
+
+  .bar p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    margin: 0;
+    color: var(--color-body);
+    font: 16px / 1.35 var(--font-sans);
+  }
+
+  .bar b {
+    color: var(--color-ink);
+    font-weight: var(--weight-semibold);
+  }
+
+  button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    min-width: 92px;
+    min-height: 44px;
+    border: 1px solid var(--color-line-strong);
+    background: #fff;
+    color: var(--color-ink);
+    font: var(--weight-semibold) 15px / 1 var(--font-sans);
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+  }
+
+  button:hover {
+    border-color: var(--color-ink);
+  }
+
+  .progress {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--color-gold);
+    transform-origin: left;
+  }
+
+  :global(html:not(.js)) button {
     display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      display: none;
+    }
   }
 
   @media (max-width: 899px) {
@@ -334,29 +859,14 @@ const BOARDS = Array.from({ length: 13 }, (_, index) => 350 + index * 10);
       aspect-ratio: 3 / 2;
     }
 
-    .caption {
-      position: absolute;
-      top: 14px;
-      left: 16px;
+    .bar {
+      min-height: 76px;
+      padding-left: 16px;
+    }
+
+    .bar p {
       display: grid;
-      margin: 0;
-      color: var(--color-ink);
-      font: var(--weight-semibold) 15px / 1.3 var(--font-sans);
-    }
-
-    .caption span {
-      grid-area: 1 / 1;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-
-    .caption .is-current {
-      opacity: 1;
-    }
-
-    .caption b {
-      margin-right: 6px;
-      color: var(--color-tan-text);
+      font-size: 15px;
     }
   }
 </style>
