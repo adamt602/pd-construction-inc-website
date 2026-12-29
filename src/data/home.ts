@@ -16,3 +16,23 @@ export const heroSlides = [
     alt: 'A residence courtyard at dusk, glass walls open to a lit pool and living room beyond',
   },
 ];
+
+/** Sections offered by the dot navigation at the right edge of the homepage. */
+export const homeSections = [
+  { id: 'top', label: 'Top' },
+  { id: 'about', label: 'About' },
+  { id: 'numbers', label: 'Numbers' },
+  { id: 'capabilities', label: 'Capabilities' },
+  { id: 'services', label: 'Services' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'compare', label: 'Compare' },
+  { id: 'principles', label: 'Principles' },
+  { id: 'sectors', label: 'Sectors' },
+  { id: 'trades', label: 'Trades' },
+  { id: 'process', label: 'Process' },
+  { id: 'coverage', label: 'Coverage' },
+  { id: 'clients', label: 'Clients' },
+  { id: 'questions', label: 'Questions' },
+  { id: 'transformation', label: 'Transformation' },
+  { id: 'contact', label: 'Contact' },
+];

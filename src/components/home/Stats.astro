@@ -2,11 +2,11 @@
 import { stats } from '../../data/company';
 ---
 
-<section class="section" aria-label="Company figures">
+<section id="numbers" aria-label="Company figures" data-rail-section>
   <dl data-count-up-group>
-    {stats.map(({ value, suffix, label }) => (
-      <div>
-        <dt>{label}</dt>
+    {stats.map(({ value, suffix, label }, index) => (
+      <div data-reveal style={`--reveal-delay: ${index * 80}ms`}>
+        <dt class="text-label">{label}</dt>
         <dd>
           <span data-count-up>{value}</span>
           {suffix}
@@ -22,30 +22,59 @@ import { stats } from '../../data/company';
 
 <style>
   section {
-    padding-top: clamp(40px, 5vw, 72px);
+    margin-bottom: 150px;
+    border-block: 1px solid var(--color-line);
   }
 
   dl {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
   }
 
-  div {
+  dl > div {
     display: flex;
     flex-direction: column-reverse;
+    gap: 6px;
+    justify-content: flex-end;
+    padding: 44px 20px;
+    border-left: 1px solid var(--color-line);
+    text-align: center;
+  }
+
+  dl > div:hover {
+    background: var(--color-surface);
+    box-shadow: inset 0 -3px 0 var(--color-tan);
   }
 
   dd {
+    display: flex;
+    justify-content: center;
     color: var(--color-ink);
-    font-size: clamp(40px, 5vw, 68px);
-    font-weight: var(--weight-semibold);
+    font-size: clamp(34px, 4.2vw, 64px);
+    font-weight: var(--weight-heavy);
     font-variant-numeric: tabular-nums;
-    line-height: 1.1;
-    letter-spacing: -0.04em;
+    line-height: 1;
   }
 
-  dt {
-    font-size: 16px;
+  @media (max-width: 899px) {
+    dd {
+      font-size: clamp(38px, 11vw, 52px);
+    }
+  }
+
+  @media (max-width: 760px) {
+    section {
+      margin-bottom: 62px;
+      padding: 0 var(--gutter);
+    }
+
+    dl {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    dl > div {
+      border-left: 0;
+      padding: 28px 8px;
+    }
   }
 </style>

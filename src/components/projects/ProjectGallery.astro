@@ -13,14 +13,14 @@ const INITIAL_PHOTOS = 12;
 const { photos } = Astro.props;
 const hasMore = photos.length > INITIAL_PHOTOS + 2;
 
-const FULL_WIDTH = '(min-width: 1440px) 1328px, 100vw';
-const HALF_WIDTH = '(min-width: 1440px) 662px, (min-width: 760px) 50vw, 100vw';
+const FULL_WIDTH = '(min-width: 1760px) 1648px, 100vw';
+const HALF_WIDTH = '(min-width: 1760px) 822px, (min-width: 760px) 50vw, 100vw';
 ---
 
 <section aria-label="Photos">
   <ul class="gallery" data-photo-gallery>
     {photos.map(({ image, alt, shape }, index) => (
-      <li class:list={[shape, hasMore && index >= INITIAL_PHOTOS && 'more']} data-motion="rise">
+      <li class:list={[shape, hasMore && index >= INITIAL_PHOTOS && 'more']} data-reveal>
         <PhotoLink {image} {alt} sizes={shape === 'wide' ? FULL_WIDTH : HALF_WIDTH} />
       </li>
     ))}
@@ -41,11 +41,9 @@ const HALF_WIDTH = '(min-width: 1440px) 662px, (min-width: 760px) 50vw, 100vw';
   .gallery {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 4px;
     align-items: start;
     padding: 0 var(--gutter) var(--section-gap);
-    max-width: var(--page-width);
-    margin-inline: auto;
   }
 
   .standard {

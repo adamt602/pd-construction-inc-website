@@ -1,8 +1,37 @@
 export const stats = [
-  { value: 14, suffix: '+', label: 'years in business' },
-  { value: 150, suffix: '+', label: 'projects delivered' },
-  { value: 50, suffix: '+', label: 'trade partners' },
-  { value: 1, suffix: '', label: 'point of contact' },
+  { value: 14, suffix: '+', label: 'Years in Business' },
+  { value: 150, suffix: '+', label: 'Projects Delivered' },
+  { value: 50, suffix: '+', label: 'Trade Partners' },
+  { value: 1, suffix: '', label: 'Point of Contact' },
+];
+
+export const principles = [
+  { title: 'Your Vision, Protected', body: 'We build the home you pictured, as drawn.' },
+  { title: 'Uncompromising Craft', body: 'The same care in every detail, seen or unseen.' },
+  { title: 'Solutions, Not Excuses', body: 'When something comes up, we find the better answer.' },
+  {
+    title: 'A Number You Can Trust',
+    body: 'A budget that holds, because it was done right first.',
+  },
+];
+
+export const milestones = [
+  {
+    year: '2012',
+    title: 'Founded',
+    body: 'Licensed, with decades of building experience behind us.',
+  },
+  {
+    year: '2013',
+    title: 'First project delivered',
+    body: 'It set the standard we still build to.',
+  },
+  {
+    year: 'Since',
+    title: 'Residential and commercial',
+    body: 'Custom homes, renovations and buildouts across Southern California.',
+  },
+  { year: 'Today', title: 'Fourteen years in', body: 'Both owners work on every project we take.' },
 ];
 
 export const credentials = [
@@ -39,6 +68,7 @@ export const serviceAreas = [
   'Venice',
   'Valencia',
   'Orange County',
+  'Southern California',
 ];
 
 export const officeHours = [

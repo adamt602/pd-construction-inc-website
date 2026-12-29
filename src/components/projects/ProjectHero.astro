@@ -6,18 +6,18 @@ interface Props {
   project: Project;
 }
 
-const { name, category, location, cover } = Astro.props.project;
+const { name, category, scope, location, cover } = Astro.props.project;
 ---
 
-<section aria-label="Project" data-motion="hero">
-  <div class="media" data-hero-media>
-    <Picture {...cover} sizes="100vw" class="backdrop-image" priority />
-  </div>
-  <div class="content" data-hero-content>
-    <h1 class="display">{name}</h1>
-    <p class="lead">
-      {category} · {location}
-    </p>
+<section aria-label="Project overview">
+  <Picture {...cover} sizes="(min-width: 1760px) 1760px, 100vw" class="backdrop-image" priority />
+  <div class="scrim"></div>
+  <div class="content">
+    <span class="kicker">
+      {category} &nbsp;·&nbsp; {scope}
+    </span>
+    <h1>{name}</h1>
+    <p>{location}</p>
   </div>
 </section>
 
@@ -26,37 +26,44 @@ const { name, category, location, cover } = Astro.props.project;
     position: relative;
     display: flex;
     align-items: flex-end;
-    height: 78svh;
+    height: 70vh;
     min-height: 440px;
     overflow: hidden;
-  }
-
-  .media {
-    position: absolute;
-    inset: 0;
     background: var(--color-ink);
   }
 
-  /* Keeps white text readable over any photograph. */
-  .media::after {
+  .scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(0deg, rgb(20 20 20 / 78%) 0%, rgb(20 20 20 / 6%) 65%);
-    content: '';
+    background: linear-gradient(0deg, rgb(20 20 20 / 75%) 0%, rgb(20 20 20 / 8%) 60%);
   }
 
   .content {
     position: relative;
-    display: grid;
-    gap: 12px;
-    width: 100%;
-    max-width: var(--page-width);
-    margin: 0 auto;
-    padding: 0 var(--gutter) clamp(36px, 5vw, 64px);
-    color: #fff;
+    padding: 0 56px 64px;
+    color: rgb(255 255 255 / 85%);
+  }
+
+  .kicker {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   h1 {
+    margin: 10px 0 6px;
     color: #fff;
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 5vw, 54px);
+  }
+
+  p {
+    font-size: 17px;
+  }
+
+  @media (max-width: 760px) {
+    .content {
+      padding: 0 var(--gutter) 62px;
+    }
   }
 </style>

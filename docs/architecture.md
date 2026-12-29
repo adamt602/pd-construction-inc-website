@@ -20,24 +20,27 @@ Everything is rendered to HTML at build time. Browser code only adds behaviour t
 
 ## Design principles
 
-The site follows Steve Krug's _Don't Make Me Think_:
+The original visual design is the brand: outlined page titles, serif headings, staggered project
+rows, numbered boxes, tickers and the moving client reviews. Changes keep it.
+
+Words and navigation follow Steve Krug's _Don't Make Me Think_:
 
 - Each page says what it is in one line. Each section has one job and a plain heading.
-- One filled button per section is the main action; everything else is a text link.
 - The phone number and "Contact us" are in the header of every page.
-- Projects and photos are two views of the same work, so the menu lists them once.
 - Copy is cut until removing another word would lose a fact. Long project stories are one click away.
-- Nothing is smaller than 14px, and every control is at least 44px tall.
+- Nothing is smaller than 12px, and body text is at least 16px.
 
 ## Motion
 
-`src/scripts/motion.ts` runs every scroll animation, declared in markup with `data-motion`. It uses
-GSAP (ScrollTrigger, SplitText, Flip). Rules that keep it from costing usability:
+- `data-reveal` (`styles/reveal.css`, `scripts/reveal.ts`): entrances for boxes, rows and photographs.
+- `data-motion` (`scripts/motion.ts`): headline lines and drifting photographs, using GSAP.
+- `scripts/filter.ts`: filtered projects glide to their new places, using GSAP Flip.
+
+Rules that keep motion from costing usability:
 
 - Scrolling is never captured, slowed or pinned.
-- Elements on the first screen are never hidden, so motion cannot delay the page.
-- CSS never hides content for an animation. If scripts fail, everything is still visible.
-- With reduced motion enabled, none of it runs.
+- Without scripts, everything is visible.
+- With reduced motion enabled, entrances are skipped and the reviews become a row to scroll by hand.
 
 Photographs open in PhotoSwipe, which supports swipe, pinch and keyboard. It loads on first use.
 

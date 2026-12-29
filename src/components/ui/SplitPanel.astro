@@ -1,0 +1,69 @@
+---
+/** Heading and copy on the left, supporting content on the right. */
+interface Props {
+  eyebrow: string;
+  title: string;
+  font?: 'sans' | 'serif';
+  /** Hairline above the panel. */
+  ruled?: boolean;
+}
+
+const { eyebrow, title, font = 'sans', ruled = true } = Astro.props;
+---
+
+<div class:list={['split', ruled && 'split--ruled']}>
+  <div class="text">
+    <span class="text-eyebrow">{eyebrow}</span>
+    <h2 class:list={['title-section', `title-section--${font}`]}>{title}</h2>
+    <slot />
+  </div>
+  <div class="aside">
+    <slot name="aside" />
+  </div>
+</div>
+
+<style>
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 64px;
+    align-items: flex-start;
+  }
+
+  .split--ruled {
+    padding-top: 56px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .text {
+    display: flex;
+    flex: 1 1 340px;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    min-width: min(280px, 100%);
+  }
+
+  .aside {
+    flex: 1 1 460px;
+    min-width: min(300px, 100%);
+  }
+
+  .title-section--serif {
+    margin-bottom: 40px;
+  }
+
+  @media (max-width: 760px) {
+    .split {
+      gap: 34px;
+    }
+
+    .aside {
+      flex-basis: 100%;
+    }
+
+    .title-section--serif {
+      margin-bottom: 0;
+    }
+  }
+</style>

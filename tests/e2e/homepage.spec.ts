@@ -7,7 +7,9 @@ test('hero photographs rotate without loading up front', async ({ page }) => {
   await expect(slides.first()).toHaveClass(/is-active/);
   await expect(slides).toHaveCount(2);
   await expect
-    .poll(() => slides.nth(1).evaluate((image: HTMLImageElement) => image.complete))
+    .poll(() => slides.nth(1).evaluate((image: HTMLImageElement) => image.complete), {
+      timeout: 20_000, // A real download when testing the live site.
+    })
     .toBe(true);
   await page.clock.runFor(6100);
   await expect(slides.nth(1)).toHaveClass(/is-active/);
@@ -40,7 +42,6 @@ test('before and after comparison responds to pointer and keyboard', async ({ pa
 test('questions open one at a time', async ({ page }) => {
   await page.goto('/');
   const questions = page.locator('details');
-  await questions.first().locator('summary').click();
   await expect(questions.first()).toHaveAttribute('open');
   await questions.nth(1).locator('summary').click();
   await expect(questions.nth(1)).toHaveAttribute('open');
@@ -60,11 +61,9 @@ test('nothing stays hidden after scrolling through the page', async ({ page }) =
     .poll(() =>
       page.evaluate(
         () =>
-          [
-            ...document.querySelectorAll(
-              'main [data-motion^="rise"], main [data-motion^="rise"] > *',
-            ),
-          ].filter((element) => getComputedStyle(element).opacity !== '1').length,
+          [...document.querySelectorAll('main [data-reveal]')].filter(
+            (element) => getComputedStyle(element).opacity !== '1',
+          ).length,
       ),
     )
     .toBe(0);
@@ -74,8 +73,19 @@ test('content is visible without scripts', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL: baseURL! });
   const page = await context.newPage();
   await page.goto('/');
-  for (const text of ['Selected projects', 'What we do', 'Preconstruction']) {
-    await expect(page.getByRole('heading', { name: text })).toHaveCSS('opacity', '1');
+  for (const text of ['Projects', 'How we’re different.', 'Preconstruction']) {
+    await expect(page.getByRole('heading', { name: text }).first()).toHaveCSS('opacity', '1');
   }
   await context.close();
+});
+
+test('client reviews move by themselves and pause for reading', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const reviews = page.getByRole('region', { name: 'Client reviews' });
+  await reviews.scrollIntoViewIfNeeded();
+  const track = reviews.locator('.track');
+  await expect(track).toHaveCSS('animation-play-state', 'running');
+  if (isMobile) return;
+  await reviews.hover();
+  await expect(track).toHaveCSS('animation-play-state', 'paused');
 });

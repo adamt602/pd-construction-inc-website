@@ -1,10 +1,8 @@
 ---
-/** Scrolling wipes from the site to the finished house, until someone takes hold of the slider. */
-import { projectPath } from '../../config/navigation';
-import Icon from '../ui/Icon.astro';
+/** Drag-to-compare photographs. Drifts on its own until someone takes hold of it. */
 import Picture from '../ui/Picture.astro';
 
-const sizes = '(min-width: 1440px) 1328px, 100vw';
+const sizes = '(min-width: 1760px) 1648px, 100vw';
 ---
 
 <div
@@ -33,15 +31,13 @@ const sizes = '(min-width: 1440px) 1328px, 100vw';
   />
   <div class="divider">
     <span class="handle" aria-hidden="true">
-      <Icon name="compare" size={24} strokeWidth={2} />
+      ◂ ▸
     </span>
   </div>
   <span class="tag tag--before">Before</span>
   <span class="tag tag--after">After</span>
 </div>
-<p class="note caption">
-  Drag to compare. <a href={projectPath('letwika-residence')}>Letwika Residence, Los Angeles</a>
-</p>
+<p class="caption">Drag to compare. Letwika Residence, Los Angeles.</p>
 
 <script>
   import '../../scripts/before-after';
@@ -54,6 +50,7 @@ const sizes = '(min-width: 1440px) 1328px, 100vw';
     position: relative;
     aspect-ratio: 16 / 9;
     min-height: 300px;
+    margin-top: 18px;
     overflow: hidden;
     background: #f2efe9;
     cursor: ew-resize;
@@ -64,6 +61,7 @@ const sizes = '(min-width: 1440px) 1328px, 100vw';
 
   .before {
     clip-path: inset(0 calc(100% - var(--split)) 0 0);
+    filter: grayscale(0.85) contrast(0.95);
   }
 
   .divider {
@@ -75,7 +73,7 @@ const sizes = '(min-width: 1440px) 1328px, 100vw';
     align-items: center;
     justify-content: center;
     width: 2px;
-    background: #fff;
+    background: var(--color-tan);
   }
 
   .handle {
@@ -84,10 +82,10 @@ const sizes = '(min-width: 1440px) 1328px, 100vw';
     place-items: center;
     width: 48px;
     height: 48px;
-    background: #fff;
+    background: var(--color-tan);
     box-shadow: 0 6px 20px -8px rgb(20 20 20 / 60%);
     color: var(--color-ink);
-    font-size: 13px;
+    font-size: 15px;
     transition:
       width 0.2s ease,
       height 0.2s ease;
@@ -107,42 +105,36 @@ const sizes = '(min-width: 1440px) 1328px, 100vw';
     top: 18px;
     z-index: 3;
     padding: 7px 12px;
-    font-size: 15px;
+    font-size: 12px;
     font-weight: var(--weight-semibold);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     pointer-events: none;
-    transition: opacity 0.2s ease;
-  }
-
-  /* A label leaves with the photograph it belongs to. */
-  .frame:global(.hides-before) .tag--before,
-  .frame:global(.hides-after) .tag--after {
-    opacity: 0;
   }
 
   .tag--before {
     left: 18px;
-    background: rgb(20 20 20 / 78%);
+    background: rgb(20 20 20 / 60%);
     color: #fff;
   }
 
   .tag--after {
     right: 18px;
-    background: #fff;
+    background: var(--color-tan);
     color: var(--color-ink);
   }
 
   .caption {
     margin-top: 14px;
-  }
-
-  .caption a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    color: var(--color-muted);
+    font-size: 13px;
+    letter-spacing: 0.04em;
   }
 
   @media (max-width: 899px) {
     .frame {
       aspect-ratio: 4 / 5;
+      min-height: 360px;
     }
   }
 </style>

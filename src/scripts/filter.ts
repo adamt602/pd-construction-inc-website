@@ -23,6 +23,7 @@ function applyFilter(items: HTMLElement[], value: string) {
 
 document.querySelectorAll<HTMLElement>('[data-filter-target]').forEach((bar) => {
   const items = [...requireElement(`#${bar.dataset.filterTarget}`).children] as HTMLElement[];
+  const count = document.querySelector(`[data-filter-count="${bar.dataset.filterTarget}"]`);
   const canGlide = !prefersReducedMotion() && items.every((item) => item.dataset.flipId);
 
   bar.addEventListener('click', (event) => {
@@ -48,6 +49,7 @@ document.querySelectorAll<HTMLElement>('[data-filter-target]').forEach((bar) => 
     } else {
       applyFilter(items, selected.value);
     }
+    if (count) count.textContent = String(items.filter((item) => !item.hidden).length);
     // The page height changed, so animations further down start elsewhere.
     ScrollTrigger.refresh();
   });

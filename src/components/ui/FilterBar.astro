@@ -37,20 +37,24 @@ const { label, target, options } = Astro.props;
   }
 
   button {
-    min-height: 44px;
-    padding: 9px 18px;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 16px;
     border: 1px solid var(--color-line-strong);
     color: var(--color-ink);
-    font-size: 16px;
-    white-space: nowrap;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     transition:
-      background 0.2s ease,
-      color 0.2s ease,
-      border-color 0.2s ease;
+      background 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease;
   }
 
   button:hover {
-    border-color: var(--color-ink);
+    border-color: var(--color-tan);
+    background: var(--color-surface);
   }
 
   button[aria-pressed='true'] {
@@ -60,23 +64,8 @@ const { label, target, options } = Astro.props;
   }
 
   .count {
-    margin-left: 4px;
-    font-size: 14px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
     opacity: 0.75;
-  }
-
-  /* One swipeable row on phones instead of a wall of buttons. */
-  @media (max-width: 760px) {
-    .filters {
-      flex-wrap: nowrap;
-      margin-inline: calc(-1 * var(--gutter));
-      padding-inline: var(--gutter);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    button {
-      flex: none;
-    }
   }
 </style>

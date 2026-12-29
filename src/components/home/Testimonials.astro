@@ -1,50 +1,138 @@
 ---
+/** Slow, endless belt of client quotes. Pauses while pointed at or focused. */
 import { testimonials } from '../../data/testimonials';
 ---
 
-<ul data-motion="rise-children">
-  {testimonials.map(({ text, name, role }) => (
-    <li>
-      <figure>
-        <blockquote>“{text}”</blockquote>
-        <figcaption>
-          <strong>{name}</strong>
-          <span class="note">{role}</span>
-        </figcaption>
-      </figure>
-    </li>
-  ))}
-</ul>
+<div class="belt" role="region" aria-label="Client reviews" tabindex="0">
+  <div class="track">
+    {[false, true].map((isCopy) => (
+      <ul aria-hidden={isCopy ? 'true' : undefined}>
+        {testimonials.map(({ text, name, role }) => (
+          <li>
+            <figure>
+              <blockquote>“{text}”</blockquote>
+              <figcaption>
+                <span class="initial" aria-hidden="true">
+                  {name[0]}
+                </span>
+                <span>
+                  <span class="name">{name}</span>
+                  <span class="role">{role}</span>
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>
 
 <style>
+  .belt {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    animation: belt 56s linear infinite;
+  }
+
+  .belt:is(:hover, :focus-visible) .track {
+    animation-play-state: paused;
+  }
+
   ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    display: flex;
     gap: 24px;
+    padding-right: 24px;
+  }
+
+  li {
+    display: flex;
+    flex: none;
+    width: 372px;
   }
 
   figure {
     display: flex;
     flex-direction: column;
-    gap: 28px;
-    height: 100%;
-    padding: 32px;
-    background: var(--color-surface);
+    gap: 26px;
+    width: 100%;
+    padding: 38px 34px;
+    border: 1px solid var(--color-line);
+    background: #fff;
   }
 
   blockquote {
     color: var(--color-ink);
-    font: 20px / 1.5 var(--font-serif);
+    font: 17px / 1.58 var(--font-serif);
     text-wrap: pretty;
   }
 
   figcaption {
-    display: grid;
+    display: flex;
+    gap: 14px;
+    align-items: center;
     margin-top: auto;
+    padding-top: 22px;
+    border-top: 1px solid #ebe6dc;
+    color: var(--color-muted);
+    font-size: 14px;
   }
 
-  strong {
+  .initial {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    background: var(--color-placeholder);
+    color: var(--color-tan-text);
+    font: 22px var(--font-serif);
+  }
+
+  .name,
+  .role {
+    display: block;
+    letter-spacing: 0.04em;
+  }
+
+  .name {
+    margin-bottom: 3px;
     color: var(--color-ink);
     font-weight: var(--weight-semibold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 899px) {
+    li {
+      width: 300px;
+    }
+
+    blockquote {
+      font-size: 17px;
+    }
+  }
+
+  /* Without the animation the reviews become a row that scrolls by hand. */
+  @media (prefers-reduced-motion: reduce) {
+    .belt {
+      overflow-x: auto;
+      mask-image: none;
+    }
+
+    ul[aria-hidden] {
+      display: none;
+    }
+  }
+
+  @keyframes belt {
+    to {
+      transform: translateX(-50%);
+    }
   }
 </style>
