@@ -3,6 +3,8 @@ import { expect, pages, test } from './fixtures';
 
 for (const path of pages) {
   test(`${path} renders completely`, async ({ page }) => {
+    // Downloads every photograph on the page, over the network when testing the live site.
+    if (process.env.BASE_URL) test.slow();
     await page.goto(path);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page).toHaveTitle(/PD Construction Inc\./);

@@ -84,3 +84,17 @@ test('tiles download right-sized files and leave no holes', async ({ page, isMob
   ]);
   expect(Math.abs(wide!.height - square!.height)).toBeLessThanOrEqual(2);
 });
+
+test('no gallery photograph is downloaded twice', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', (request) => {
+    const size = /^(.+)-\d+\.webp$/.exec(new URL(request.url()).pathname);
+    if (size) requests.push(size[1]!);
+  });
+  await page.goto('/gallery/');
+  const image = page.locator('[data-photo-gallery] > li:not([hidden]) img').nth(11);
+  await expect(image).toHaveClass(/is-loaded/);
+  await page.waitForLoadState('networkidle');
+  expect(requests.length).toBeGreaterThan(9);
+  expect(requests.filter((name, index) => requests.indexOf(name) !== index)).toEqual([]);
+});
