@@ -11,6 +11,9 @@ export interface ResolvedImage {
   srcset: string;
   width: number;
   height: number;
+  placeholder: string;
+  /** Largest published file, for full-screen viewing. */
+  full: { src: string; width: number; height: number };
 }
 
 /** Looks up the published files for a photograph, failing the build when it was never processed. */
@@ -22,11 +25,18 @@ export function resolveImage(key: string, images: ImageManifest = manifest): Res
     );
   }
   const url = (width: number) => `/images/${entry.duplicateOf ?? key}-${width}.webp`;
-  const fallback = entry.widths.find((width) => width >= FALLBACK_WIDTH) ?? entry.widths.at(-1)!;
+  const largest = entry.widths.at(-1)!;
+  const fallback = entry.widths.find((width) => width >= FALLBACK_WIDTH) ?? largest;
   return {
     src: url(fallback),
     srcset: entry.widths.map((width) => `${url(width)} ${width}w`).join(', '),
     width: entry.width,
     height: entry.height,
+    placeholder: entry.placeholder,
+    full: {
+      src: url(largest),
+      width: largest,
+      height: Math.round((largest * entry.height) / entry.width),
+    },
   };
 }

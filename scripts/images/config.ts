@@ -20,14 +20,18 @@ export const PROJECTS_DIR = path.join(ROOT, 'src/content/projects');
 
 export const RASTER_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.tif', '.tiff']);
 
-/** Widths for photographs shown inside the page column. */
-export const STANDARD_WIDTHS = [640, 960, 1280, 1920];
+/** Phones and thumbnails use the small widths, laptops and large displays the rest. */
+export const STANDARD_WIDTHS = [320, 480, 640, 960, 1280, 1920];
 
 /** Extra width for photographs that fill the screen: homepage slides and project covers. */
 export const HERO_WIDTH = 2560;
 
 /** Quality 80 is visually indistinguishable from the originals at display size (docs/images.md). */
 export const WEBP_OPTIONS = { quality: 80, effort: 5, smartSubsample: true } as const;
+
+/** Tiny blurred preview, inlined in the page and shown until the photograph arrives. */
+export const PLACEHOLDER_WIDTH = 16;
+export const PLACEHOLDER_OPTIONS = { quality: 30, effort: 6 } as const;
 
 export const SOCIAL_WIDTH = 1200;
 export const SOCIAL_JPEG_OPTIONS = { quality: 80, mozjpeg: true } as const;
