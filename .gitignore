@@ -1,1 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output and caches
+dist/
+.astro/
+.cache/
+
+# Test and measurement output
+test-results/
+playwright-report/
+.lighthouse/
+
+# Original photographs: kept locally, never published (see docs/images.md)
+/photo-archive/
+
+# Secrets
+.env
+.env.*
+
+# Editors and operating systems
+.idea/
+.vscode/
 .DS_Store
+*.log

@@ -1,0 +1,59 @@
+---
+import type { Project } from '../../types/project';
+
+interface Props {
+  video: NonNullable<Project['video']>;
+  title: string;
+}
+
+const { video, title } = Astro.props;
+---
+
+<section aria-label="Project film">
+  {video.type === 'youtube' ? (
+    <iframe
+      class="landscape"
+      src={`https://www.youtube.com/embed/${video.id}`}
+      {title}
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    />
+  ) : (
+    <video
+      class="portrait"
+      src={video.src}
+      aria-label={title}
+      controls
+      playsinline
+      preload="metadata"
+    />
+  )}
+</section>
+
+<style>
+  section {
+    padding: 0 var(--gutter) 72px;
+  }
+
+  .landscape {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+
+  .portrait {
+    width: 420px;
+    margin: 0 auto;
+    aspect-ratio: 9 / 16;
+    background: #000;
+  }
+
+  @media (max-width: 899px) {
+    .portrait {
+      width: 100%;
+    }
+  }
+</style>

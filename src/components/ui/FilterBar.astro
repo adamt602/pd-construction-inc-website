@@ -1,0 +1,71 @@
+---
+/**
+ * Toggle buttons that filter a list on the page (scripts/filter.ts).
+ * Hidden without scripts, when every item is shown.
+ */
+interface Props {
+  label: string;
+  /** `id` of the element whose children are filtered. */
+  target: string;
+  options: { value: string; label: string; count: number }[];
+}
+
+const { label, target, options } = Astro.props;
+---
+
+<div class="filters" role="group" aria-label={label} data-filter-target={target}>
+  {options.map((option, index) => (
+    <button type="button" value={option.value} aria-pressed={index === 0 ? 'true' : 'false'}>
+      {option.label} <span class="count">{option.count}</span>
+    </button>
+  ))}
+</div>
+
+<script>
+  import '../../scripts/filter';
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  :global(html:not(.js)) .filters {
+    display: none;
+  }
+
+  button {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 16px;
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-ink);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition:
+      background 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  button:hover {
+    border-color: var(--color-tan);
+    background: var(--color-surface);
+  }
+
+  button[aria-pressed='true'] {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: #fff;
+  }
+
+  .count {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    opacity: 0.75;
+  }
+</style>

@@ -1,0 +1,47 @@
+{
+  "order": 13,
+  "name": "CARNE y ARENA",
+  "category": "Cultural",
+  "scope": "Immersive Exhibition Build-Out and Specialty Installation",
+  "location": "Los Angeles County Museum of Art, Los Angeles, CA",
+  "year": "2017",
+  "architect": "Alejandro G. Iñárritu (Creator and Director)",
+  "summary": "An immersive, mixed physical-and-virtual-reality installation created by Alejandro G. Iñárritu at LACMA, built as a sequence of controlled environments rather than a conventional gallery exhibition.",
+  "story": [
+    "CARNE y ARENA, subtitled Virtually present, Physically invisible, transformed a series of spaces at the Los Angeles County Museum of Art into a highly controlled physical and virtual environment created by Academy Award-winning filmmaker Alejandro G. Iñárritu. Unlike a conventional gallery exhibition, it was conceived as a complete sensory journey: architecture, temperature, light, sound, physical materials, environmental effects, artifacts, projection, video, and virtual reality were coordinated so that visitors experienced the work with their entire bodies rather than viewing it from a distance. The installation began inside a stark holding room modeled after cold temporary detention spaces used along the border, furnished with a steel bench and scattered with shoes and personal objects recovered from migrants’ journeys across the Sonoran Desert.",
+    "From there, visitors moved individually and barefoot into the project’s primary immersive chamber, its floor covered in earth, sand, and loose stones, with a section of actual border barrier forming part of the physical environment. Inside, visitors were fitted with virtual reality equipment for an approximately seven-minute experience developed by Iñárritu and cinematographer Emmanuel Lubezki in collaboration with ILMxLAB, where environmental effects in the physical room — air movement, temperature, sound, darkness, and ground texture — worked together with the virtual imagery to let visitors physically move through the room while experiencing the simulated desert.",
+    "After the virtual experience, visitors passed through another controlled transition space into a narrow concluding gallery, where video portraits of the real migrants and individuals who informed the project were recessed into the walls at eye level, shifting the scale of the experience from the desert back to an intimate face-to-face encounter. CARNE y ARENA was exhibited at LACMA from 2017 to 2018 following presentations at the Cannes Film Festival and Fondazione Prada in Milan, and later received a Special Achievement Academy Award."
+  ],
+  "challenge": "The visitor experienced the installation alone through several sequential environments, making circulation and timing fundamental to the construction, with doors, holding areas, equipment spaces, and transition zones arranged so each stage remained isolated from the next. Participants moved barefoot through the primary VR chamber while wearing equipment that blocked their view of the actual room, requiring a controlled walking surface that still reproduced desert terrain through soil, sand, and stone. VR tracking equipment, computing infrastructure, power, sound, lighting, and environmental controls all had to function reliably while staying outside the visitor’s perception, and lighting relied on darkness and concealed sources where any leakage between spaces could undermine the sequence. The concluding portrait gallery required video displays recessed deeply into the walls, with framing, power, data, ventilation, and equipment access integrated around them while maintaining clean finished openings, and acoustic separation was maintained throughout so each stage stayed psychologically isolated from the ones before and after it.",
+  "materials": "Custom exhibition partitions and enclosures, a controlled holding room, steel seating, recovered migrant shoes and personal artifacts, an earth-and-sand floor assembly, loose stone and desert surface materials, an actual border barrier element, a large-scale VR environment, integrated tracking and computing equipment, concealed electrical and data infrastructure, environmental temperature control, air movement effects, directional and concealed lighting, controlled dark spaces, acoustic separation, sequential visitor circulation, specialty doors and transitions, recessed video portrait displays, equipment access spaces, integrated audiovisual systems, and custom museum exhibition finishes.",
+  "cover": {
+    "image": "projects/carne-y-arena/carnearena-02-vr-silhouette",
+    "alt": "A visitor in VR equipment, backlit by streaking light inside the darkened primary immersive chamber"
+  },
+  "gallery": [
+    {
+      "image": "projects/carne-y-arena/carnearena-05-heart-map-key-art",
+      "alt": "Key art for the installation: an illuminated heart overlaid with a map of the U.S.–Mexico border crossing, suspended over a desert landscape",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/carne-y-arena/carnearena-01-director-portrait",
+      "alt": "Alejandro G. Iñárritu, the installation’s creator and director",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/carne-y-arena/carnearena-04-behind-the-scenes",
+      "alt": "Iñárritu on set with the VR tracking rig and production crew during development",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/carne-y-arena/carnearena-03-inarritu-cannes",
+      "alt": "Iñárritu at the project’s Cannes Film Festival presentation",
+      "shape": "tall"
+    }
+  ],
+  "video": {
+    "type": "youtube",
+    "id": "ZAl7pwMVs04"
+  }
+}

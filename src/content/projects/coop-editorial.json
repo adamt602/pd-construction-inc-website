@@ -1,0 +1,42 @@
+{
+  "order": 2,
+  "name": "Coop Editorial",
+  "category": "Commercial",
+  "scope": "Tenant Improvement",
+  "location": "Santa Monica, CA",
+  "year": "2005",
+  "summary": "A 4,700 sf post-production facility set inside a 1963 Frank Gehry commercial building — built around a hand-milled fir wall that runs the length of the plan and a set of translucent color volumes.",
+  "story": [
+    "Coop Editorial is a full-service post-production house — offline and online editing, film transfer, visual and audio effects — and it needed a home with the calm of a gallery and the guts of a machine room. The site made that interesting: a 1963 Frank Gehry commercial structure in downtown Santa Monica, with its own logic already in place.",
+    "The design keeps the existing shell honest and inserts new work as objects within it. A single fir wall runs the length of the plan, milled so the surface swells and recedes like fabric caught mid-motion — the piece the whole interior orients around. Opposite it sit the working rooms as translucent volumes in blue and amber, framed in board-formed concrete, so light carries color across the poured floor as the day moves.",
+    "Nothing here came out of a catalog. The wall was drawn, sequenced, milled and hung as a set of matched panels whose profile had to continue unbroken across every joint, including where it turns a corner and meets glass. Cove lighting was built into the reveals so the carving reads as depth rather than shadow. Editing suites carry acoustic isolation and equipment loads without a visible seam in any of it."
+  ],
+  "challenge": "Everything about the job was one-off. Curved millwork had to be shop-milled and field-fit so the wave line ran true across dozens of panel joints; the color volumes needed dead-flat glass and resin panels held in concrete-framed openings with no tolerance to hide behind; and it all had to happen inside an existing Gehry structure whose framing and slab were not square, while the suites got the acoustics and power a post house depends on.",
+  "materials": "Hand-milled clear fir wall panels with integrated cove lighting, board-formed concrete frames, translucent blue and amber resin and glass partitions, acoustic isolation assemblies for edit suites, and poured, sealed concrete floors.",
+  "cover": {
+    "image": "projects/coop-editorial/coop-02-lounge",
+    "alt": "Coop Editorial: the carved fir wall running the length of the lounge, with the amber resin screen and blue conference volume beyond"
+  },
+  "gallery": [
+    {
+      "image": "projects/coop-editorial/coop-01-corridor",
+      "alt": "The main circulation spine: carved wood on one side, glass-walled rooms and poured floor on the other",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/coop-editorial/coop-03-wood-wall",
+      "alt": "The full length of the milled fir wall, its surface drawn out into a slow wave",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/coop-editorial/coop-04-blue-conference",
+      "alt": "Conference volume in translucent blue, framed in board-formed concrete, with the amber room beyond",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/coop-editorial/coop-05-wood-edge-detail",
+      "alt": "Edge detail: the carved profile turning the corner against a cove-lit reveal",
+      "shape": "tall"
+    }
+  ]
+}

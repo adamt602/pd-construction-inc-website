@@ -1,0 +1,188 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ProjectGallery from '../../components/projects/ProjectGallery.astro';
+import ProjectHero from '../../components/projects/ProjectHero.astro';
+import ProjectVideo from '../../components/projects/ProjectVideo.astro';
+import Button from '../../components/ui/Button.astro';
+import { projectPath, routes } from '../../config/navigation';
+import { getProjects } from '../../data/projects';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Project } from '../../types/project';
+import { projectBreadcrumbs } from '../../utils/structured-data';
+
+interface Props {
+  project: Project;
+  previous: Project;
+  next: Project;
+}
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    // The last project leads back to the first and vice versa.
+    props: {
+      project,
+      previous: projects.at(index - 1)!,
+      next: projects[(index + 1) % projects.length]!,
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { project, previous, next } = Astro.props;
+const facts = [
+  { label: 'Category', value: project.category },
+  { label: 'Scope', value: project.scope },
+  { label: 'Architect', value: project.architect },
+  { label: 'Completion', value: project.year },
+].filter((fact) => fact.value);
+---
+
+<BaseLayout
+  title={project.name}
+  description={project.summary}
+  socialImage={project.slug}
+  socialImageAlt={project.cover.alt}
+  structuredData={[projectBreadcrumbs(project)]}
+>
+  <ProjectHero {project} />
+
+  <section class="facts" aria-label="Project facts">
+    <dl>
+      {facts.map(({ label, value }) => (
+        <div>
+          <dt class="text-label">{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="story">
+    <h2 class="title-section title-section--serif">The Project</h2>
+    <hr class="rule" />
+    {project.story.map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
+  </section>
+
+  <ProjectGallery photos={project.gallery} />
+
+  <section class="notes">
+    <div>
+      <h2 class="title-sub">Challenges &amp; Solutions</h2>
+      <hr class="rule rule--short" />
+      <p class="text-body">{project.challenge}</p>
+    </div>
+    <div>
+      <h2 class="title-sub">Materials &amp; Key Features</h2>
+      <hr class="rule rule--short" />
+      <p class="text-body">{project.materials}</p>
+    </div>
+  </section>
+
+  {project.video && <ProjectVideo video={project.video} title={project.name} />}
+
+  <nav class="pager" aria-label="Other projects">
+    <a href={projectPath(previous.slug)} rel="prev">
+      <span class="symbol" aria-hidden="true">
+        ←
+      </span>{' '}
+      &nbsp;{previous.name}
+    </a>
+    <Button href={routes.contact}>Inquire About This Project</Button>
+    <a class="next" href={projectPath(next.slug)} rel="next">
+      {next.name}&nbsp;{' '}
+      <span class="symbol" aria-hidden="true">
+        →
+      </span>
+    </a>
+  </nav>
+</BaseLayout>
+
+<style>
+  .facts {
+    padding: 56px var(--gutter) 0;
+  }
+
+  .facts dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+    padding-top: 28px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .facts dd {
+    margin-top: 6px;
+    color: var(--color-ink);
+    font: 15px / 1.55 var(--font-serif);
+  }
+
+  .story {
+    max-width: 960px;
+    padding: 24px var(--gutter) 72px;
+  }
+
+  .story h2 {
+    margin-bottom: 40px;
+  }
+
+  .story p {
+    margin-bottom: 20px;
+    font: 17px / 1.62 var(--font-serif);
+    text-wrap: pretty;
+  }
+
+  .notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 72px;
+    padding: 0 var(--gutter) 80px;
+  }
+
+  .notes > div {
+    display: flex;
+    flex: 1 1 360px;
+    flex-direction: column;
+    gap: 8px;
+    min-width: min(260px, 100%);
+  }
+
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--gutter) 110px;
+  }
+
+  .pager > a:not(:global(.button)) {
+    color: var(--color-ink);
+    font-size: 14px;
+  }
+
+  .next {
+    text-align: right;
+  }
+
+  @media (max-width: 760px) {
+    .story {
+      padding-block: 24px 46px;
+    }
+
+    .story h2 {
+      margin-bottom: 16px;
+    }
+
+    .notes {
+      gap: 34px;
+      padding-bottom: 62px;
+    }
+
+    .pager {
+      padding-bottom: 62px;
+    }
+  }
+</style>

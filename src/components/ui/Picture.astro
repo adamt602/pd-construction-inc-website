@@ -1,0 +1,29 @@
+---
+/** A processed photograph with responsive sources and reserved dimensions. */
+import type { HTMLAttributes } from 'astro/types';
+import { resolveImage } from '../../utils/images';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'width' | 'height'> {
+  /** Image key, e.g. `homepage/photo-hero-dusk`. */
+  image: string;
+  alt: string;
+  /** Rendered width per viewport; decides which file the browser downloads. */
+  sizes: string;
+  /** Set on the one image that dominates the first screen. */
+  priority?: boolean;
+}
+
+const { image, priority = false, ...attributes } = Astro.props;
+const { src, srcset, width, height } = resolveImage(image);
+---
+
+<img
+  {src}
+  {srcset}
+  {width}
+  {height}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : undefined}
+  decoding="async"
+  {...attributes}
+/>

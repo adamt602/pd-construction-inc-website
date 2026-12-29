@@ -1,0 +1,242 @@
+---
+/**
+ * Photograph beside project details. Rows alternate sides.
+ *  - `summary`: homepage selection
+ *  - `detailed`: projects index, with numbering, facts and a cursor label
+ */
+import { projectPath } from '../../config/navigation';
+import type { Project } from '../../types/project';
+import Button from '../ui/Button.astro';
+import Picture from '../ui/Picture.astro';
+
+interface Props {
+  project: Project;
+  variant: 'summary' | 'detailed';
+}
+
+const { project, variant } = Astro.props;
+const { slug, name, category, scope, location, year, summary, cover } = project;
+const href = projectPath(slug);
+const facts = [
+  { label: 'Type', value: category },
+  { label: 'Scope', value: scope },
+  { label: 'Year', value: year },
+].filter((fact) => fact.value);
+const isDetailed = variant === 'detailed';
+---
+
+<article class:list={['row', `row--${variant}`]} data-category={category}>
+  {/* Repeats the button below for pointer users, so it is left out of the tab order. */}
+  <a class="media" {href} tabindex="-1" data-magnetic={isDetailed ? '' : undefined}>
+    <Picture
+      {...cover}
+      sizes="(min-width: 1440px) 720px, (min-width: 900px) 52vw, 100vw"
+      class="photo"
+      data-reveal="image"
+    />
+    {isDetailed ? (
+      <span class="cursor-label" aria-hidden="true">
+        View
+        <br />
+        Project
+      </span>
+    ) : (
+      <span class="badge" aria-hidden="true">
+        View Project &nbsp;<span class="symbol">→</span>
+      </span>
+    )}
+  </a>
+  <div class="text">
+    <span class="text-kicker">{location}</span>
+    <h3>{name}</h3>
+    <hr class="rule rule--short" />
+    {isDetailed && (
+      <dl>
+        {facts.map(({ label, value }) => (
+          <div>
+            <dt class="text-label">{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    <p class="text-body">{summary}</p>
+    <Button {href} aria-label={`View Project: ${name}`} arrow>
+      View Project
+    </Button>
+  </div>
+</article>
+
+<style>
+  .row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    align-items: stretch;
+    background: #fff;
+  }
+
+  /* Alternation and numbering count visible rows only, so they survive filtering. */
+  .row:nth-child(even of :not([hidden])) {
+    flex-direction: row-reverse;
+  }
+
+  .media {
+    position: relative;
+    flex: 1 1 500px;
+    align-self: center;
+    min-width: min(280px, 100%);
+    overflow: hidden;
+    background: #f2efe9;
+  }
+
+  .photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .text {
+    display: flex;
+    flex: 1 1 380px;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+    min-width: min(280px, 100%);
+  }
+
+  h3 {
+    margin-top: 6px;
+    font-family: var(--font-serif);
+    font-size: 26px;
+  }
+
+  .badge {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 13px 20px;
+    background: var(--color-tan);
+    color: var(--color-ink);
+    font-size: 10px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(100%);
+    transition:
+      opacity 0.4s ease,
+      transform 0.5s var(--ease-out);
+  }
+
+  .media:hover .badge {
+    opacity: 1;
+    transform: none;
+  }
+
+  .row--summary .media:hover .photo:global(.is-revealed) {
+    transform: scale(1.045);
+  }
+
+  .row--detailed {
+    counter-increment: project;
+  }
+
+  .row--detailed .media::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    padding: 8px 12px;
+    background: rgb(20 20 20 / 55%);
+    color: #fff;
+    content: counter(project, decimal-leading-zero) / '';
+    font-size: 10px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.14em;
+  }
+
+  .row--summary .media {
+    flex-basis: 480px;
+  }
+
+  .row--detailed .text {
+    gap: 6px;
+    align-items: flex-start;
+  }
+
+  .row--detailed h3 {
+    font-family: var(--font-sans);
+    font-size: clamp(22px, 2.4vw, 30px);
+  }
+
+  .row--detailed .photo:global(.is-revealed) {
+    /* Position set from the pointer by scripts/magnetic.ts. */
+    transform: scale(var(--zoom, 1)) translate(var(--shift-x, 0), var(--shift-y, 0));
+    transition:
+      transform 0.5s var(--ease-out),
+      opacity 0.9s var(--ease-out);
+  }
+
+  .cursor-label {
+    position: absolute;
+    top: var(--pointer-y, 50%);
+    left: var(--pointer-x, 50%);
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: var(--color-tan);
+    color: var(--color-ink);
+    font-size: 9px;
+    font-weight: var(--weight-heavy);
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+    text-align: center;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s ease;
+  }
+
+  .media:global(.is-hovered) .cursor-label {
+    opacity: 1;
+  }
+
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin: 6px 0 10px;
+  }
+
+  dl > div {
+    display: grid;
+    gap: 3px;
+  }
+
+  dd {
+    color: var(--color-ink);
+    font-size: 13px;
+  }
+
+  @media (max-width: 760px) {
+    .row,
+    .row:nth-child(even of :not([hidden])) {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 34px;
+    }
+
+    .media,
+    .text {
+      flex: none;
+      width: 100%;
+    }
+  }
+</style>

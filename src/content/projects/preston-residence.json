@@ -1,0 +1,118 @@
+{
+  "order": 10,
+  "name": "Preston Residence",
+  "category": "Residential",
+  "scope": "Ground-Up Custom Residence and Detached Accessory Dwelling Unit",
+  "location": "Venice, Los Angeles, CA",
+  "year": "2016",
+  "architect": "OBERMEYER Architecture",
+  "summary": "A contemporary ground-up home in Venice organized around a central courtyard and pool, built as a design-build collaboration between OBERMEYER Architecture and Peter Borrego of PD Construction.",
+  "story": [
+    "The Preston Residence is a contemporary custom home in Venice built around a direct relationship between architecture, landscape, and outdoor living. Designed by OBERMEYER Architecture and completed in 2016, the project includes approximately 5,000 square feet of primary living space together with a detached 900-square-foot accessory dwelling unit, credited by the architect as a design-build collaboration with Peter Borrego of PD Construction. The residence is organized around a long central courtyard and swimming pool that function as the visual and social center of the property, with large sliding glass walls opening entire rooms to the wood decks and pool so the boundaries between interior and exterior nearly disappear.",
+    "The exterior is composed of intersecting contemporary volumes finished in dark horizontal wood cladding and smooth cementitious surfaces, with tall vertical windows, deep cantilevers, and large expanses of glazing breaking down the mass of the two-story structure. Inside, full-height wood cabinetry, a stone-topped kitchen island, polished concrete flooring on the ground level, and lighter wood flooring upstairs carry the same restrained material palette into the private rooms.",
+    "A detached accessory dwelling unit sits at the opposite end of the pool and continues the architectural language of the main residence, with large openings connecting its living area directly to the pool deck. The long, narrow pool is treated as an architectural element rather than a landscape feature, reinforcing the axis of the property, while a black-and-white geometric tile border gives it a distinctive identity that continues around a dedicated bocce court at the front of the home."
+  ],
+  "challenge": "Large portions of the ground floor were designed to visually disappear into the landscape, with oversized sliding door systems requiring close coordination between structure, waterproofing, glazing, flooring and exterior decking. The residence, detached ADU, pool, decks, lawn and bocce court all occupy a relatively narrow property and had to function as one coordinated composition, with the pool’s strong central axis demanding precise alignment between its shell, perimeter tile, decking and finished floor elevations. Long uninterrupted runs of horizontal dark cladding left little room to hide inconsistencies at corners, openings and cantilevers, and interior work — full-height cabinetry, large stone slabs, a book-matched stone feature wall — depended on multiple trades aligning precisely with one another.",
+  "materials": "Dark horizontal wood exterior cladding, smooth cementitious exterior finishes, large-format floor-to-ceiling glazing, oversized sliding glass wall systems, cantilevered upper volumes, polished concrete flooring, wide-plank wood flooring, custom natural wood cabinetry and millwork, a large stone kitchen island, frameless glass shower enclosure, freestanding soaking tub, book-matched stone bathroom feature wall, a long-format swimming pool with geometric black-and-white tile, extensive wood decking, a bocce court, and a detached 900-square-foot accessory dwelling unit.",
+  "cover": {
+    "image": "projects/preston-residence/preston-01-bocce-dusk",
+    "alt": "Preston Residence at dusk: dark-clad two-story volume glowing behind a patterned-tile bocce court, pool and lit interior beyond"
+  },
+  "gallery": [
+    {
+      "image": "projects/preston-residence/preston-02-bocce-day",
+      "alt": "The bocce court by day, framed in black-and-white geometric tile, looking straight through open sliding glass to the pool and living room",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/preston-residence/preston-03-pool-day",
+      "alt": "Long, narrow pool by day beside the dark-clad residence, reinforcing the central axis of the property",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/preston-residence/preston-04-pool-dusk",
+      "alt": "The pool and rear yard at dusk from above: lounge chairs on the lawn, wood decking, and the lit living room beyond",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/preston-residence/preston-05-pool-deck-east",
+      "alt": "Wood decking wrapping the pool, connecting the main residence, guest house and outdoor living areas",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/preston-residence/preston-06-pool-balcony-elevation",
+      "alt": "Dark horizontal cladding and cantilevered upper volumes stacked above the pool and deck",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/preston-residence/preston-07-living-dining-pool-day",
+      "alt": "Living and dining spaces opening on two sides through floor-to-ceiling sliding glass to the pool deck",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/preston-residence/preston-08-living-dining-pool-dusk",
+      "alt": "Sliding glass walls open at dusk, dissolving the boundary between the dining room and the pool terrace",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/preston-residence/preston-09-living-room-dusk",
+      "alt": "The main living room after dark, a sculptural pendant fixture patterning light across the ceiling",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/preston-residence/preston-10-kitchen-day",
+      "alt": "Kitchen and dining area: full-height wood cabinetry, a stone-topped island, and a round dining table",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/preston-residence/preston-11-kitchen-elevation-night",
+      "alt": "Kitchen at night: dark lower cabinetry and stone backsplash against warm wood millwork",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/preston-residence/preston-12-sculpture-lounge",
+      "alt": "Media and lounge area with built-in shelving, deep upholstered seating and a rotating art wall",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/preston-residence/preston-13-stairs-day",
+      "alt": "Floating wood-and-glass stair rising beside built-in storage, polished concrete below",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/preston-residence/preston-14-stairs-skylight",
+      "alt": "A skylit stairwell corridor upstairs, a pendant fixture suspended beneath the glazed roof",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/preston-residence/preston-15-upstairs-hall",
+      "alt": "Upstairs hallway in wide-plank wood flooring, lined with sheer roller shades and a runner",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/preston-residence/preston-16-primary-nook",
+      "alt": "A quiet reading nook off the primary suite, opening to a private night terrace",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/preston-residence/preston-17-primary-bath",
+      "alt": "Primary bathroom: frameless glass shower, freestanding tub and a book-matched stone feature wall",
+      "shape": "tall"
+    },
+    {
+      "image": "projects/preston-residence/preston-18-guest-bedroom",
+      "alt": "A minimal guest bedroom with custom wood wardrobe walls and large windows",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/preston-residence/preston-19-guesthouse-living",
+      "alt": "The detached guest house living area, continuing the residence’s material language in miniature",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/preston-residence/preston-20-guesthouse-bedroom",
+      "alt": "Guest house bedroom, kept as minimal and light-filled as the main residence",
+      "shape": "tall"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+---
+import PageTitle from '../components/sections/PageTitle.astro';
+import { site } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="How PD Construction Inc. collects and uses the information you submit through this website."
+>
+  <PageTitle>Privacy</PageTitle>
+  <section class="policy text-body">
+    <p>
+      This policy explains how PD Construction Inc. collects and uses the information you submit
+      through this website, including project inquiries sent through our contact form. We keep it
+      brief and we keep it accurate.
+    </p>
+    <h2 class="title-sub">Information We Collect</h2>
+    <p>
+      Only what you choose to send us: your name, email address, phone number if you provide one,
+      the project type you select, and the details you write in the message field. We do not run
+      advertising trackers on this site and we do not sell or share your information with third
+      parties.
+    </p>
+    <h2 class="title-sub">How We Use Information</h2>
+    <p>
+      We use it to respond to your inquiry, to prepare an estimate or schedule a site walk if the
+      project moves forward, and to keep an internal record of the conversation. Inquiries are
+      handled by the owners of the firm. If you would like your information removed from our
+      records, write to us and we will delete it.
+    </p>
+    <h2 class="title-sub">Form Submissions</h2>
+    <p>
+      Contact form submissions are delivered to us by email through a third-party form service,
+      which processes the message solely to transmit it. No project details are published on this
+      site without the owner’s permission.
+    </p>
+    <h2 class="title-sub">Contact</h2>
+    <p>Questions about this policy can be directed to {site.email}.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .policy {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 780px;
+    padding: 80px var(--gutter) 130px;
+  }
+
+  @media (max-width: 760px) {
+    .policy {
+      padding-block: 46px 62px;
+    }
+  }
+</style>

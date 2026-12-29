@@ -1,0 +1,168 @@
+---
+/** Muted map with the company pin; the whole panel links to directions. */
+import { site } from '../../config/site';
+
+const { street, city, state, postalCode } = site.address;
+const shortAddress = `${street}, ${city}, ${state}`;
+const fullAddress = `${shortAddress} ${postalCode}`;
+const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
+const mapUrl =
+  'https://www.openstreetmap.org/export/embed.html?bbox=-118.4460%2C34.4130%2C-118.4260%2C34.4260&marker=34.4195%2C-118.4360&layer=mapnik';
+---
+
+<div class="map">
+  <iframe
+    src={mapUrl}
+    title="Map showing PD Construction near Soledad Canyon Road, Canyon Country, California"
+    loading="lazy"
+    tabindex="-1"
+  ></iframe>
+  <div class="pin" aria-hidden="true">
+    <img src="/images/branding/pd-logo.svg" alt="" width="34" height="15" />
+  </div>
+  <div class="pin-shadow" aria-hidden="true"></div>
+  <a
+    href={directionsUrl}
+    target="_blank"
+    rel="noreferrer noopener"
+    aria-label={`Open directions to ${fullAddress}`}
+  >
+    <span>{shortAddress}</span>
+  </a>
+</div>
+
+<style>
+  .map {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 2px;
+    background: #e6e0da;
+    isolation: isolate;
+  }
+
+  /* Oversized so the embed's own controls fall outside the frame. */
+  iframe {
+    position: absolute;
+    top: -9%;
+    left: -2%;
+    width: 104%;
+    max-width: none;
+    height: 128%;
+    filter: grayscale(1) sepia(0.16) saturate(0.55) contrast(0.86) brightness(1.08);
+    pointer-events: none;
+  }
+
+  .map::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgb(224 216 208 / 13%);
+    content: '';
+    pointer-events: none;
+    mix-blend-mode: color;
+  }
+
+  a {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+  }
+
+  a:focus-visible {
+    outline-offset: -4px;
+  }
+
+  a span {
+    position: absolute;
+    bottom: 16px;
+    left: 20px;
+    padding: 8px 14px;
+    background: rgb(255 255 255 / 88%);
+    color: var(--color-ink);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+
+  a:hover span {
+    background: #fff;
+  }
+
+  .pin {
+    position: absolute;
+    top: calc(50% - 14px);
+    left: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 42px;
+    background: #17191a;
+    box-shadow: 0 9px 18px rgb(31 36 40 / 22%);
+    transform: translateX(-50%);
+    animation: pin-drop 1.15s cubic-bezier(0.22, 0.9, 0.35, 1.14) 0.24s backwards;
+  }
+
+  .pin::after {
+    position: absolute;
+    bottom: -7px;
+    border-inline: 6px solid transparent;
+    border-top: 8px solid #17191a;
+    content: '';
+  }
+
+  .pin img {
+    filter: invert(1);
+  }
+
+  .pin-shadow {
+    position: absolute;
+    top: calc(50% + 34px);
+    left: 50%;
+    z-index: 2;
+    width: 34px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgb(31 36 40 / 25%);
+    opacity: 0.28;
+    transform: translateX(-50%);
+    filter: blur(3px);
+    animation: pin-shadow 1.15s ease-out 0.24s backwards;
+  }
+
+  @keyframes pin-drop {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -520px) rotate(-4deg);
+    }
+    58% {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    72% {
+      transform: translate(-50%, -30px) scale(0.97, 1.04);
+    }
+    84% {
+      transform: translate(-50%, -3px) scale(1.04, 0.96);
+    }
+    92% {
+      transform: translate(-50%, -12px);
+    }
+  }
+
+  @keyframes pin-shadow {
+    0%,
+    45% {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+    }
+    58% {
+      opacity: 0.42;
+      transform: translateX(-50%) scale(1.25);
+    }
+    72% {
+      opacity: 0.1;
+      transform: translateX(-50%) scale(0.6);
+    }
+  }
+</style>

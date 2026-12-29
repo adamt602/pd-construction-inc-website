@@ -1,0 +1,43 @@
+{
+  "order": 15,
+  "name": "Scandinavian Design and the United States, 1890–1980",
+  "category": "Cultural",
+  "scope": "Museum Exhibition Build-Out and Specialty Installation",
+  "location": "Los Angeles County Museum of Art, Los Angeles, CA",
+  "year": "2022",
+  "architect": "Bestor Architecture (Exhibition Design); Henry Cheung, Lead Designer",
+  "summary": "A major LACMA exhibition tracing a century of design exchange between the United States and the Nordic countries, with an exhibition architecture by Bestor Architecture built from saturated color, birch paneling, and object-inspired platform geometries.",
+  "story": [
+    "Scandinavian Design and the United States, 1890–1980 was a major design exhibition at the Los Angeles County Museum of Art examining nearly a century of cultural and creative exchange between the United States and the Nordic countries of Denmark, Finland, Iceland, Norway, and Sweden, bringing together more than 180 examples of furniture, textiles, industrial design, ceramics, glass, metalwork, jewelry, and lighting. Rather than a sequence of neutral white galleries, Bestor Architecture developed a highly expressive environment in which the exhibition architecture became part of the storytelling, with Barbara Bestor and her team creating the visual language of the installation and Henry Cheung serving as lead designer alongside Brad Silling and Andrea Dietz. The design draws on the history of world’s fairs, international exhibitions, furniture trade shows, and retail environments that originally helped introduce Scandinavian design to American audiences, organizing a large and varied collection into distinct architectural zones rather than conventional rows of museum cases.",
+    "The gallery is immediately defined by color: saturated coral, orange, pink, yellow, deep blue, and pale green are used across platforms, walls, display structures, and architectural inserts, giving each section a distinct identity while reading as a continuous environment. Natural wood provides the second major material language, with large birch wall panels and exposed wood columns creating a warm backdrop that balances the vivid painted surfaces. One of the most distinctive construction details is the repeated use of painted cylindrical supports beneath the exhibition platforms, based on Sonotubes — construction-form tubes normally used for pouring concrete columns — repurposed here as visible architectural components, grouped rhythmically beneath large display decks and painted in colors corresponding to each section.",
+    "The platform geometry was developed directly from objects represented in the exhibition: a sculptural Greta Magnusson Grossman lampshade was enlarged into both an architectural opening and a platform profile, the organic outline of Alvar Aalto’s Savoy vase became the footprint for another furniture display, and blue zigzag forms derived from an Eliel and Loja Saarinen tapestry informed the geometry and color of another section’s furniture. Large-scale textiles also became architectural elements, with black-and-white Marimekko fabrics suspended overhead in long vertical sheets, transforming printed patterns into spatial dividers inspired by archival photographs of the Design Research store in Cambridge, Massachusetts. A coral-colored room-like display creates an especially strong architectural moment, isolating a group of furniture and lighting within a simplified domestic interior, and the exhibition ran at LACMA from October 9, 2022 through February 5, 2023."
+  ],
+  "challenge": "The primary challenge was giving architectural coherence to an exhibition containing more than 175 objects that varied dramatically in scale, material, age, fragility, and method of display, from small jewelry and glass pieces to chairs, tables, lighting, textiles, furniture ensembles, and large hanging works. Rather than a single standardized display system, the exhibition uses a family of related architectural elements — repeated cylindrical bases, thick platforms, wood panels, strong color fields, vitrines, and vertical posts — that establish consistency while still letting each section respond to its specific objects. The custom platforms required close coordination between structural capacity and visual lightness, since many support valuable furniture and museum cases while appearing to rest on repeated painted cylinders rather than conventional casework, and the unusual object-derived platform footprints — curved edges, irregular profiles, offset levels — increased fabrication complexity, since their intentionally simple, graphic forms would make any inconsistency in curves, joints, paint transitions, or alignment especially visible. The suspended Marimekko textile installations needed to hang cleanly and safely while coordinating with the existing museum ceiling, lighting tracks, and mechanical systems, and the natural birch paneling and exposed wood columns required exceptionally clean panel seams, fasteners, grain direction, and transitions to painted surfaces, all while meeting museum conservation requirements for sensitive historic textiles, furniture, ceramics, glass, and metalwork, and remaining fully reversible as temporary exhibition construction.",
+  "materials": "Custom exhibition platforms, painted Sonotube cylindrical supports, birch plywood wall panels, exposed wood columns and peeler logs, saturated color-blocked wall finishes, coral, orange, pink, yellow, deep blue and pale green display structures, irregular object-inspired platform geometries, custom vitrines, protective glazing, freestanding exhibition walls, suspended Marimekko textiles, specialty ceiling suspension systems, custom object mounts, furniture display plinths, room-scale exhibition environments, integrated interpretive graphics, track lighting, museum-grade object lighting, concealed structural connections, custom casework, temporary exhibition framing, and specialty museum finishes.",
+  "cover": {
+    "image": "projects/scandinavian-design-lacma/scandinavian-04-coral-room",
+    "alt": "A coral-colored room-like exhibition environment on curved cylindrical platforms, isolating a furniture and lighting grouping"
+  },
+  "gallery": [
+    {
+      "image": "projects/scandinavian-design-lacma/scandinavian-01-green-platforms",
+      "alt": "Sage-green display platforms on repeated painted Sonotube cylinders, vitrines and a large tapestry against a birch-paneled wall",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/scandinavian-design-lacma/scandinavian-02-marimekko-textiles",
+      "alt": "Black-and-white Marimekko textiles suspended overhead as spatial dividers above coral, pink and yellow display platforms",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/scandinavian-design-lacma/scandinavian-03-blue-platform-chairs",
+      "alt": "An angular blue platform on cylindrical bases displaying a run of iconic mid-century chairs against a deep blue gallery wall",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/scandinavian-design-lacma/scandinavian-04-coral-room",
+      "alt": "The coral room-like display, an object-inspired circular platform grouping furniture and lighting within a simplified domestic interior",
+      "shape": "wide"
+    }
+  ]
+}

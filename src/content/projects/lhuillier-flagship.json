@@ -1,0 +1,33 @@
+{
+  "order": 3,
+  "name": "Monique Lhuillier Flagship",
+  "category": "Commercial",
+  "scope": "Retail Buildout",
+  "location": "Los Angeles, CA",
+  "year": "2006",
+  "architect": "Montalba Architects",
+  "summary": "A flagship bridal and evening-wear boutique in the La Cienega Design Quarter, built as a lighting project first: concealed perimeter downlights, two large skylights, and mirror-integrated light slots in every fitting room.",
+  "story": [
+    "The Monique Lhuillier flagship sits in the middle of the La Cienega Design Quarter, where the street is loud and the product is not. The build had one governing requirement: the architecture had to disappear behind the gowns, and every source of light had to be invisible while doing precise work.",
+    "The plan reads as a sequence rather than a sales floor — a public entry and a discreet VIP entry, the main showroom, a dress gallery, a run of oversized fitting rooms, and back-of-house offices concealed behind flush millwork. Perimeter frame bays carry downlights buried in their heads so the gowns on the racks below sit in soft, even wash with no visible fixture and no hot spots. Two large rectangular skylights drop daylight into the gallery and the VIP entry, which meant coordinating new roof openings, curbs and waterproofing against a finish ceiling that had to stay a single unbroken plane.",
+    "In the fitting rooms, linear sources are set into the wall above full-height mirrors so a client sees the dress and not the lamp. Materials stay quiet and warm — limestone floors, bronzed and stained oak millwork, plaster, glass and steel vitrines — with every reveal, shadow gap and mirror joint held tight enough to read as one continuous surface."
+  ],
+  "challenge": "A retail interior where the lighting is the design: dozens of concealed fixture pockets had to be framed, plastered and finished with no visible edge or hot spot; two new skylights had to be cut, curbed and waterproofed while the finish ceiling stayed a single plane; and mirror-integrated linear sources needed exact blocking and wiring behind glass. All of it delivered on a retail schedule, on an occupied commercial block with restricted access and staging.",
+  "materials": "Limestone flooring, bronzed and stained oak millwork, integrated plaster light coves and reveals, frameless glass and steel vitrines, full-height mirrors with concealed linear sources, and skylight assemblies with concealed curbs.",
+  "cover": {
+    "image": "projects/lhuillier-flagship/lhuillier-01-showroom",
+    "alt": "Main showroom with a raised oak display plinth, limestone floor, bronzed millwork bays and a crystal pendant"
+  },
+  "gallery": [
+    {
+      "image": "projects/lhuillier-flagship/lhuillier-03-vitrine",
+      "alt": "Entry vitrine in glass and bronzed steel, looking through to the gallery and a gown on its plinth",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/lhuillier-flagship/lhuillier-02-lounge",
+      "alt": "VIP lounge and fitting area with full-height mirrors, integrated light slots and bridal racks beyond",
+      "shape": "standard"
+    }
+  ]
+}

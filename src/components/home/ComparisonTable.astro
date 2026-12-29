@@ -1,0 +1,124 @@
+---
+import { comparisons } from '../../data/company';
+---
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">
+        <span class="visually-hidden">Question</span>
+      </th>
+      <th scope="col">PD Construction</th>
+      <th scope="col" class="typical">
+        Common practice
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    {comparisons.map(({ question, ours, typical }) => (
+      <tr>
+        <th scope="row">{question}</th>
+        <td class="ours">
+          <span class="tick" aria-hidden="true">
+            ✓
+          </span>
+          {ours}
+        </td>
+        <td class="typical">{typical}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  table {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  tr {
+    border-bottom: 1px solid var(--color-line);
+    transition: background 0.25s ease;
+  }
+
+  thead,
+  tbody tr:hover {
+    background: var(--color-surface);
+  }
+
+  th,
+  td {
+    padding: 20px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--color-ink);
+    font-size: 14px;
+    font-weight: var(--weight-semibold);
+    line-height: 1.4;
+  }
+
+  :is(th, td) + :is(th, td) {
+    border-left: 1px solid var(--color-line);
+  }
+
+  thead th {
+    width: 38.24%;
+    padding-block: 16px;
+    font-size: 11px;
+    line-height: 1.55;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  thead th:first-child {
+    width: 32.35%;
+  }
+
+  thead th:last-child {
+    width: 29.41%;
+  }
+
+  td {
+    font: 14px / 1.6 var(--font-serif);
+  }
+
+  .typical {
+    color: var(--color-muted);
+  }
+
+  .ours {
+    position: relative;
+    padding-left: 41px;
+  }
+
+  .tick {
+    position: absolute;
+    left: 20px;
+    color: var(--color-tan-text);
+    font-size: 13px;
+  }
+
+  @media (max-width: 760px) {
+    thead {
+      display: none;
+    }
+
+    tr,
+    tbody :is(th, td) {
+      display: block;
+    }
+
+    :is(th, td) + :is(th, td) {
+      border-left: 0;
+    }
+
+    tbody .typical {
+      padding-top: 0;
+    }
+  }
+</style>

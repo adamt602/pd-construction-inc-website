@@ -1,0 +1,37 @@
+---
+/** Small row of headline figures beneath a page introduction. */
+interface Props {
+  items: { value: string; label: string }[];
+}
+---
+
+<dl class="stats">
+  {Astro.props.items.map(({ value, label }) => (
+    <div>
+      <dt class="text-label">{label}</dt>
+      <dd>{value}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px;
+    margin-top: 20px;
+  }
+
+  .stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+  }
+
+  dd {
+    color: var(--color-ink);
+    font-size: 26px;
+    font-weight: var(--weight-heavy);
+    line-height: 1;
+  }
+</style>

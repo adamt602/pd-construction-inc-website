@@ -1,0 +1,51 @@
+{
+  "name": "pd-construction-inc-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Website of PD Construction Inc., a licensed general contractor in Southern California.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "chrome-launcher": "^1.2.3",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.1",
+    "lighthouse": "^13.9.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "images:audit": "tsx scripts/images/audit.ts",
+    "images:optimize": "tsx scripts/images/optimize.ts",
+    "images:validate": "tsx scripts/images/validate.ts",
+    "validate:build": "tsx scripts/validate-build.ts",
+    "measure": "tsx scripts/measure.ts",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run images:validate && npm run build && npm run validate:build",
+    "test:e2e:live": "BASE_URL=https://pdconstructioninc.com playwright test"
+  }
+}

@@ -1,0 +1,88 @@
+/* Text styles shared by many components. */
+.text-body {
+  font: 15px / 1.7 var(--font-serif);
+}
+
+.text-lead {
+  max-width: 52ch;
+  font: 17px / 1.7 var(--font-serif);
+}
+
+.text-label {
+  color: var(--color-muted);
+  font: 11px / 1.55 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Location or role above a card title. */
+.text-kicker {
+  color: var(--color-muted);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.text-eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--color-tan-text);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.text-eyebrow--muted {
+  color: var(--color-muted);
+}
+
+.title-section {
+  font-size: clamp(24px, 2.8vw, 34px);
+}
+
+.title-section--serif {
+  font-family: var(--font-serif);
+}
+
+.title-section--sans {
+  letter-spacing: -0.01em;
+}
+
+.title-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.2vw, 38px);
+  line-height: 1.2;
+}
+
+.title-sub {
+  font-family: var(--font-serif);
+  font-size: 22px;
+}
+
+.title-card {
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+
+/* 01, 02, 03 … in front of cards and steps. */
+.text-index {
+  color: var(--color-tan-text);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.12em;
+}
+
+/* Arrows are not part of the brand typeface; use the platform's own. */
+.symbol {
+  font-family: system-ui, sans-serif;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

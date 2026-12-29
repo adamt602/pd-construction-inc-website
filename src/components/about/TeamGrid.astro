@@ -1,0 +1,103 @@
+---
+import { site } from '../../config/site';
+import { team } from '../../data/team';
+import { mailHref, telHref } from '../../utils/format';
+import Picture from '../ui/Picture.astro';
+
+const initials = (name: string) =>
+  name
+    .split(' ')
+    .map((part) => part[0])
+    .join('');
+---
+
+<ul class="team">
+  {team.map(({ name, role, bio, email, phone, photo }) => (
+    <li>
+      <div class="portrait">
+        {photo ? (
+          <Picture
+            image={photo}
+            alt={`${name}, ${role}, ${site.name}`}
+            sizes="(min-width: 1440px) 424px, (min-width: 900px) 33vw, 100vw"
+            class="cover-image"
+            data-reveal="image"
+          />
+        ) : (
+          <span class="monogram" aria-hidden="true">
+            {initials(name)}
+          </span>
+        )}
+      </div>
+      <span class="text-kicker">{role}</span>
+      <h3 class="title-card">{name}</h3>
+      <hr class="rule rule--short" />
+      <p class="text-body">{bio}</p>
+      <div class="contact">
+        <a href={mailHref(email)}>{email}</a>
+        <a href={telHref(phone)}>{phone}</a>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .team {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 28px;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+  }
+
+  .portrait {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    margin-bottom: 10px;
+    overflow: hidden;
+    background: var(--color-placeholder);
+  }
+
+  .portrait img {
+    object-position: center top;
+  }
+
+  .monogram {
+    color: var(--color-tan-text);
+    font: 72px var(--font-serif);
+  }
+
+  .contact {
+    display: grid;
+    gap: 4px;
+    align-self: stretch;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-line);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .contact a {
+    justify-self: start;
+    transition: color 0.2s ease;
+  }
+
+  .contact a:hover {
+    color: var(--color-ink);
+  }
+
+  @media (max-width: 760px) {
+    .team {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+</style>

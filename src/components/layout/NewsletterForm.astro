@@ -1,0 +1,93 @@
+---
+import { formEndpoints } from '../../config/site';
+---
+
+<form action={formEndpoints.newsletter} method="post" data-newsletter-form>
+  <div data-form-fields>
+    <label class="visually-hidden" for="newsletter-email">
+      Email for quarterly updates
+    </label>
+    <div class="row">
+      <input
+        id="newsletter-email"
+        name="EMAIL"
+        type="email"
+        autocomplete="email"
+        placeholder="Email for quarterly updates"
+        aria-describedby="newsletter-error"
+        required
+      />
+      <button type="submit" data-submit>
+        Join
+      </button>
+    </div>
+    {/* Brevo's honeypot: people never see it, bots fill it in. */}
+    <input type="text" name="email_address_check" tabindex="-1" autocomplete="off" hidden />
+    <input type="hidden" name="locale" value="en" />
+  </div>
+  <p class="error" id="newsletter-error" role="alert" data-form-error></p>
+  <p class="success" role="status" data-form-success hidden>
+    Thanks! Check your inbox to confirm your subscription.
+  </p>
+</form>
+
+<script>
+  import '../../scripts/newsletter-form';
+</script>
+
+<style>
+  form {
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .row {
+    display: flex;
+    gap: 8px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 38px;
+    padding: 6px 10px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 0;
+    background: #fff;
+    font: 12px var(--font-sans);
+  }
+
+  button {
+    padding: 6px 14px;
+    border: 1px solid var(--color-tan-light);
+    color: var(--color-ink);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background 0.15s;
+  }
+
+  button:hover:not(:disabled) {
+    background: var(--color-tan-light);
+  }
+
+  button:disabled {
+    opacity: 0.58;
+    cursor: wait;
+  }
+
+  .error:not(:empty) {
+    margin-top: 6px;
+    color: var(--color-error);
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .success {
+    padding: 10px 12px;
+    border: 1px solid var(--color-tan);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 12px;
+  }
+</style>

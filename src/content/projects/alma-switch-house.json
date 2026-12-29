@@ -1,0 +1,43 @@
+{
+  "order": 7,
+  "name": "Alma Switch House",
+  "category": "Residential",
+  "scope": "Ground-Up Custom Residence",
+  "location": "Manhattan Beach, CA",
+  "year": "2024",
+  "architect": "BSH Architects",
+  "summary": "A three-story house on a 30′ × 90′ hillside walk-street lot, organized around a central courtyard that pushes living space to the outer edges for light, air, and ocean views.",
+  "story": [
+    "Designed for a couple with three young children, this three-story compact house sits on a small 30′ × 90′ lot on a hillside walk street, with direct access to the beach a couple of blocks away. Strict local ordinances dictate maximum lot coverage, maximum height, minimum open exterior area, and a host of other restrictions that have produced repeated housing typologies across the neighborhood — large balconies pushed to the extreme outer edges to satisfy required open space, with the remaining interior lot filled solid, resulting in bulky block-like structures ringed by perimeter balconies.",
+    "The Alma house takes the opposite approach. A multi-purpose central courtyard in the middle of the site lets every room carry large amounts of glazing with operable windows, drawing daylight and nearby ocean breezes through the home. The strategy also pushes occupied space to the extreme outer edges of the property, taking better advantage of ocean and sunset views while breaking the massing into smaller, more appropriately scaled forms.",
+    "From the central entry courtyard, the entire space from the small walk-street garden to the living spaces above can be seen — the first clue to the home’s connection between inside and out. Sliding glass doors throughout tie the main rooms together for entertaining, letting the owners host without feeling overburdened, and children can play outdoors under supervision from the rooms surrounding the courtyard. A custom anodized aluminum three-dimensional screen wall on the east side gives the courtyard privacy from the busy street while making the facade shimmer as people pass; in bright light it goes soft and silver in seconds, bending light and casting shadow as the day moves. These passive strategies alone make the building more than 40% more efficient than California Title 24 and a conventionally designed structure of the same size."
+  ],
+  "challenge": "A 30′ × 90′ lot on a hillside walk street — no vehicle frontage, strict coverage, height and open-space limits — with a courtyard plan that put structure, glazing, and waterproofing in constant contact. Three stories of steel-framed window walls around an open court demanded exact tolerances and a sequencing plan that kept the courtyard accessible as the primary work path.",
+  "materials": "Custom anodized aluminum three-dimensional screen wall, thermally broken steel-framed glazing and full-height sliding glass walls, board-formed and site-cast concrete, white oak flooring, and patterned tile courtyard paving.",
+  "cover": {
+    "image": "projects/alma-switch-house/alma-01-exterior",
+    "alt": "Three-story house on a hillside walk street with a vertical anodized aluminum screen wall and street garden"
+  },
+  "gallery": [
+    {
+      "image": "projects/alma-switch-house/alma-05-court-glazing",
+      "alt": "Central courtyard ringed by two levels of steel-framed glazing and open walkways",
+      "shape": "wide"
+    },
+    {
+      "image": "projects/alma-switch-house/alma-02-dining",
+      "alt": "Dining room with sliding glass walls open to a balcony and the courtyard beyond",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/alma-switch-house/alma-04-terrace",
+      "alt": "Courtyard seating terrace with an olive tree, open to the living room through sliding glass",
+      "shape": "standard"
+    },
+    {
+      "image": "projects/alma-switch-house/alma-03-courtyard",
+      "alt": "Lower garden terrace at dusk with the living space open to the outdoor dining area",
+      "shape": "wide"
+    }
+  ]
+}
