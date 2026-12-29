@@ -1,4 +1,4 @@
-/** What the homepage house animation shows, and when each step starts, in seconds. */
+/** What the homepage house animation shows, and when each step starts, in seconds at normal speed. */
 export const houseSteps = [
   { at: 0, phase: 0, label: 'Surveying the site' },
   { at: 4, phase: 1, label: 'Drawing and pricing the design' },
@@ -15,3 +15,6 @@ export const houseSteps = [
 ] as const;
 
 export const HOUSE_DURATION = 46;
+
+/** The build plays faster than normal; the handover does not, so the ending can sink in. */
+export const BUILD_SPEED = 1.4;

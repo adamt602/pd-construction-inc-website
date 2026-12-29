@@ -39,7 +39,7 @@ Words and navigation follow Steve Krug's _Don't Make Me Think_:
 - `data-reveal` (`styles/reveal.css`, `scripts/reveal.ts`): entrances for boxes, rows and photographs.
 - `data-motion` (`scripts/motion.ts`): headline lines and drifting photographs, using GSAP.
 - `scripts/house-build.ts`: the homepage house is built from the ground up, once, when it is first seen.
-  It lasts 46 seconds, waits while off screen and has a pause button. Steps are in `data/house-build.ts`.
+  It lasts about 34 seconds, waits while off screen and has a pause button. Steps are in `data/house-build.ts`.
 - `scripts/filter.ts`: filtered projects glide to their new places, using GSAP Flip.
 
 Rules that keep motion from costing usability:
