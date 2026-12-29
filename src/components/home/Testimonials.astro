@@ -1,120 +1,50 @@
 ---
-/** Slow, endless belt of client quotes. Pauses on hover. */
 import { testimonials } from '../../data/testimonials';
 ---
 
-<div class="belt">
-  <div class="track">
-    {[false, true].map((isCopy) => (
-      <ul aria-hidden={isCopy ? 'true' : undefined}>
-        {testimonials.map(({ text, name, role, avatar }) => (
-          <li>
-            <figure>
-              <blockquote>“{text}”</blockquote>
-              <figcaption>
-                <img src={avatar} alt="" width="46" height="46" loading="lazy" decoding="async" />
-                <span>
-                  <span class="name">{name}</span>
-                  <span class="role">{role}</span>
-                </span>
-              </figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
-    ))}
-  </div>
-</div>
+<ul data-motion="rise-children">
+  {testimonials.map(({ text, name, role }) => (
+    <li>
+      <figure>
+        <blockquote>“{text}”</blockquote>
+        <figcaption>
+          <strong>{name}</strong>
+          <span class="note">{role}</span>
+        </figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>
 
 <style>
-  .belt {
-    overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-  }
-
-  .track {
-    display: flex;
-    width: max-content;
-    animation: belt 56s linear infinite;
-  }
-
-  .belt:hover .track {
-    animation-play-state: paused;
-  }
-
   ul {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 24px;
-    padding-right: 24px;
-  }
-
-  li {
-    display: flex;
-    flex: none;
-    width: 372px;
   }
 
   figure {
     display: flex;
     flex-direction: column;
-    gap: 26px;
-    width: 100%;
-    padding: 38px 34px;
-    border: 1px solid var(--color-line);
-    background: #fff;
+    gap: 28px;
+    height: 100%;
+    padding: 32px;
+    background: var(--color-surface);
   }
 
   blockquote {
     color: var(--color-ink);
-    font: 17px / 1.58 var(--font-serif);
+    font: 20px / 1.5 var(--font-serif);
     text-wrap: pretty;
   }
 
   figcaption {
-    display: flex;
-    gap: 14px;
-    align-items: center;
+    display: grid;
     margin-top: auto;
-    padding-top: 22px;
-    border-top: 1px solid #ebe6dc;
-    color: var(--color-muted);
-    font-size: 12px;
   }
 
-  img {
-    flex: none;
-    background: var(--color-placeholder);
-    object-fit: cover;
-    filter: grayscale(1);
-  }
-
-  .name,
-  .role {
-    display: block;
-    letter-spacing: 0.04em;
-  }
-
-  .name {
-    margin-bottom: 3px;
+  strong {
     color: var(--color-ink);
     font-weight: var(--weight-semibold);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  @media (max-width: 899px) {
-    li {
-      width: 300px;
-    }
-
-    blockquote {
-      font-size: 16px;
-    }
-  }
-
-  @keyframes belt {
-    to {
-      transform: translateX(-50%);
-    }
   }
 </style>

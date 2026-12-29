@@ -1,0 +1,37 @@
+---
+/** Two views of the same work: by project, or all photographs. */
+import { routes } from '../../config/navigation';
+
+const tabs = [
+  { label: 'Projects', href: routes.projects },
+  { label: 'All photos', href: routes.gallery },
+];
+---
+
+<nav aria-label="View work as">
+  {tabs.map(({ label, href }) => (
+    <a {href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+      {label}
+    </a>
+  ))}
+</nav>
+
+<style>
+  nav {
+    display: inline-flex;
+    padding: 4px;
+    background: var(--color-placeholder);
+  }
+
+  a {
+    padding: 10px 20px;
+    color: var(--color-ink);
+    font-size: 16px;
+    transition: background 0.2s ease;
+  }
+
+  a[aria-current] {
+    background: #fff;
+    font-weight: var(--weight-semibold);
+  }
+</style>

@@ -1,40 +1,51 @@
 ---
 import type { Project } from '../../types/project';
-import Picture from '../ui/Picture.astro';
+import PhotoLink from '../photos/PhotoLink.astro';
+import Button from '../ui/Button.astro';
 
 interface Props {
   photos: Project['gallery'];
 }
 
+/** Larger projects open with a selection; the viewer still steps through every photograph. */
+const INITIAL_PHOTOS = 12;
+
+const { photos } = Astro.props;
+const hasMore = photos.length > INITIAL_PHOTOS + 2;
+
 const FULL_WIDTH = '(min-width: 1440px) 1328px, 100vw';
 const HALF_WIDTH = '(min-width: 1440px) 662px, (min-width: 760px) 50vw, 100vw';
 ---
 
-<section class="gallery" aria-label="Gallery">
-  {Astro.props.photos.map(({ image, alt, shape }) => (
-    <div class={shape}>
-      <Picture
-        {image}
-        {alt}
-        sizes={shape === 'wide' ? FULL_WIDTH : HALF_WIDTH}
-        class="cover-image"
-        data-reveal="image"
-      />
-    </div>
-  ))}
+<section aria-label="Photos">
+  <ul class="gallery" data-photo-gallery>
+    {photos.map(({ image, alt, shape }, index) => (
+      <li class:list={[shape, hasMore && index >= INITIAL_PHOTOS && 'more']} data-motion="rise">
+        <PhotoLink {image} {alt} sizes={shape === 'wide' ? FULL_WIDTH : HALF_WIDTH} />
+      </li>
+    ))}
+  </ul>
+  {hasMore && (
+    <Button class="show-all" data-show-all>
+      Show all {photos.length} photos
+    </Button>
+  )}
 </section>
+
+<script>
+  import '../../scripts/photo-viewer';
+  import '../../scripts/show-all';
+</script>
 
 <style>
   .gallery {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 4px;
+    gap: 10px;
     align-items: start;
-    padding: 0 var(--gutter) 72px;
-  }
-
-  .gallery > div {
-    overflow: hidden;
+    padding: 0 var(--gutter) var(--section-gap);
+    max-width: var(--page-width);
+    margin-inline: auto;
   }
 
   .standard {
@@ -53,11 +64,25 @@ const HALF_WIDTH = '(min-width: 1440px) 662px, (min-width: 760px) 50vw, 100vw';
   @media (max-width: 760px) {
     .gallery {
       grid-template-columns: 1fr;
-      padding-bottom: 62px;
     }
 
     .wide {
       aspect-ratio: 4 / 3;
     }
+  }
+
+  /* Without scripts every photograph is shown and the button is not. */
+  :global(.js) .gallery:not(:global(.is-expanded)) .more,
+  :global(html:not(.js) .show-all) {
+    display: none;
+  }
+
+  section :global(.show-all) {
+    display: flex;
+    margin: 0 auto var(--section-gap);
+  }
+
+  .gallery:has(+ :global(.show-all)) {
+    padding-bottom: 32px;
   }
 </style>

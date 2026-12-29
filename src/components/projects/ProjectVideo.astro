@@ -34,7 +34,9 @@ const { video, title } = Astro.props;
 
 <style>
   section {
-    padding: 0 var(--gutter) 72px;
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding: 0 var(--gutter) clamp(40px, 5vw, 72px);
   }
 
   .landscape {

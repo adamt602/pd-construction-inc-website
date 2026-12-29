@@ -55,10 +55,19 @@ async function writeAtomically(target: string, write: (temporary: string) => Pro
   }
 }
 
-async function writeVariants(source: SourcePhoto, entry: ImageManifestEntry, copyNative: boolean) {
-  for (const width of entry.widths) {
+async function createPlaceholder(file: string): Promise<string> {
+  const preview = await sharp(file)
+    .rotate()
+    .resize({ width: config.PLACEHOLDER_WIDTH })
+    .webp(config.PLACEHOLDER_OPTIONS)
+    .toBuffer();
+  return `data:image/webp;base64,${preview.toString('base64')}`;
+}
+
+async function writeVariants(source: SourcePhoto, widths: number[], nativeWidth?: number) {
+  for (const width of widths) {
     await writeAtomically(variantPath(source.key, width), (temporary) =>
-      copyNative && width === entry.width
+      width === nativeWidth
         ? copyFile(source.file, temporary)
         : // rotate() bakes in the EXIF orientation. Sharp converts to sRGB and
           // drops all metadata, including GPS coordinates, by default.
@@ -135,35 +144,38 @@ async function processPhoto(source: SourcePhoto) {
   const { width, height } = metadata.autoOrient;
 
   const firstKey = firstKeyByHash.get(hash)!;
+  const fingerprint = `v${config.PIPELINE_VERSION}-${hash.slice(0, 16)}`;
+  const old = previous[key];
+  const isSameSource = old?.fingerprint === fingerprint && !options.force;
   const entry: ImageManifestEntry = {
     width,
     height,
     widths: selectWidths(width, isHero),
     ...(firstKey !== key && { duplicateOf: firstKey }),
-    fingerprint: `v${config.PIPELINE_VERSION}-${hash.slice(0, 16)}`,
+    placeholder: (isSameSource && old.placeholder) || (await createPlaceholder(file)),
+    fingerprint,
   };
 
-  const outputs = entry.duplicateOf ? [] : entry.widths.map((size) => variantPath(key, size));
-  if (socialName) outputs.push(socialPath(socialName));
-  const old = previous[key];
-  const unchanged =
-    old?.fingerprint === entry.fingerprint &&
-    old.duplicateOf === entry.duplicateOf &&
-    old.widths.join() === entry.widths.join() &&
-    (await Promise.all(outputs.map(pathExists))).every(Boolean);
+  // A width added to the settings is encoded without touching files that are still valid.
+  const missingWidths: number[] = [];
+  for (const size of entry.duplicateOf ? [] : entry.widths) {
+    if (!isSameSource || !(await pathExists(variantPath(key, size)))) missingWidths.push(size);
+  }
+  const needsSocial =
+    socialName !== undefined && !(isSameSource && (await pathExists(socialPath(socialName))));
 
   finished += 1;
   const progress = `[${String(finished).padStart(3)}/${photos.length}]`;
-  if (unchanged && !options.force) {
+  if (isSameSource && missingWidths.length === 0 && !needsSocial) {
     skipped += 1;
   } else if (options['dry-run']) {
-    console.log(`${progress} would write ${key} (${entry.widths.join(', ')})`);
+    console.log(`${progress} would write ${key} (${missingWidths.join(', ')})`);
   } else {
     // An upload that is already a clean WebP is published as is at its native size.
     const isCleanWebp = metadata.format === 'webp' && !metadata.exif && !metadata.xmp;
-    if (!entry.duplicateOf) await writeVariants(source, entry, isCleanWebp);
-    if (socialName) await writeSocialImage(source, socialName);
-    const note = entry.duplicateOf ? `duplicate of ${entry.duplicateOf}` : entry.widths.join(', ');
+    await writeVariants(source, missingWidths, isCleanWebp ? width : undefined);
+    if (needsSocial) await writeSocialImage(source, socialName);
+    const note = entry.duplicateOf ? `duplicate of ${entry.duplicateOf}` : missingWidths.join(', ');
     console.log(`${progress} ${key} (${note})`);
   }
   results.set(key, entry);

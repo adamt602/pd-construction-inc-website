@@ -2,15 +2,15 @@
 import { comparisons } from '../../data/company';
 ---
 
-<table>
+<table data-motion="rise">
   <thead>
     <tr>
       <th scope="col">
-        <span class="visually-hidden">Question</span>
+        <span class="visually-hidden">Topic</span>
       </th>
       <th scope="col">PD Construction</th>
       <th scope="col" class="typical">
-        Common practice
+        Typical contractor
       </th>
     </tr>
   </thead>
@@ -33,92 +33,65 @@ import { comparisons } from '../../data/company';
 <style>
   table {
     width: 100%;
-    border: 1px solid var(--color-line);
     border-collapse: collapse;
+    font-size: clamp(16px, 1.4vw, 19px);
     table-layout: fixed;
   }
 
   tr {
     border-bottom: 1px solid var(--color-line);
-    transition: background 0.25s ease;
-  }
-
-  thead,
-  tbody tr:hover {
-    background: var(--color-surface);
   }
 
   th,
   td {
-    padding: 20px;
+    padding: 20px 20px 20px 0;
     text-align: left;
     vertical-align: top;
   }
 
   th {
     color: var(--color-ink);
-    font-size: 14px;
     font-weight: var(--weight-semibold);
-    line-height: 1.4;
   }
 
-  :is(th, td) + :is(th, td) {
-    border-left: 1px solid var(--color-line);
+  tbody th {
+    color: var(--color-muted);
+    font-weight: var(--weight-regular);
   }
 
-  thead th {
-    width: 38.24%;
-    padding-block: 16px;
-    font-size: 11px;
-    line-height: 1.55;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  thead th:first-child {
-    width: 32.35%;
-  }
-
-  thead th:last-child {
-    width: 29.41%;
-  }
-
-  td {
-    font: 14px / 1.6 var(--font-serif);
+  .ours {
+    color: var(--color-ink);
+    font-weight: var(--weight-semibold);
   }
 
   .typical {
     color: var(--color-muted);
-  }
-
-  .ours {
-    position: relative;
-    padding-left: 41px;
+    font-weight: var(--weight-regular);
   }
 
   .tick {
-    position: absolute;
-    left: 20px;
+    margin-right: 6px;
     color: var(--color-tan-text);
-    font-size: 13px;
   }
 
   @media (max-width: 760px) {
-    thead {
-      display: none;
+    /* The topic becomes a line above its two answers. */
+    tr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 16px;
+      padding: 14px 0;
     }
 
-    tr,
-    tbody :is(th, td) {
-      display: block;
+    th,
+    td {
+      padding: 0;
     }
 
-    :is(th, td) + :is(th, td) {
-      border-left: 0;
-    }
-
-    tbody .typical {
-      padding-top: 0;
+    :is(thead, tbody) th[scope='row'],
+    thead th:first-child {
+      grid-column: 1 / -1;
+      font-size: 15px;
     }
   }
 </style>

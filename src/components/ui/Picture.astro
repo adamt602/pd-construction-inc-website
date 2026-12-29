@@ -1,9 +1,12 @@
 ---
-/** A processed photograph with responsive sources and reserved dimensions. */
+/** A processed photograph: the right WebP size per screen, reserved space, blurred preview. */
 import type { HTMLAttributes } from 'astro/types';
 import { resolveImage } from '../../utils/images';
 
-interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'width' | 'height'> {
+interface Props extends Omit<
+  HTMLAttributes<'img'>,
+  'src' | 'srcset' | 'width' | 'height' | 'style'
+> {
   /** Image key, e.g. `homepage/photo-hero-dusk`. */
   image: string;
   alt: string;
@@ -14,7 +17,7 @@ interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'width' |
 }
 
 const { image, priority = false, ...attributes } = Astro.props;
-const { src, srcset, width, height } = resolveImage(image);
+const { src, srcset, width, height, placeholder } = resolveImage(image);
 ---
 
 <img
@@ -25,5 +28,6 @@ const { src, srcset, width, height } = resolveImage(image);
   loading={priority ? 'eager' : 'lazy'}
   fetchpriority={priority ? 'high' : undefined}
   decoding="async"
+  style={`background: url(${placeholder}) center / cover`}
   {...attributes}
 />

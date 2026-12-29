@@ -4,7 +4,7 @@ The public website of PD Construction Inc., a general contractor in Southern Cal
 <https://pdconstructioninc.com>
 
 It is a static, multi-page site built with [Astro](https://astro.build) and TypeScript, hosted on
-GitHub Pages. Visitors receive plain HTML, CSS and a few kilobytes of JavaScript.
+GitHub Pages. Visitors receive plain HTML, CSS and a small amount of JavaScript for motion.
 
 ## Getting started
 

@@ -1,201 +1,119 @@
 ---
+/** The steps along a rail that fills as the page is read (scripts/process.ts). */
 import type { ProcessPhase } from '../../data/process';
-import { padIndex } from '../../utils/format';
 
 interface Props {
   phases: ProcessPhase[];
 }
 ---
 
-<ol data-phase-list>
-  {Astro.props.phases.map(({ title, body, deliverables, duration }, index) => (
-    <li id={`phase-${index + 1}`} data-phase>
-      <div class="row" data-reveal>
-        <span class="number">{padIndex(index + 1)}</span>
-        <div class="content">
-          <div class="heading">
-            <h2>{title}</h2>
-            <span class="duration">{duration}</span>
-          </div>
-          <p class="text-body">{body}</p>
-          <h3>Deliverables</h3>
-          <ul>
-            {deliverables.map((deliverable) => (
-              <li>{deliverable}</li>
-            ))}
-          </ul>
+<section class="section" aria-label="Steps">
+  <ol data-phase-list>
+    {Astro.props.phases.map(({ title, body, deliverables, duration }, index) => (
+      <li data-phase>
+        <span class="number" aria-hidden="true">
+          {index + 1}
+        </span>
+        <div class="text">
+          <h2 class="title">{title}</h2>
+          <p class="note">{duration}</p>
+          <p class="lead">{body}</p>
         </div>
-      </div>
-    </li>
-  ))}
-</ol>
+        <ul aria-label="What you get">
+          {deliverables.map((deliverable) => (
+            <li>{deliverable}</li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<script>
+  import '../../scripts/process';
+</script>
 
 <style>
   ol {
     position: relative;
-    max-width: 1080px;
-    padding: 52px var(--gutter) 110px calc(var(--gutter) + 96px);
   }
 
-  /* Rail: a track with a fill that follows the reader. */
   ol::before,
   ol::after {
     position: absolute;
-    top: 66px;
-    bottom: 124px;
-    left: calc(var(--gutter) + 33px);
+    top: 24px;
+    bottom: 0;
+    left: 23px;
     width: 2px;
-    background: var(--color-track);
+    background: var(--color-line);
     content: '';
   }
 
   ol::after {
-    background: linear-gradient(var(--color-tan), var(--color-tan-light));
+    background: var(--color-tan-text);
     transform: scaleY(var(--progress, 0));
     transform-origin: top;
   }
 
   ol > li {
     position: relative;
-    padding: 40px 0;
-    scroll-margin-top: 230px;
-  }
-
-  /* Marker on the rail. */
-  ol > li::before {
-    position: absolute;
-    top: 44px;
-    left: -78px;
     z-index: 1;
-    width: 30px;
-    height: 30px;
-    border: 2px solid #e0dbd1;
-    border-radius: 50%;
-    background: radial-gradient(circle, #e0dbd1 3px, #fff 3.5px);
-    content: '';
-    transition:
-      border-color 0.4s ease,
-      box-shadow 0.4s ease,
-      transform 0.4s var(--ease-out);
+    display: grid;
+    grid-template-columns: 48px 1.6fr 1fr;
+    gap: 16px 40px;
+    padding-bottom: clamp(56px, 7vw, 104px);
   }
 
-  ol > li:global(.is-reached)::before {
-    border-color: var(--color-tan-light);
-    background: radial-gradient(circle, var(--color-tan-light) 5px, #fff 5.5px);
-  }
-
-  ol > li:global(.is-current)::before {
-    box-shadow: 0 0 0 5px rgb(168 135 90 / 16%);
-    transform: scale(1.18);
-  }
-
-  .row {
-    display: flex;
-    gap: 28px;
+  ol > li:last-child {
+    padding-bottom: 0;
   }
 
   .number {
-    flex: 0 0 52px;
-    color: var(--color-muted);
-    font-size: 30px;
-    font-weight: var(--weight-heavy);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    transition: color 0.4s ease;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--color-line-strong);
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 19px;
+    font-weight: var(--weight-semibold);
+    transition:
+      background 0.35s ease,
+      border-color 0.35s ease,
+      color 0.35s ease;
   }
 
-  :global(.is-reached) .number {
-    color: var(--color-tan-text);
+  :global(.is-reached) > .number {
+    border-color: var(--color-tan-text);
+    background: var(--color-tan-text);
+    color: #fff;
   }
 
-  .content {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
+  .text {
+    display: grid;
     gap: 10px;
-    min-width: 0;
-  }
-
-  .heading {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    align-items: center;
-  }
-
-  h2 {
-    font-size: 22px;
-  }
-
-  .duration {
-    padding: 5px 10px;
-    border: 1px solid var(--color-tan);
-    color: var(--color-tan-text);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  h3 {
-    margin-top: 6px;
-    color: var(--color-muted);
-    font-size: 10px;
-    font-weight: var(--weight-regular);
-    line-height: 1.55;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    align-content: start;
   }
 
   ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    align-self: start;
   }
 
   ul li {
-    padding: 7px 12px;
-    border: 1px solid var(--color-line);
-    background: var(--color-surface);
+    padding: 12px 0;
+    border-top: 1px solid var(--color-line);
     color: var(--color-ink);
-    font-size: 11px;
-    letter-spacing: 0.05em;
   }
 
   @media (max-width: 899px) {
-    ol {
-      padding-left: calc(var(--gutter) + 42px);
-      padding-bottom: 62px;
-    }
-
-    ol::before,
-    ol::after {
-      bottom: 76px;
-      left: calc(var(--gutter) + 11px);
-    }
-
     ol > li {
-      padding: 22px 0;
+      grid-template-columns: 48px 1fr;
+      column-gap: 20px;
     }
 
-    ol > li::before {
-      top: 22px;
-      left: -42px;
-      width: 24px;
-      height: 24px;
-    }
-
-    .row {
-      gap: 14px;
-    }
-
-    .number {
-      flex-basis: auto;
-      font-size: 22px;
-    }
-
-    h2 {
-      font-size: 18px;
+    ul {
+      grid-column: 2;
     }
   }
 </style>

@@ -1,19 +1,22 @@
 ---
-import { primaryNavigation, routes } from '../../config/navigation';
+import { isCurrentSection, primaryNavigation, routes } from '../../config/navigation';
 import { site } from '../../config/site';
+import { formatPhone, telHref } from '../../utils/format';
+import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import MobileMenu from './MobileMenu.astro';
 
-const currentPath = Astro.url.pathname;
+const path = Astro.url.pathname;
 const items = primaryNavigation.map((item) => ({
   ...item,
-  isCurrent: item.href === currentPath,
+  isCurrent: isCurrentSection(item.href, path),
 }));
+const phone = formatPhone(site.phone);
 ---
 
 <header data-header>
   <a class="brand" href={routes.home} aria-label={`${site.name} — home`}>
-    <img src="/images/branding/pd-logo.svg" alt="" width="179" height="74" />
+    <img src="/images/branding/pd-logo.svg" alt="" width="145" height="60" />
   </a>
   <nav aria-label="Primary">
     <ul>
@@ -26,16 +29,17 @@ const items = primaryNavigation.map((item) => ({
       ))}
     </ul>
   </nav>
-  <button
-    class="menu-button"
-    type="button"
-    aria-label="Open menu"
-    aria-haspopup="dialog"
-    data-menu-open
-  >
-    <Icon name="menu" size={22} />
+  <a class="phone" href={telHref(site.phone)} aria-label={`Call ${phone}`}>
+    <Icon name="phone" size={20} strokeWidth={1.7} />
+    <span>{phone}</span>
+  </a>
+  <Button class="contact" href={routes.contact}>
+    Contact us
+  </Button>
+  <button class="menu-button" type="button" aria-haspopup="dialog" data-menu-open>
+    <Icon name="menu" size={22} strokeWidth={1.8} />
+    Menu
   </button>
-  <div class="progress" data-scroll-progress></div>
 </header>
 <MobileMenu {items} />
 
@@ -49,92 +53,98 @@ const items = primaryNavigation.map((item) => ({
     top: 0;
     z-index: 50;
     display: flex;
+    gap: 32px;
     align-items: center;
-    padding: 24px 56px;
+    height: 76px;
+    padding: 0 var(--gutter);
     border-bottom: 1px solid transparent;
-    background: #fff;
-    transition:
-      padding 0.35s var(--ease-out),
-      border-color 0.35s ease,
-      box-shadow 0.35s ease,
-      background 0.35s ease;
+    background: rgb(255 255 255 / 94%);
+    backdrop-filter: blur(14px) saturate(1.4);
+    transition: border-color 0.3s ease;
   }
 
-  header.is-compact {
-    padding-block: 14px;
+  header:global(.is-scrolled) {
     border-color: var(--color-line);
-    background: rgb(255 255 255 / 94%);
-    box-shadow: 0 10px 30px -26px rgb(35 39 45 / 55%);
-    backdrop-filter: blur(10px);
   }
 
   .brand img {
-    width: 179px;
-    height: 74px;
+    width: 145px;
+    height: 60px;
   }
 
   nav {
-    flex: 1;
+    margin-inline: auto;
   }
 
   ul {
     display: flex;
     gap: 36px;
-    align-items: center;
-    justify-content: center;
   }
 
   nav a {
-    padding-bottom: 4px;
-    border-bottom: 2px solid transparent;
-    color: var(--color-muted);
-    font-size: 14px;
-    white-space: nowrap;
-    transition:
-      color 0.2s ease,
-      border-color 0.2s ease;
+    display: block;
+    padding: 10px 0;
+    color: var(--color-ink);
+    font-size: 16px;
+    background: linear-gradient(var(--color-tan-text), var(--color-tan-text)) 0 calc(100% - 6px) / 0
+      2px no-repeat;
+    transition: background-size 0.3s var(--ease-out);
   }
 
   nav a:is(:hover, [aria-current]) {
-    border-color: var(--color-tan-light);
-    color: var(--color-tan-text);
+    color: var(--color-ink);
+    background-size: 100% 2px;
+  }
+
+  .phone {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-ink);
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  header :global(.contact) {
+    min-height: 44px;
+    padding: 10px 20px;
+    font-size: 16px;
+    white-space: nowrap;
   }
 
   .menu-button {
     display: none;
-    margin-left: auto;
-    padding: 11px;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
     color: var(--color-ink);
-  }
-
-  .progress {
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: var(--color-tan);
-    transform: scaleX(0);
-    transform-origin: left;
+    font-size: 16px;
   }
 
   @media (max-width: 899px) {
-    nav {
+    header {
+      gap: 20px;
+      height: 68px;
+    }
+
+    nav,
+    header :global(.contact) {
+      display: none;
+    }
+
+    .phone {
+      justify-content: center;
+      min-width: 44px;
+      margin-left: auto;
+    }
+
+    .phone span {
       display: none;
     }
 
     .menu-button {
-      display: block;
-    }
-  }
-
-  @media (max-width: 760px) {
-    header {
-      padding: 14px 22px;
-    }
-
-    .menu-button {
-      margin-right: -7px;
+      display: flex;
     }
   }
 </style>

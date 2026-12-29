@@ -1,0 +1,59 @@
+---
+/** Heading beside short, scannable points. */
+interface Props {
+  title: string;
+  items: string[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<section class="section checklist">
+  <h2 class="title" data-motion="lines">
+    {title}
+  </h2>
+  <ul data-motion="rise-children">
+    {items.map((item) => (
+      <li>
+        <span class="symbol" aria-hidden="true">
+          ✓
+        </span>
+        {item}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .checklist {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 36px 64px;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 0 32px;
+  }
+
+  li {
+    display: flex;
+    gap: 14px;
+    padding: 18px 0;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-ink);
+    font-size: 18px;
+    line-height: 1.35;
+  }
+
+  .symbol {
+    color: var(--color-tan-text);
+  }
+
+  @media (max-width: 899px) {
+    .checklist {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

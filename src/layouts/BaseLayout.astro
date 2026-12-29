@@ -67,7 +67,7 @@ const jsonLd = JSON.stringify([organizationSchema, ...structuredData]).replaceAl
     <Font cssVariable="--font-archivo" preload />
     <Font cssVariable="--font-source-serif" />
     <script is:inline>
-      // Runs before first paint so entrance animations never flash; see styles/reveal.css.
+      // Lets styles hide controls that need scripts, before first paint.
       document.documentElement.classList.add('js');
     </script>
     <script is:inline type="application/ld+json" set:html={jsonLd} />
@@ -80,11 +80,9 @@ const jsonLd = JSON.stringify([organizationSchema, ...structuredData]).replaceAl
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <slot name="dialogs" />
     <Footer />
     <script>
-      import '../scripts/reveal';
-      import '../scripts/parallax';
+      import '../scripts/motion';
     </script>
   </body>
 </html>

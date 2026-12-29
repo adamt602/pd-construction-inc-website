@@ -6,11 +6,11 @@ test.describe('inquiry form', () => {
 
   test('explains what is missing and focuses the first problem', async ({ page }) => {
     await page.getByLabel('Phone').fill('661');
-    await page.getByRole('button', { name: 'Send Inquiry' }).click();
+    await page.getByRole('button', { name: 'Send', exact: true }).click();
     await expect(page.getByText('Please enter at least two characters.')).toBeVisible();
     await expect(page.getByText('Please enter a valid email address.')).toBeVisible();
     await expect(page.getByText('Please enter a valid phone number.')).toBeVisible();
-    await expect(page.getByLabel('Name')).toBeFocused();
+    await expect(page.getByLabel('Name', { exact: false }).first()).toBeFocused();
   });
 
   test('sends a complete inquiry and confirms it', async ({ page }) => {
@@ -22,13 +22,13 @@ test.describe('inquiry form', () => {
         headers: { 'Access-Control-Allow-Origin': '*' },
       });
     });
-    await page.getByLabel('Name').fill('Test Visitor');
+    await page.getByLabel('Name', { exact: false }).first().fill('Test Visitor');
     await page.locator('#contact-email').fill('visitor@example.com');
     await page.getByLabel('Phone').pressSequentially('6615550100');
     await expect(page.getByLabel('Phone')).toHaveValue('(661) 555-0100');
-    await page.getByLabel('Project Type').selectOption('residential');
-    await page.getByLabel('Project Details').fill('A new home');
-    await page.getByRole('button', { name: 'Send Inquiry' }).click();
+    await page.getByLabel('Project type').selectOption('residential');
+    await page.getByLabel('About the project').fill('A new home');
+    await page.getByRole('button', { name: 'Send', exact: true }).click();
 
     await expect(page.getByRole('heading', { name: 'Thank you.' })).toBeVisible();
     for (const value of ['Test Visitor', 'visitor@example.com', '(661) 555-0100', 'residential']) {
@@ -38,11 +38,11 @@ test.describe('inquiry form', () => {
 
   test('keeps the visitor’s text when sending fails', async ({ page, failures }) => {
     await page.route(formEndpoints.inquiry, (route) => route.abort());
-    await page.getByLabel('Name').fill('Test Visitor');
+    await page.getByLabel('Name', { exact: false }).first().fill('Test Visitor');
     await page.locator('#contact-email').fill('visitor@example.com');
-    await page.getByRole('button', { name: 'Send Inquiry' }).click();
+    await page.getByRole('button', { name: 'Send', exact: true }).click();
     await expect(page.getByText(/could not send your inquiry/)).toBeVisible();
-    await expect(page.getByLabel('Name')).toHaveValue('Test Visitor');
+    await expect(page.getByLabel('Name', { exact: false }).first()).toHaveValue('Test Visitor');
     failures.length = 0; // The aborted request is logged by the browser.
   });
 });

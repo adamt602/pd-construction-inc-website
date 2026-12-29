@@ -1,16 +1,29 @@
 /**
  * Filters a list by the buttons in a FilterBar. Items carry data-category; a list
- * whose items carry data-overview shows only those under "All".
+ * whose items carry data-overview shows only those under "All". Items with a
+ * data-flip-id glide to their new places.
  */
-import { requireElement } from './dom';
+import { gsap } from 'gsap';
+import { Flip } from 'gsap/Flip';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { prefersReducedMotion, requireElement } from './dom';
+
+gsap.registerPlugin(Flip, ScrollTrigger);
 
 const ALL = 'all';
 
-document.querySelectorAll<HTMLElement>('[data-filter-target]').forEach((bar) => {
-  const listId = bar.dataset.filterTarget!;
-  const items = [...requireElement(`#${listId}`).children] as HTMLElement[];
-  const count = document.querySelector(`[data-filter-count="${listId}"]`);
+function applyFilter(items: HTMLElement[], value: string) {
   const hasOverview = items.some((item) => 'overview' in item.dataset);
+  for (const item of items) {
+    const isShown =
+      value === ALL ? !hasOverview || 'overview' in item.dataset : item.dataset.category === value;
+    item.hidden = !isShown;
+  }
+}
+
+document.querySelectorAll<HTMLElement>('[data-filter-target]').forEach((bar) => {
+  const items = [...requireElement(`#${bar.dataset.filterTarget}`).children] as HTMLElement[];
+  const canGlide = !prefersReducedMotion() && items.every((item) => item.dataset.flipId);
 
   bar.addEventListener('click', (event) => {
     const selected = (event.target as Element).closest('button');
@@ -18,13 +31,24 @@ document.querySelectorAll<HTMLElement>('[data-filter-target]').forEach((bar) => 
     for (const button of bar.querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button === selected));
     }
-    for (const item of items) {
-      const isShown =
-        selected.value === ALL
-          ? !hasOverview || 'overview' in item.dataset
-          : item.dataset.category === selected.value;
-      item.hidden = !isShown;
+    selected.scrollIntoView({ block: 'nearest', inline: 'center' });
+
+    if (canGlide) {
+      // Finish anything in flight so positions are measured at rest.
+      gsap.killTweensOf(items);
+      gsap.set(items, { clearProps: 'opacity,transform' });
+      const state = Flip.getState(items);
+      applyFilter(items, selected.value);
+      Flip.from(state, {
+        duration: 0.55,
+        ease: 'power3.inOut',
+        onEnter: (elements) =>
+          gsap.fromTo(elements, { opacity: 0 }, { opacity: 1, duration: 0.4, delay: 0.15 }),
+      });
+    } else {
+      applyFilter(items, selected.value);
     }
-    if (count) count.textContent = String(items.filter((item) => !item.hidden).length);
+    // The page height changed, so animations further down start elsewhere.
+    ScrollTrigger.refresh();
   });
 });

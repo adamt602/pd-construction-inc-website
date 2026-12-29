@@ -18,7 +18,7 @@ body {
   margin: 0;
   background: var(--color-page);
   color: var(--color-body);
-  font: var(--weight-regular) 15px / 1.55 var(--font-sans);
+  font: var(--weight-regular) 17px / 1.55 var(--font-sans);
 }
 
 h1,
@@ -29,7 +29,8 @@ h4 {
   color: var(--color-ink);
   font-weight: var(--weight-semibold);
   line-height: 1.12;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 h1,

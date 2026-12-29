@@ -12,8 +12,6 @@
   --color-body: #4d4945;
   --color-muted: #6f6f6f;
   --color-tan: #9f9b86;
-  /* The tan, darkened just enough to reach 3:1 on white as large text. */
-  --color-tan-large-text: #97937f;
   --color-tan-light: #d2c3a7;
   /* The brand tan dark enough to read as small text (4.7:1 on white). */
   --color-tan-text: #856a3f;
@@ -30,8 +28,7 @@
 
   --page-width: 1440px;
   --gutter: 56px;
-  --section-gap: 130px;
-  --header-height: 102px;
+  --section-gap: clamp(76px, 10vw, 150px);
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
   --ease-hero: cubic-bezier(0.16, 0.85, 0.3, 1);
@@ -40,6 +37,5 @@
 @media (max-width: 760px) {
   :root {
     --gutter: 22px;
-    --section-gap: 62px;
   }
 }
