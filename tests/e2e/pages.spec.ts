@@ -53,7 +53,7 @@ test('photographs keep loading lazily below the first screen', async ({ page }) 
     () =>
       performance.getEntriesByType('resource').filter(({ name }) => name.endsWith('.webp')).length,
   );
-  const total = await page.locator('[data-gallery] img').count();
+  const total = await page.locator('[data-photo-gallery] img').count();
   expect(total).toBeGreaterThan(150);
   expect(loaded).toBeLessThan(40);
 });

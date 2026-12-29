@@ -16,13 +16,12 @@ test('hero photographs rotate without loading up front', async ({ page }) => {
 
 test('figures count up to their real values', async ({ page }) => {
   await page.goto('/');
-  const figures = page.locator('#numbers dd');
+  const figures = page.locator('[data-count-up-group] dd');
   await figures.first().scrollIntoViewIfNeeded();
   await expect(figures).toHaveText([/14\s*\+/, /150\s*\+/, /50\s*\+/, /1/]);
 });
 
-test('before and after comparison responds to pointer and keyboard', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'plays by itself on phones');
+test('before and after comparison responds to pointer and keyboard', async ({ page }) => {
   await page.goto('/');
   const slider = page.getByRole('slider', { name: /before and after/ });
   await slider.scrollIntoViewIfNeeded();
@@ -40,17 +39,43 @@ test('before and after comparison responds to pointer and keyboard', async ({ pa
 
 test('questions open one at a time', async ({ page }) => {
   await page.goto('/');
-  const questions = page.locator('#questions details');
+  const questions = page.locator('details');
+  await questions.first().locator('summary').click();
   await expect(questions.first()).toHaveAttribute('open');
   await questions.nth(1).locator('summary').click();
   await expect(questions.nth(1)).toHaveAttribute('open');
   await expect(questions.first()).not.toHaveAttribute('open');
 });
 
+test('nothing stays hidden after scrolling through the page', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    for (let y = 0; y < document.documentElement.scrollHeight; y += 400) {
+      window.scrollTo({ top: y, behavior: 'instant' });
+      await new Promise((resolve) => setTimeout(resolve, 40));
+    }
+  });
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          [
+            ...document.querySelectorAll(
+              'main [data-motion^="rise"], main [data-motion^="rise"] > *',
+            ),
+          ].filter((element) => getComputedStyle(element).opacity !== '1').length,
+      ),
+    )
+    .toBe(0);
+});
+
 test('content is visible without scripts', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL: baseURL! });
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.locator('#capabilities li').first()).toHaveCSS('opacity', '1');
+  for (const text of ['Selected projects', 'What we do', 'Preconstruction']) {
+    await expect(page.getByRole('heading', { name: text })).toHaveCSS('opacity', '1');
+  }
   await context.close();
 });
