@@ -38,6 +38,7 @@ Words and navigation follow Steve Krug's _Don't Make Me Think_:
 
 - `data-reveal` (`styles/reveal.css`, `scripts/reveal.ts`): entrances for boxes, rows and photographs.
 - `data-motion` (`scripts/motion.ts`): headline lines and drifting photographs, using GSAP.
+- `scripts/house-build.ts`: the homepage house goes up with the scroll, one stage per project phase.
 - `scripts/filter.ts`: filtered projects glide to their new places, using GSAP Flip.
 
 Rules that keep motion from costing usability:

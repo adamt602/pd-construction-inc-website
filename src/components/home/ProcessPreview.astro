@@ -1,9 +1,11 @@
 ---
 import { processPhases } from '../../data/process';
 import { padIndex } from '../../utils/format';
+import HouseBuild from './HouseBuild.astro';
 ---
 
-<ol data-reveal="custom">
+<HouseBuild />
+<ol data-reveal="custom" data-house-phases>
   {processPhases.map(({ title, duration }, index) => (
     <li data-reveal="drop" style={`--reveal-delay: ${200 + index * 120}ms`}>
       <span class="text-index">{padIndex(index + 1)}</span>
@@ -55,6 +57,15 @@ import { padIndex } from '../../utils/format';
     background: var(--color-tan);
     box-shadow: 0 0 0 5px #fff;
     content: '';
+    transition:
+      background 0.35s ease,
+      transform 0.35s ease;
+  }
+
+  /* Set by scripts/house-build.ts until the house reaches this phase. */
+  li:global(.is-upcoming)::before {
+    background: var(--color-track);
+    transform: scale(0.75);
   }
 
   .text-index {

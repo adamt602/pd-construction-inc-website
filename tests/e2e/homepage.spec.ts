@@ -89,3 +89,32 @@ test('client reviews move by themselves and pause for reading', async ({ page, i
   await reviews.hover();
   await expect(track).toHaveCSS('animation-play-state', 'paused');
 });
+
+test('the house goes up with the scroll and ends finished', async ({ page }) => {
+  await page.goto('/');
+  const house = page.locator('[data-house]');
+  const upcoming = page.locator('[data-house-phases] > .is-upcoming');
+  const unfinished = () =>
+    house.evaluate(
+      (element) =>
+        [...element.querySelectorAll('[data-build]:not([data-until])')].filter(
+          (part) => getComputedStyle(part).opacity !== '1',
+        ).length,
+    );
+  await expect(upcoming).toHaveCount(5);
+  expect(await unfinished()).toBeGreaterThan(5);
+
+  await house.evaluate((element) =>
+    element.scrollIntoView({ block: 'center', behavior: 'instant' }),
+  );
+  await page.evaluate(() => window.scrollBy({ top: 40, behavior: 'instant' }));
+  await expect(upcoming).toHaveCount(0);
+  await expect.poll(unfinished).toBe(0);
+});
+
+test('reduced motion shows the finished house at once', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('[data-house-phases] > .is-upcoming')).toHaveCount(0);
+  await expect(page.locator('[data-house] .light').first()).toHaveCSS('opacity', '1');
+});
