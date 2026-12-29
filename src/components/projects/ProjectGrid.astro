@@ -1,0 +1,35 @@
+---
+import type { Project } from '../../types/project';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  projects: Project[];
+  id?: string;
+  /** Two large columns for a short selection; otherwise as many as fit. */
+  large?: boolean;
+  /** Set when the grid is on the first screen. */
+  priority?: boolean;
+}
+
+const { projects, id, large = false, priority = false } = Astro.props;
+---
+
+<ul {id} class:list={[large && 'large']} data-motion="rise-children">
+  {projects.map((project, index) => (
+    <ProjectCard {project} priority={priority && index < 2} />
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+    gap: clamp(36px, 4vw, 64px) 28px;
+  }
+
+  @media (min-width: 760px) {
+    .large {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

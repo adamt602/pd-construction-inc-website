@@ -1,0 +1,75 @@
+---
+/** A photograph that opens full screen (scripts/photo-viewer.ts), or as a file without scripts. */
+import { resolveImage } from '../../utils/images';
+import Picture from '../ui/Picture.astro';
+
+interface Props {
+  image: string;
+  alt: string;
+  sizes: string;
+  /** Shown on hover and above the description in the viewer. */
+  label?: string;
+}
+
+const { image, alt, sizes, label } = Astro.props;
+const { full, srcset } = resolveImage(image);
+---
+
+<a
+  href={full.src}
+  data-pswp-width={full.width}
+  data-pswp-height={full.height}
+  data-pswp-srcset={srcset}
+  data-cropped="true"
+  data-label={label}
+>
+  <Picture {image} {alt} {sizes} class="cover-image" />
+  {label && (
+    <span class="label" aria-hidden="true">
+      {label}
+    </span>
+  )}
+</a>
+
+<style>
+  a {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+
+  a:focus-visible {
+    outline-offset: -4px;
+  }
+
+  img {
+    transition: transform 0.8s var(--ease-out);
+  }
+
+  a:hover img {
+    transform: scale(1.04);
+  }
+
+  .label {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    padding: 6px 12px;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 15px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.35s var(--ease-out);
+  }
+
+  a:is(:hover, :focus-visible) .label {
+    opacity: 1;
+    transform: none;
+  }
+</style>

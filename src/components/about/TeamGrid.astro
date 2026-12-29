@@ -11,7 +11,7 @@ const initials = (name: string) =>
     .join('');
 ---
 
-<ul class="team">
+<ul class="team" data-motion="rise-children">
   {team.map(({ name, role, bio, email, phone, photo }) => (
     <li>
       <div class="portrait">
@@ -21,7 +21,6 @@ const initials = (name: string) =>
             alt={`${name}, ${role}, ${site.name}`}
             sizes="(min-width: 1440px) 424px, (min-width: 900px) 33vw, 100vw"
             class="cover-image"
-            data-reveal="image"
           />
         ) : (
           <span class="monogram" aria-hidden="true">
@@ -29,13 +28,12 @@ const initials = (name: string) =>
           </span>
         )}
       </div>
-      <span class="text-kicker">{role}</span>
-      <h3 class="title-card">{name}</h3>
-      <hr class="rule rule--short" />
-      <p class="text-body">{bio}</p>
+      <h3 class="subtitle">{name}</h3>
+      <p class="note">{role}</p>
+      <p>{bio}</p>
       <div class="contact">
-        <a href={mailHref(email)}>{email}</a>
         <a href={telHref(phone)}>{phone}</a>
+        <a href={mailHref(email)}>{email}</a>
       </div>
     </li>
   ))}
@@ -76,18 +74,15 @@ const initials = (name: string) =>
 
   .contact {
     display: grid;
-    gap: 4px;
-    align-self: stretch;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid var(--color-line);
-    font-size: 12px;
-    letter-spacing: 0.02em;
+    margin-top: 8px;
+    font-size: 16px;
   }
 
   .contact a {
     justify-self: start;
-    transition: color 0.2s ease;
+    padding: 5px 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   .contact a:hover {

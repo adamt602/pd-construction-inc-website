@@ -1,0 +1,40 @@
+---
+/** Says what the page is in one line, with at most one supporting sentence. */
+interface Props {
+  title: string;
+  body?: string;
+}
+
+const { title, body } = Astro.props;
+---
+
+<div class="head">
+  <h1 class="display">{title}</h1>
+  {body && <p class="lead">{body}</p>}
+  <slot />
+</div>
+
+<style>
+  .head {
+    display: grid;
+    gap: 22px;
+    justify-items: start;
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding: clamp(48px, 7vw, 104px) var(--gutter) clamp(32px, 4vw, 56px);
+  }
+
+  .head > :global(*) {
+    animation: enter 0.8s var(--ease-out) backwards;
+  }
+
+  .head > :global(* + *) {
+    animation-delay: 90ms;
+  }
+
+  @keyframes enter {
+    from {
+      transform: translateY(18px);
+    }
+  }
+</style>

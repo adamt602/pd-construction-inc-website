@@ -1,0 +1,28 @@
+---
+import { capabilities } from '../../data/services';
+---
+
+<ul data-motion="rise-children">
+  {capabilities.map(({ title, body }) => (
+    <li>
+      <h3 class="subtitle">{title}</h3>
+      <p>{body}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    gap: 32px 36px;
+  }
+
+  li {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding-top: 20px;
+    border-top: 2px solid var(--color-ink);
+  }
+</style>

@@ -8,6 +8,8 @@ export default defineConfig({
   // GitHub Pages serves /about/index.html at /about/ and redirects /about to it.
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // Pages are fetched while the pointer rests on a link, so they open at once.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [sitemap()],
   // Self-hosted, with metric-matched fallbacks so text does not shift while fonts load.
   fonts: [

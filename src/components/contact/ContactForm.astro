@@ -62,7 +62,7 @@ import Button from '../ui/Button.astro';
       </div>
     </div>
     <div class="field">
-      <label for="contact-type">Project Type</label>
+      <label for="contact-type">Project type</label>
       <select id="contact-type" name="projectType">
         <option value="">Select one</option>
         <option value="residential">Residential</option>
@@ -71,19 +71,17 @@ import Button from '../ui/Button.astro';
       </select>
     </div>
     <div class="field">
-      <label for="contact-message">Project Details</label>
+      <label for="contact-message">About the project</label>
       <textarea id="contact-message" name="message" rows="5"></textarea>
     </div>
     <p class="error error--form" role="alert" data-form-error></p>
     <Button type="submit" block data-submit>
-      Send Inquiry
+      Send
     </Button>
   </div>
   <div class="thanks" role="status" tabindex="-1" data-form-success hidden>
-    <h2 class="title-sub">Thank you.</h2>
-    <p class="text-body">
-      Your inquiry has been received. We’ll be in touch within one business day.
-    </p>
+    <h2 class="subtitle">Thank you.</h2>
+    <p>We’ll reply within one business day.</p>
   </div>
 </form>
 
@@ -110,8 +108,8 @@ import Button from '../ui/Button.astro';
   label {
     display: block;
     margin-bottom: 6px;
-    color: var(--color-muted);
-    font-size: 12px;
+    color: var(--color-ink);
+    font-size: 16px;
   }
 
   .required {
@@ -123,21 +121,12 @@ import Button from '../ui/Button.astro';
   select,
   textarea {
     width: 100%;
-    min-height: 40px;
-    padding: 8px 12px;
+    min-height: 52px;
+    padding: 12px 14px;
     border: 1px solid var(--color-line-strong);
     border-radius: 0;
     background: #fff;
-    font: 14px var(--font-serif);
-  }
-
-  /* Below 16px, iOS zooms the page when a field gains focus. */
-  @media (max-width: 760px) {
-    input,
-    select,
-    textarea {
-      font-size: 16px;
-    }
+    font: 17px var(--font-sans);
   }
 
   :is(input, select, textarea):focus {
@@ -151,7 +140,7 @@ import Button from '../ui/Button.astro';
   .error:not(:empty) {
     margin-top: 4px;
     color: var(--color-error);
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .error--form:not(:empty) {

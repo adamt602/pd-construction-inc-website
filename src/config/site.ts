@@ -18,7 +18,6 @@ export const site = {
   },
   social: {
     instagram: 'https://www.instagram.com/pdconstructioninc/',
-    linkedin: 'https://www.linkedin.com/',
   },
 } as const;
 

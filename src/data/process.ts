@@ -8,79 +8,59 @@ export interface ProcessPhase {
 export const processPhases: ProcessPhase[] = [
   {
     title: 'Discovery',
-    body: 'A conversation and a site walk to understand the project and confirm we are the right builder for it. No cost, no obligation.',
-    deliverables: ['Introductory call', 'Site walk', 'Budget range & fit'],
+    body: 'We talk, walk the site, and see if we’re the right fit. No cost, no obligation.',
+    deliverables: ['Intro call', 'Site walk', 'Budget range'],
     duration: '1–2 weeks',
   },
   {
     title: 'Preconstruction',
-    body: 'We price the work line by line and review it for buildability alongside your architect, while the drawings can still be adjusted. You leave with a firm budget and a working schedule.',
-    deliverables: [
-      'A precise, line-item budget',
-      'Confirmation your design can be built as drawn',
-      'A schedule you can rely on',
-    ],
+    body: 'We price every line with your architect while the drawings can still change.',
+    deliverables: ['Line-item budget', 'Buildability review', 'Schedule'],
     duration: '4–8 weeks',
   },
   {
-    title: 'Planning and Coordination',
-    body: 'With the budget set, we file for permits, contract each trade, and order long-lead materials ahead of need. By mobilization day, every subcontractor and delivery date is already on the schedule.',
-    deliverables: [
-      'Permits filed and moving',
-      'Every trade under contract',
-      'Materials ordered ahead of time',
-    ],
+    title: 'Planning',
+    body: 'We file permits, sign the trades, and order materials early.',
+    deliverables: ['Permits filed', 'Trades under contract', 'Materials ordered'],
     duration: '6–12 weeks',
   },
   {
     title: 'Construction',
-    body: 'Building begins with an owner of the firm on site throughout. Every week you receive the same written report: progress, budget against contract, a three-week look-ahead, and any decision we need from you.',
-    deliverables: ['Weekly owner report', 'Priced change orders', 'Dated progress photos'],
-    duration: 'Project dependent',
+    body: 'We build with an owner on site, and report to you every week.',
+    deliverables: ['Weekly report', 'Priced change orders', 'Progress photos'],
+    duration: 'Depends on the project',
   },
   {
-    title: 'Quality Control',
-    body: 'Each phase is inspected against the drawings and specifications before it is closed out. Deficiencies are logged, corrected, and re-checked, with independent testing where the work calls for it.',
+    title: 'Quality control',
+    body: 'We check each phase against the drawings, and fix problems before they’re covered up.',
     deliverables: [
-      'Every phase inspected before it’s covered up',
-      'Issues caught and fixed immediately',
-      'Independent testing where it counts',
+      'Phase inspections',
+      'Issues logged and fixed',
+      'Independent testing where needed',
     ],
-    duration: 'Ongoing',
+    duration: 'Throughout',
   },
   {
-    title: 'Completion and Handover',
-    body: 'We walk the finished project with you and your architect, close every item on the punch list, and hand over a complete record: as-built drawings, warranties, and manuals. We stay reachable after handover — the warranty is ours to honor.',
-    deliverables: ['Final walkthrough', 'Punch list to zero', 'As-builts & warranties'],
+    title: 'Handover',
+    body: 'We walk it with you, finish the punch list, and stay reachable afterward.',
+    deliverables: ['Final walkthrough', 'Punch list to zero', 'As-builts and warranties'],
     duration: '2–4 weeks',
   },
 ];
 
 /** Contents of the weekly package sent to the owner and architect. */
 export const weeklyReport = [
-  'Written progress report',
-  'Updated three-week look-ahead',
-  'Running budget vs. contract',
-  'Open questions & approvals, tracked for you',
-  'Dated site photography',
-  'Any decisions we need from you',
+  'Progress',
+  'The next three weeks',
+  'Budget vs. contract',
+  'Open questions',
+  'Dated site photos',
+  'Decisions we need from you',
 ];
 
 /** What happens after the contact form is sent. */
 export const inquirySteps = [
-  {
-    title: 'An owner reads it',
-    body: 'Your inquiry goes to an owner of the firm, not into a queue. If the project is not a fit for us, we will tell you plainly and point you toward someone better suited.',
-    when: 'Within 1 business day',
-  },
-  {
-    title: 'A short call',
-    body: 'Twenty minutes on scope, site, timeline, and budget range — enough for us both to know whether a site walk is worth the time.',
-    when: 'Within the first week',
-  },
-  {
-    title: 'Site walk and a written range',
-    body: 'We walk the property with you, review whatever drawings exist, and follow up with an order-of-magnitude range in writing — no obligation attached.',
-    when: '1–2 weeks',
-  },
+  { title: 'An owner reads it', when: 'Within 1 business day' },
+  { title: 'We have a 20-minute call', when: 'Within the first week' },
+  { title: 'We walk the site and send a written range', when: '1–2 weeks' },
 ];

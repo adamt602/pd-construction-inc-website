@@ -1,50 +1,29 @@
 ---
-/** Closing band: a photograph behind a headline, a button and a secondary link. */
+/** Closing band, the same on every page so the next step is always in the same place. */
 import { routes } from '../../config/navigation';
 import { site } from '../../config/site';
-import { mailHref } from '../../utils/format';
+import { formatPhone, telHref } from '../../utils/format';
 import Button from '../ui/Button.astro';
 import Picture from '../ui/Picture.astro';
 
 interface Props {
   image: string;
   alt: string;
-  title: string;
-  body: string;
-  action?: string;
-  /** Defaults to the office email address. */
-  link?: { label: string; href: string };
 }
-
-const {
-  image,
-  alt,
-  title,
-  body,
-  action = 'Start a Project',
-  link = { label: site.email, href: mailHref(site.email) },
-} = Astro.props;
 ---
 
-<section class="cta" aria-label="Call to action">
-  <Picture
-    {image}
-    {alt}
-    sizes="(min-width: 1440px) 1440px, 100vw"
-    class="backdrop-image"
-    data-reveal="image"
-  />
-  <div class="scrim"></div>
+<section class="cta">
+  <Picture {...Astro.props} sizes="100vw" class="backdrop-image" data-motion="drift" />
   <div class="content">
-    <h2>{title}</h2>
-    <p>{body}</p>
+    <h2 class="display" data-motion="lines">
+      Have a project in mind?
+    </h2>
+    <p class="lead">An owner replies within one business day.</p>
     <div class="actions">
       <Button tone="light" href={routes.contact}>
-        {action}
+        Contact us
       </Button>
-      <a class="link" href={link.href}>
-        {link.label}
-      </a>
+      <a href={telHref(site.phone)}>Call {formatPhone(site.phone)}</a>
     </div>
   </div>
 </section>
@@ -53,61 +32,47 @@ const {
   .cta {
     position: relative;
     display: flex;
-    align-items: flex-end;
-    padding: 170px var(--gutter);
+    align-items: center;
+    min-height: min(720px, 88vh);
     overflow: hidden;
     background: var(--color-ink);
     color: #fff;
   }
 
-  .scrim {
+  .cta::after {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      100deg,
-      rgb(20 20 20 / 82%) 0%,
-      rgb(20 20 20 / 55%) 55%,
-      rgb(20 20 20 / 35%) 100%
-    );
+    background: rgb(20 20 20 / 56%);
+    content: '';
   }
 
   .content {
     position: relative;
-    z-index: 2;
+    z-index: 1;
+    display: grid;
+    gap: 22px;
+    width: 100%;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 80px var(--gutter);
   }
 
   h2 {
-    max-width: 820px;
-    margin-bottom: 18px;
-    color: inherit;
-    font-family: var(--font-serif);
-    font-size: clamp(26px, 4.6vw, 52px);
-  }
-
-  p {
-    max-width: 520px;
-    margin-bottom: 32px;
-    font-size: 16px;
-    opacity: 0.9;
+    color: #fff;
   }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 28px;
+    gap: 12px 28px;
     align-items: center;
+    margin-top: 10px;
   }
 
-  .link {
+  .actions > a:not(:global(.button)) {
+    padding: 12px 0;
     color: #fff;
-    font-size: 14px;
     text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  @media (max-width: 760px) {
-    .cta {
-      padding-bottom: 62px;
-    }
+    text-underline-offset: 5px;
   }
 </style>

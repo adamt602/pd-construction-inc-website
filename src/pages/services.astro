@@ -1,183 +1,68 @@
 ---
 import CallToAction from '../components/sections/CallToAction.astro';
-import CapabilityGrid from '../components/sections/CapabilityGrid.astro';
-import ChecklistBand from '../components/sections/ChecklistBand.astro';
-import PageIntro from '../components/sections/PageIntro.astro';
-import SectorColumns from '../components/sections/SectorColumns.astro';
-import Accordion from '../components/ui/Accordion.astro';
-import SectionHeading from '../components/ui/SectionHeading.astro';
+import Checklist from '../components/sections/Checklist.astro';
+import PageHead from '../components/sections/PageHead.astro';
+import ServiceArea from '../components/sections/ServiceArea.astro';
+import WidePhoto from '../components/sections/WidePhoto.astro';
+import Button from '../components/ui/Button.astro';
 import { routes } from '../config/navigation';
-import { processPhases } from '../data/process';
 import { includedWithEveryContract, services } from '../data/services';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { padIndex } from '../utils/format';
-
-const sectors = [
-  {
-    label: 'Residential',
-    title: 'Custom homes & renovations',
-    body: 'The kind of detail-intensive work where there’s nowhere for a shortcut to hide — exposed structure, long runs of glass, and tolerances measured in sixteenths of an inch.',
-    image: 'projects/wasatch-residence/wasatch-03-living-pingpong',
-    alt: 'Wasatch Residence main living volume open to the courtyard',
-    action: { label: 'Residential Work', href: routes.projects },
-  },
-  {
-    label: 'Commercial',
-    title: 'Offices, hospitality, retail & TI',
-    body: 'Buildouts and ground-up commercial work delivered on the dates your business runs on — lease start, inspections, and opening day.',
-    image: 'projects/wild-beast-calarts/wildbeast-04-exterior-day',
-    alt: 'The Wild Beast at CalArts: copper-shingled drum and curving roof',
-    action: { label: 'Commercial Work', href: routes.projects },
-  },
-];
 ---
 
 <BaseLayout
   title="Services"
   description="Preconstruction, general contracting, construction management, and hands-on craftsmanship for residential and commercial projects in Southern California."
 >
-  <PageIntro
-    label="Services"
-    title="From Your First Idea to Your Last Walkthrough — One Team"
-    body="We work with you from design through build, which is what lets us solve problems before they become expensive ones. A deep understanding of detail is what makes our estimates dependable — prepared by an experienced team, checked and re-checked, before the number ever reaches you."
+  <PageHead
+    title="One team, first idea to final walkthrough."
+    body="We join during design, then build it. Problems get solved before they get expensive."
+  />
+  <WidePhoto
     image="projects/wasatch-residence/wasatch-05-kitchen"
     alt="Wasatch Residence kitchen in white oak and honed dark stone"
-    stats={[
-      { value: '14+', label: 'Years Building' },
-      { value: '9', label: 'Service Lines' },
-      { value: '1', label: 'Point of Contact' },
-    ]}
+    priority
   />
 
-  <section class="block" aria-label="Capabilities">
-    <SectionHeading
-      eyebrow="Capabilities"
-      title="Four ways to bring us onto your project."
-      note="However you bring us in, you get the same thing: one team, fully accountable for the result."
-    />
-    <CapabilityGrid />
-  </section>
-
-  <section class="block block--narrow" aria-label="Full service list">
-    <SectionHeading
-      eyebrow="Full scope"
-      title="Nine services, one standard."
-      note="Select any service to read how we run it."
-    />
-    <Accordion name="services" items={services} numbered />
-  </section>
-
-  <ChecklistBand
-    eyebrow="Included on every contract"
-    title="The things that give you peace of mind, included."
-    body="Communication, documentation, and a clean closeout aren’t extras we charge for later. They’re why you’ll never be left wondering what’s happening with your own home."
-    items={includedWithEveryContract}
-  />
-
-  <section class="sectors" aria-label="Sectors">
-    <h2 class="visually-hidden">Sectors</h2>
-    <SectorColumns {sectors} />
-  </section>
-
-  <section class="block phases" aria-label="How a project runs">
-    <SectionHeading eyebrow="How it runs" title="Six phases. Total clarity, every step.">
-      <a class="more" href={routes.process}>
-        Full process &nbsp;
-        <span class="symbol" aria-hidden="true">
-          →
-        </span>
-      </a>
-    </SectionHeading>
-    <ol>
-      {processPhases.map(({ title }, index) => (
+  <section class="section">
+    <div class="section-head">
+      <h2 class="title" data-motion="lines">
+        What we do
+      </h2>
+      <Button tone="quiet" href={routes.process}>
+        How it works
+      </Button>
+    </div>
+    <ul data-motion="rise-children">
+      {services.map(({ title, body }) => (
         <li>
-          <span class="number">{padIndex(index + 1)}</span>
-          <h3>{title}</h3>
+          <h3 class="subtitle">{title}</h3>
+          <p>{body}</p>
         </li>
       ))}
-    </ol>
+    </ul>
   </section>
 
+  <Checklist title="Included in every contract" items={includedWithEveryContract} />
+  <ServiceArea />
   <CallToAction
     image="projects/wild-beast-calarts/wildbeast-01-open-shell"
     alt="The Wild Beast with its retracting panels open at dusk"
-    title="Tell Us What You’re Building."
-    body="Send drawings, a site address, or simply an idea. We will tell you candidly what it takes to build it."
   />
 </BaseLayout>
 
 <style>
-  .block {
-    padding: 110px var(--gutter) 0;
-  }
-
-  .block--narrow {
-    max-width: 1060px;
-  }
-
-  .sectors {
-    margin-top: 110px;
-  }
-
-  .phases {
-    padding-bottom: 110px;
-  }
-
-  .more {
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  ol {
+  ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1px;
-    border: 1px solid var(--color-line);
-    background: var(--color-line);
+    grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+    gap: 0 56px;
   }
 
   li {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-height: 120px;
-    padding: 28px 20px;
-    background: #fff;
-  }
-
-  .number {
-    color: var(--color-tan-text);
-    font-size: 13px;
-    font-weight: var(--weight-heavy);
-    letter-spacing: 0.08em;
-  }
-
-  h3 {
-    font-size: 14px;
-    line-height: 1.35;
-  }
-
-  @media (max-width: 760px) {
-    .block {
-      padding-top: 80px;
-    }
-
-    .phases {
-      padding-bottom: 62px;
-    }
-
-    .sectors {
-      margin-top: 62px;
-    }
-
-    ol {
-      grid-template-columns: 1fr;
-    }
-
-    li {
-      min-height: 0;
-    }
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 24px 0;
+    border-top: 1px solid var(--color-line);
   }
 </style>

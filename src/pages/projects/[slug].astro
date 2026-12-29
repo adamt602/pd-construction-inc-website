@@ -3,7 +3,9 @@ import type { GetStaticPaths } from 'astro';
 import ProjectGallery from '../../components/projects/ProjectGallery.astro';
 import ProjectHero from '../../components/projects/ProjectHero.astro';
 import ProjectVideo from '../../components/projects/ProjectVideo.astro';
+import Accordion from '../../components/ui/Accordion.astro';
 import Button from '../../components/ui/Button.astro';
+import Picture from '../../components/ui/Picture.astro';
 import { projectPath, routes } from '../../config/navigation';
 import { getProjects } from '../../data/projects';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -12,7 +14,6 @@ import { projectBreadcrumbs } from '../../utils/structured-data';
 
 interface Props {
   project: Project;
-  previous: Project;
   next: Project;
 }
 
@@ -20,22 +21,25 @@ export const getStaticPaths = (async () => {
   const projects = await getProjects();
   return projects.map((project, index) => ({
     params: { slug: project.slug },
-    // The last project leads back to the first and vice versa.
+    // The last project leads back to the first.
     props: {
       project,
-      previous: projects.at(index - 1)!,
       next: projects[(index + 1) % projects.length]!,
     },
   }));
 }) satisfies GetStaticPaths;
 
-const { project, previous, next } = Astro.props;
+const { project, next } = Astro.props;
 const facts = [
-  { label: 'Category', value: project.category },
-  { label: 'Scope', value: project.scope },
+  { label: 'Type', value: project.scope },
   { label: 'Architect', value: project.architect },
-  { label: 'Completion', value: project.year },
+  { label: 'Completed', value: project.year },
 ].filter((fact) => fact.value);
+const details = [
+  { title: 'The full story', body: project.story },
+  { title: 'What made it hard', body: project.challenge },
+  { title: 'Materials and features', body: project.materials },
+];
 ---
 
 <BaseLayout
@@ -47,142 +51,122 @@ const facts = [
 >
   <ProjectHero {project} />
 
-  <section class="facts" aria-label="Project facts">
+  <section class="section overview" aria-label="Overview">
+    <p class="lead">{project.summary}</p>
     <dl>
       {facts.map(({ label, value }) => (
         <div>
-          <dt class="text-label">{label}</dt>
+          <dt class="note">{label}</dt>
           <dd>{value}</dd>
         </div>
       ))}
     </dl>
   </section>
 
-  <section class="story">
-    <h2 class="title-section title-section--serif">The Project</h2>
-    <hr class="rule" />
-    {project.story.map((paragraph) => (
-      <p>{paragraph}</p>
-    ))}
-  </section>
-
+  {project.video && <ProjectVideo video={project.video} title={project.name} />}
   <ProjectGallery photos={project.gallery} />
 
-  <section class="notes">
-    <div>
-      <h2 class="title-sub">Challenges &amp; Solutions</h2>
-      <hr class="rule rule--short" />
-      <p class="text-body">{project.challenge}</p>
-    </div>
-    <div>
-      <h2 class="title-sub">Materials &amp; Key Features</h2>
-      <hr class="rule rule--short" />
-      <p class="text-body">{project.materials}</p>
-    </div>
+  <section class="section details">
+    <h2 class="title" data-motion="lines">
+      Details
+    </h2>
+    <Accordion name="details" items={details} />
   </section>
 
-  {project.video && <ProjectVideo video={project.video} title={project.name} />}
+  <section class="section inquire">
+    <h2 class="title" data-motion="lines">
+      Want something like this?
+    </h2>
+    <Button href={routes.contact}>Contact us</Button>
+  </section>
 
-  <nav class="pager" aria-label="Other projects">
-    <a href={projectPath(previous.slug)} rel="prev">
-      <span class="symbol" aria-hidden="true">
-        ←
-      </span>{' '}
-      &nbsp;{previous.name}
-    </a>
-    <Button href={routes.contact}>Inquire About This Project</Button>
-    <a class="next" href={projectPath(next.slug)} rel="next">
-      {next.name}&nbsp;{' '}
-      <span class="symbol" aria-hidden="true">
-        →
-      </span>
-    </a>
-  </nav>
+  <a class="next" href={projectPath(next.slug)}>
+    <Picture {...next.cover} alt="" sizes="100vw" class="backdrop-image" data-motion="drift" />
+    <span class="next-text">
+      <span>Next project</span>
+      <strong class="title">{next.name}</strong>
+    </span>
+  </a>
 </BaseLayout>
 
 <style>
-  .facts {
-    padding: 56px var(--gutter) 0;
-  }
-
-  .facts dl {
+  .overview {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 24px;
-    padding-top: 28px;
-    border-top: 1px solid var(--color-line);
+    grid-template-columns: 1.6fr 1fr;
+    gap: 36px 72px;
+    padding-top: clamp(40px, 5vw, 72px);
+    padding-bottom: clamp(48px, 6vw, 88px);
   }
 
-  .facts dd {
-    margin-top: 6px;
+  .overview .lead {
+    max-width: 38ch;
     color: var(--color-ink);
-    font: 15px / 1.55 var(--font-serif);
   }
 
-  .story {
-    max-width: 960px;
-    padding: 24px var(--gutter) 72px;
+  dl {
+    display: grid;
+    gap: 16px;
+    align-content: start;
   }
 
-  .story h2 {
-    margin-bottom: 40px;
+  dd {
+    color: var(--color-ink);
   }
 
-  .story p {
-    margin-bottom: 20px;
-    font: 17px / 1.62 var(--font-serif);
-    text-wrap: pretty;
+  .details {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 32px 64px;
   }
 
-  .notes {
+  .inquire {
     display: flex;
     flex-wrap: wrap;
-    gap: 72px;
-    padding: 0 var(--gutter) 80px;
-  }
-
-  .notes > div {
-    display: flex;
-    flex: 1 1 360px;
-    flex-direction: column;
-    gap: 8px;
-    min-width: min(260px, 100%);
-  }
-
-  .pager {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
+    gap: 24px 48px;
     align-items: center;
-    justify-content: space-between;
-    padding: 0 var(--gutter) 110px;
-  }
-
-  .pager > a:not(:global(.button)) {
-    color: var(--color-ink);
-    font-size: 14px;
   }
 
   .next {
-    text-align: right;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    height: min(60vh, 520px);
+    overflow: hidden;
+    background: var(--color-ink);
+    color: #fff;
   }
 
-  @media (max-width: 760px) {
-    .story {
-      padding-block: 24px 46px;
-    }
+  .next::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgb(20 20 20 / 78%), rgb(20 20 20 / 20%));
+    content: '';
+    transition: opacity 0.4s ease;
+  }
 
-    .story h2 {
-      margin-bottom: 16px;
-    }
+  .next:hover::after {
+    opacity: 0.75;
+  }
 
-    .notes {
-      gap: 34px;
-      padding-bottom: 62px;
-    }
+  .next:focus-visible {
+    outline-offset: -6px;
+  }
 
-    .pager {
-      padding-bottom: 62px;
+  .next-text {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 0 var(--gutter) 48px;
+  }
+
+  @media (max-width: 899px) {
+    .overview,
+    .details {
+      grid-template-columns: 1fr;
     }
   }
 </style>

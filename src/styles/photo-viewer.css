@@ -1,0 +1,20 @@
+/* The viewer is created by PhotoSwipe outside any component, so its styles are global. */
+.pswp__description {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  gap: 2px;
+  padding: 14px 24px 20px;
+  color: rgb(255 255 255 / 85%);
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+  pointer-events: none;
+}
+
+.pswp__description strong {
+  color: #fff;
+  font-weight: var(--weight-semibold);
+}

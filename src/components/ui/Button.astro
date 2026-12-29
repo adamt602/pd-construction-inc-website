@@ -1,32 +1,29 @@
 ---
-/** Outlined brand button. Renders a link when given `href`, otherwise a button. */
+/**
+ * The one obvious action. Renders a link when given `href`, otherwise a button.
+ *  - `primary` filled; use once per section
+ *  - `light`   filled white, for use over photographs
+ *  - `quiet`   text link with an arrow, for secondary actions
+ */
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = {
-  /** `light` is for use over photographs. */
-  tone?: 'dark' | 'light';
-  arrow?: boolean;
+  tone?: 'primary' | 'light' | 'quiet';
   /** Fill the width of the container. */
   block?: boolean;
 } & (HTMLAttributes<'a'> | HTMLAttributes<'button'>);
 
-const {
-  tone = 'dark',
-  arrow = false,
-  block = false,
-  class: className,
-  ...attributes
-} = Astro.props;
+const { tone = 'primary', block = false, class: className, ...attributes } = Astro.props;
 // One set of attributes serves both elements, so the pair is typed as a link.
 const Tag = ('href' in attributes ? 'a' : 'button') as 'a';
 ---
 
 <Tag
-  class:list={['button', tone === 'light' && 'button--light', block && 'button--block', className]}
+  class:list={['button', `button--${tone}`, block && 'button--block', className]}
   {...(attributes as HTMLAttributes<'a'>)}
 >
   <slot />
-  {arrow && (
+  {tone === 'quiet' && (
     <span class="symbol" aria-hidden="true">
       →
     </span>
@@ -36,36 +33,64 @@ const Tag = ('href' in attributes ? 'a' : 'button') as 'a';
 <style>
   .button {
     display: inline-flex;
-    gap: 11px;
+    gap: 10px;
     align-items: center;
-    padding: 13px 22px;
-    border: 2px solid var(--color-tan-light);
-    color: var(--color-ink);
-    font-size: 11px;
+    justify-content: center;
+    min-height: 52px;
+    padding: 14px 28px;
+    font-size: 17px;
+    font-weight: var(--weight-semibold);
     line-height: 1.2;
-    letter-spacing: 0.09em;
-    white-space: nowrap;
-    text-transform: uppercase;
     transition:
-      background 0.15s,
-      color 0.15s,
-      border-color 0.15s;
+      background 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s var(--ease-out);
+  }
+
+  .button--primary {
+    background: var(--color-ink);
+    color: #fff;
+  }
+
+  .button--primary:hover {
+    background: var(--color-tan-text);
+    color: #fff;
   }
 
   .button--light {
-    border-color: rgb(255 255 255 / 65%);
-    color: #fff;
+    background: #fff;
+    color: var(--color-ink);
+  }
+
+  .button--light:hover {
+    background: var(--color-tan-light);
+    color: var(--color-ink);
+  }
+
+  .button:active {
+    transform: scale(0.98);
+  }
+
+  .button--quiet {
+    min-height: 44px;
+    padding: 0;
+    color: var(--color-tan-text);
+  }
+
+  .button--quiet:hover {
+    color: var(--color-ink);
+  }
+
+  .button--quiet .symbol {
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .button--quiet:hover .symbol {
+    transform: translateX(5px);
   }
 
   .button--block {
-    justify-content: center;
     width: 100%;
-  }
-
-  .button:hover:not(:disabled) {
-    border-color: var(--color-charcoal);
-    background: var(--color-charcoal);
-    color: #fff;
   }
 
   .button:disabled {

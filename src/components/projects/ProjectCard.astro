@@ -1,0 +1,68 @@
+---
+/** The whole card is one link: photograph, name, and what and where it is. */
+import { projectPath } from '../../config/navigation';
+import type { Project } from '../../types/project';
+import Picture from '../ui/Picture.astro';
+
+interface Props {
+  project: Project;
+  /** Loads with the page instead of on scroll; for cards on the first screen. */
+  priority?: boolean;
+}
+
+const { project, priority = false } = Astro.props;
+const { slug, name, category, location, cover } = project;
+---
+
+<li data-category={category} data-flip-id={slug}>
+  <a href={projectPath(slug)}>
+    <div class="frame">
+      <Picture
+        {...cover}
+        sizes="(min-width: 1440px) 650px, (min-width: 760px) 46vw, 100vw"
+        class="cover-image"
+        {priority}
+      />
+    </div>
+    <h3 class="subtitle">{name}</h3>
+    <p class="note">
+      {category} · {location}
+    </p>
+  </a>
+</li>
+
+<style>
+  a {
+    display: block;
+    color: inherit;
+  }
+
+  .frame {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 18px;
+    overflow: hidden;
+    background: var(--color-placeholder);
+  }
+
+  img {
+    transition: transform 0.9s var(--ease-out);
+  }
+
+  a:hover img {
+    transform: scale(1.045);
+  }
+
+  h3 {
+    display: inline;
+    background: linear-gradient(currentcolor, currentcolor) 0 100% / 0 2px no-repeat;
+    transition: background-size 0.4s var(--ease-out);
+  }
+
+  a:is(:hover, :focus-visible) h3 {
+    background-size: 100% 2px;
+  }
+
+  p {
+    margin-top: 6px;
+  }
+</style>
