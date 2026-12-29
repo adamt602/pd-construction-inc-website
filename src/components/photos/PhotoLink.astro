@@ -7,11 +7,12 @@ interface Props {
   image: string;
   alt: string;
   sizes: string;
+  maxWidth?: number;
   /** Shown on hover and above the description in the viewer. */
   label?: string;
 }
 
-const { image, alt, sizes, label } = Astro.props;
+const { image, alt, sizes, maxWidth, label } = Astro.props;
 const { full, srcset } = resolveImage(image);
 ---
 
@@ -23,7 +24,7 @@ const { full, srcset } = resolveImage(image);
   data-cropped="true"
   data-label={label}
 >
-  <Picture {image} {alt} {sizes} class="cover-image" />
+  <Picture {image} {alt} {sizes} {maxWidth} class="cover-image" />
   {label && (
     <span class="label" aria-hidden="true">
       <span>{label}</span>

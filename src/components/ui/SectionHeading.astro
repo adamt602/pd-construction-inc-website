@@ -4,16 +4,15 @@ interface Props {
   title: string;
   eyebrow?: string;
   note?: string;
-  font?: 'sans' | 'serif';
 }
 
-const { title, eyebrow, note, font = 'sans' } = Astro.props;
+const { title, eyebrow, note } = Astro.props;
 ---
 
-<div class:list={['heading', `heading--${font}`]}>
+<div class="heading">
   <div>
     {eyebrow && <span class="text-eyebrow">{eyebrow}</span>}
-    <h2 class:list={['title-section', `title-section--${font}`]} data-motion="lines">
+    <h2 class="title-section" data-motion="lines">
       {title}
     </h2>
   </div>
@@ -31,23 +30,9 @@ const { title, eyebrow, note, font = 'sans' } = Astro.props;
     margin-bottom: 44px;
   }
 
-  .heading--serif {
-    margin-bottom: 40px;
-  }
-
-  .heading--serif h2 {
-    margin-bottom: 40px;
-  }
-
   .note {
     max-width: 320px;
     color: var(--color-muted);
     font: 17px / 1.6 var(--font-serif);
-  }
-
-  @media (max-width: 760px) {
-    .heading--serif h2 {
-      margin-bottom: 0;
-    }
   }
 </style>

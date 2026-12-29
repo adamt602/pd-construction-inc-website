@@ -62,3 +62,25 @@ test('large projects open with a selection and expand on request', async ({ page
   await last.scrollIntoViewIfNeeded();
   await expect(last).toHaveCSS('opacity', '1');
 });
+
+test('tiles download right-sized files and leave no holes', async ({ page, isMobile }) => {
+  await page.goto('/gallery/');
+  await page.evaluate(() => window.scrollTo({ top: 1200, behavior: 'instant' }));
+  const tiles = page.locator('[data-photo-gallery] > li:not([hidden])');
+  for (let index = 0; index < 9; index += 1) {
+    await expect(tiles.nth(index).locator('img')).toHaveClass(/is-loaded/);
+  }
+  const widths = await tiles.evaluateAll((items) =>
+    items
+      .slice(0, 9)
+      .map((item) => Number(/-(\d+)\.webp/.exec(item.querySelector('img')!.currentSrc)?.[1])),
+  );
+  expect(Math.max(...widths)).toBeLessThanOrEqual(1280);
+  if (isMobile) return;
+  // The sixth and seventh photographs share a row of mixed shapes.
+  const [wide, square] = await Promise.all([
+    tiles.nth(5).boundingBox(),
+    tiles.nth(6).boundingBox(),
+  ]);
+  expect(Math.abs(wide!.height - square!.height)).toBeLessThanOrEqual(2);
+});

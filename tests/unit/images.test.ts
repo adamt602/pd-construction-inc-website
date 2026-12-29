@@ -24,24 +24,29 @@ describe('resolveImage', () => {
     width: 1500,
     height: 1000,
     widths: [640, 960, 1280, 1500],
-    placeholder: 'data:',
     fingerprint: 'x',
   };
 
   it('builds a srcset from the available widths', () => {
-    const image = resolveImage('a/b', { 'a/b': entry });
+    const image = resolveImage('a/b', { images: { 'a/b': entry } });
     expect(image.src).toBe('/images/a/b-1280.webp');
     expect(image.srcset.split(', ')).toHaveLength(4);
     expect(image).toMatchObject({ width: 1500, height: 1000 });
     expect(image.full).toEqual({ src: '/images/a/b-1500.webp', width: 1500, height: 1000 });
   });
 
+  it('leaves out files a small tile never needs', () => {
+    const { srcset, full } = resolveImage('a/b', { maxWidth: 960, images: { 'a/b': entry } });
+    expect(srcset).toBe('/images/a/b-640.webp 640w, /images/a/b-960.webp 960w');
+    expect(full.width).toBe(1500);
+  });
+
   it('serves the original of an exact copy', () => {
-    const image = resolveImage('copy', { copy: { ...entry, duplicateOf: 'a/b' } });
+    const image = resolveImage('copy', { images: { copy: { ...entry, duplicateOf: 'a/b' } } });
     expect(image.srcset).not.toContain('copy');
   });
 
   it('fails the build for an unknown photograph', () => {
-    expect(() => resolveImage('nope', {})).toThrow(/images:optimize/);
+    expect(() => resolveImage('nope', { images: {} })).toThrow(/images:optimize/);
   });
 });

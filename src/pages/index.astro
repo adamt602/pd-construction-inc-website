@@ -22,11 +22,12 @@ import SplitPanel from '../components/ui/SplitPanel.astro';
 import Watermark from '../components/ui/Watermark.astro';
 import { routes } from '../config/navigation';
 import { faqs } from '../data/company';
-import { getHomepageProjects } from '../data/projects';
+import { getHomepageProjects, getProjects } from '../data/projects';
 import { disciplines, trades } from '../data/services';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const projects = await getHomepageProjects();
+const projectCount = (await getProjects()).length;
 const questions = faqs.map(({ question, answer }) => ({ title: question, body: answer }));
 
 const sectors = [
@@ -36,6 +37,7 @@ const sectors = [
     body: 'Custom homes, estates, renovations and additions.',
     image: 'projects/wasatch-residence/wasatch-01-facade',
     alt: 'Wasatch Residence street elevation with its anodized aluminum screen wall',
+    action: { label: 'See homes', href: `${routes.projects}#residential` },
   },
   {
     label: 'Commercial',
@@ -43,6 +45,7 @@ const sectors = [
     body: 'Offices, hospitality, retail and tenant improvements.',
     image: 'projects/lhuillier-flagship/lhuillier-01-showroom',
     alt: 'Monique Lhuillier flagship showroom with concealed perimeter lighting',
+    action: { label: 'See commercial work', href: `${routes.projects}#commercial` },
   },
 ];
 ---
@@ -54,20 +57,6 @@ const sectors = [
   <div class="ticker">
     <Marquee items={disciplines} />
   </div>
-
-  <section id="capabilities" class="section" aria-label="Capabilities" data-rail-section>
-    <SectionHeading eyebrow="Capabilities" title="Four ways to work with us." font="serif">
-      <Button href={routes.services} arrow>
-        All Services
-      </Button>
-    </SectionHeading>
-    <CapabilityGrid />
-  </section>
-
-  <section id="services" class="section section--tall" aria-label="Services" data-rail-section>
-    <Watermark as="h2">Services</Watermark>
-    <ServicesTeaser />
-  </section>
 
   <section
     id="projects"
@@ -81,33 +70,53 @@ const sectors = [
         <ProjectRow {project} variant="summary" />
       ))}
     </div>
+    <div class="see-all">
+      <Button primary href={routes.projects} arrow>
+        See all {projectCount} projects
+      </Button>
+    </div>
+  </section>
+
+  <section id="transformation" class="section" aria-label="Before and after" data-rail-section>
+    <h2 class="title-section comparison-title">Before and after</h2>
+    <BeforeAfter />
+  </section>
+
+  <section id="services" class="section" aria-label="Services" data-rail-section>
+    <Watermark as="h2">Services</Watermark>
+    <ServicesTeaser />
+    <h3 class="title-section ways">Four ways to work with us</h3>
+    <CapabilityGrid />
   </section>
 
   <section id="compare" class="section" aria-label="How we compare" data-rail-section>
-    <SectionHeading eyebrow="The difference" title="How we’re different." />
+    <SectionHeading title="How we’re different" />
     <ComparisonTable />
   </section>
 
-  <section
-    id="principles"
-    class="section section--tall"
-    aria-label="Why PD Construction"
-    data-rail-section
-  >
-    <h2 class="title-section title-section--serif">What you can count on.</h2>
+  <section id="clients" class="clients" aria-label="Client testimonials" data-rail-section>
+    <div class="clients-heading">
+      <span class="text-eyebrow">What clients say</span>
+      <h2 class="title-section">Ask the people we’ve built for</h2>
+    </div>
+    <Testimonials />
+  </section>
+
+  <section id="principles" class="section section--tall" aria-label="Why PD Construction">
+    <h2 class="title-section">What you can count on</h2>
     <PrincipleGrid />
   </section>
 
-  <section id="sectors" aria-label="Residential and commercial" data-rail-section>
+  <section id="sectors" aria-label="Residential and commercial">
     <SectorColumns {sectors} />
   </section>
 
-  <section id="trades" class="trades" aria-label="Trades" data-rail-section>
+  <section id="trades" class="trades" aria-label="Trades">
     <Marquee items={trades} variant="outline" />
   </section>
 
   <section id="process" class="section" aria-label="Process preview" data-rail-section>
-    <SectionHeading eyebrow="How a project runs" title="Six phases, start to finish." font="serif">
+    <SectionHeading eyebrow="How a project runs" title="Six phases, start to finish">
       <Button href={routes.process} arrow>
         Full Process
       </Button>
@@ -115,23 +124,15 @@ const sectors = [
     <ProcessPreview />
   </section>
 
-  <section id="coverage" class="section" aria-label="Service area" data-rail-section>
+  <section id="coverage" class="section" aria-label="Service area">
     <ServiceArea showContactLink />
-  </section>
-
-  <section id="clients" class="clients" aria-label="Client testimonials" data-rail-section>
-    <div class="clients-heading">
-      <span class="text-eyebrow">What clients say</span>
-      <h2 class="title-section title-section--sans">Ask the people we’ve built for.</h2>
-    </div>
-    <Testimonials />
   </section>
 
   <section id="questions" class="section" aria-label="Common questions" data-rail-section>
     <SplitPanel
       eyebrow="Before you call"
-      title="Questions we answer first."
-      font="serif"
+      title="Questions we answer first"
+
       ruled={false}
     >
       <Button href={routes.contact} arrow>
@@ -139,12 +140,6 @@ const sectors = [
       </Button>
       <Accordion slot="aside" name="faq" items={questions} />
     </SplitPanel>
-  </section>
-
-  <section id="transformation" class="section" aria-label="Before and after" data-rail-section>
-    <span class="text-eyebrow text-eyebrow--muted">See The Difference</span>
-    <h2 class="title-section title-section--serif comparison-title">Before and after.</h2>
-    <BeforeAfter />
   </section>
 
   <div id="contact" data-rail-section>
@@ -172,6 +167,15 @@ const sectors = [
     gap: 80px;
   }
 
+  .see-all {
+    margin-top: 72px;
+    text-align: center;
+  }
+
+  .ways {
+    margin: 96px 0 40px;
+  }
+
   .trades {
     padding-bottom: 120px;
   }
@@ -181,7 +185,6 @@ const sectors = [
   }
 
   .clients-heading {
-    max-width: calc(560px + var(--gutter));
     margin-bottom: 52px;
     padding-left: var(--gutter);
   }

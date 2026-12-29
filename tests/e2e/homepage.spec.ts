@@ -73,7 +73,7 @@ test('content is visible without scripts', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL: baseURL! });
   const page = await context.newPage();
   await page.goto('/');
-  for (const text of ['Projects', 'How we’re different.', 'Preconstruction']) {
+  for (const text of ['Projects', 'How we’re different', 'Preconstruction']) {
     await expect(page.getByRole('heading', { name: text }).first()).toHaveCSS('opacity', '1');
   }
   await context.close();

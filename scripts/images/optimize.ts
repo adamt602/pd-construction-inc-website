@@ -55,15 +55,6 @@ async function writeAtomically(target: string, write: (temporary: string) => Pro
   }
 }
 
-async function createPlaceholder(file: string): Promise<string> {
-  const preview = await sharp(file)
-    .rotate()
-    .resize({ width: config.PLACEHOLDER_WIDTH })
-    .webp(config.PLACEHOLDER_OPTIONS)
-    .toBuffer();
-  return `data:image/webp;base64,${preview.toString('base64')}`;
-}
-
 async function writeVariants(source: SourcePhoto, widths: number[], nativeWidth?: number) {
   for (const width of widths) {
     await writeAtomically(variantPath(source.key, width), (temporary) =>
@@ -152,7 +143,6 @@ async function processPhoto(source: SourcePhoto) {
     height,
     widths: selectWidths(width, isHero),
     ...(firstKey !== key && { duplicateOf: firstKey }),
-    placeholder: (isSameSource && old.placeholder) || (await createPlaceholder(file)),
     fingerprint,
   };
 

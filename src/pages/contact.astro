@@ -25,21 +25,25 @@ const details = [
 >
   <PageTitle>Contact</PageTitle>
   <section class="inquiry" aria-label="Contact details and inquiry form">
-    <dl>
-      {details.map(({ label, value, href }) => (
-        <div>
-          <dt class="text-label">{label}</dt>
-          <dd>{href ? <a {href}>{value}</a> : value}</dd>
-        </div>
-      ))}
-    </dl>
+    <div class="details">
+      <h2 class="title-lead">Tell us about your project</h2>
+      <p class="text-lead">An owner replies within one business day.</p>
+      <dl>
+        {details.map(({ label, value, href }) => (
+          <div>
+            <dt class="text-label">{label}</dt>
+            <dd>{href ? <a {href}>{value}</a> : value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
     <div class="form">
       <ContactForm />
     </div>
   </section>
 
   <section class="section" aria-label="What happens next">
-    <SectionHeading eyebrow="After you send" title="What happens next." />
+    <SectionHeading eyebrow="After you send" title="What happens next" />
     <ol>
       {inquirySteps.map(({ title, body, when }, index) => (
         <li>
@@ -54,7 +58,7 @@ const details = [
   </section>
 
   <section class="section" aria-label="Office and hours">
-    <SplitPanel eyebrow="Office" title="Come by, or we’ll come to the site.">
+    <SplitPanel eyebrow="Office" title="Come by, or we’ll come to the site">
       <p class="text-body">Call ahead if you’re coming to the office.</p>
       <dl class="hours">
         {officeHours.map(({ day, hours }) => (
@@ -75,15 +79,21 @@ const details = [
 
 <style>
   .inquiry {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 72px;
-    padding: 80px var(--gutter) 140px;
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: clamp(48px, 7vw, 120px);
+    padding: 40px var(--gutter) 140px;
+  }
+
+  .details {
+    display: grid;
+    gap: 16px;
+    align-content: start;
   }
 
   .inquiry dl {
     display: flex;
-    flex: 1 1 300px;
+    margin-top: 24px;
     flex-direction: column;
     gap: 24px;
     min-width: min(260px, 100%);
@@ -103,11 +113,6 @@ const details = [
   .inquiry dd a {
     border-bottom: 1px solid var(--color-tan);
     color: inherit;
-  }
-
-  .form {
-    flex: 1 1 460px;
-    max-width: 560px;
   }
 
   ol {
@@ -160,13 +165,20 @@ const details = [
 
   @media (max-width: 760px) {
     .inquiry {
-      gap: 48px;
+      grid-template-columns: 1fr;
+      gap: 24px;
       padding-block: 46px 62px;
     }
 
-    .inquiry dl,
-    .form {
-      flex-basis: 100%;
+    /* The form is what people came for; the details follow it. */
+    .details {
+      display: contents;
+    }
+
+    .details dl {
+      order: 1;
+      width: 100%;
+      margin-top: 0;
     }
   }
 </style>

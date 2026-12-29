@@ -38,7 +38,7 @@ re-encode photographs; see [docs/images.md](docs/images.md).
 | `npm run validate:build`   | Check links, images and files in `dist/`                                 |
 | `npm run measure -- [url]` | Lighthouse with real throttling (`--desktop` for desktop)                |
 
-Browser tests need a one-time `npx playwright install chromium`.
+Browser tests need a one-time `npx playwright install chromium webkit`.
 
 ## Structure
 

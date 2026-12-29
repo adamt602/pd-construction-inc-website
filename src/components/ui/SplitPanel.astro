@@ -3,18 +3,17 @@
 interface Props {
   eyebrow: string;
   title: string;
-  font?: 'sans' | 'serif';
   /** Hairline above the panel. */
   ruled?: boolean;
 }
 
-const { eyebrow, title, font = 'sans', ruled = true } = Astro.props;
+const { eyebrow, title, ruled = true } = Astro.props;
 ---
 
 <div class:list={['split', ruled && 'split--ruled']}>
   <div class="text">
     <span class="text-eyebrow">{eyebrow}</span>
-    <h2 class:list={['title-section', `title-section--${font}`]}>{title}</h2>
+    <h2 class="title-section">{title}</h2>
     <slot />
   </div>
   <div class="aside">
@@ -49,10 +48,6 @@ const { eyebrow, title, font = 'sans', ruled = true } = Astro.props;
     min-width: min(300px, 100%);
   }
 
-  .title-section--serif {
-    margin-bottom: 40px;
-  }
-
   @media (max-width: 760px) {
     .split {
       gap: 34px;
@@ -60,10 +55,6 @@ const { eyebrow, title, font = 'sans', ruled = true } = Astro.props;
 
     .aside {
       flex-basis: 100%;
-    }
-
-    .title-section--serif {
-      margin-bottom: 0;
     }
   }
 </style>

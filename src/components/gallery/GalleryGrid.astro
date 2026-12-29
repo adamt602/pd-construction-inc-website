@@ -17,13 +17,19 @@ const { id, photos } = Astro.props;
       data-overview={inOverview ? '' : undefined}
       hidden={!inOverview}
     >
-      {/* "auto" lets the browser use the real cell width, which changes with the filter. */}
-      <PhotoLink {image} {alt} label={projectName} sizes="auto, 50vw" />
+      <PhotoLink
+        {image}
+        {alt}
+        label={projectName}
+        sizes="(min-width: 760px) 33vw, 50vw"
+        maxWidth={1280}
+      />
     </li>
   ))}
 </ul>
 
 <script>
+  import '../../scripts/gallery-loading';
   import '../../scripts/photo-viewer';
 </script>
 
@@ -55,12 +61,20 @@ const { id, photos } = Astro.props;
   li:nth-child(10n + 6 of :not([hidden])),
   li:nth-child(10n + 9 of :not([hidden])) {
     grid-column: span 8;
-    aspect-ratio: 3 / 2;
+    /* As tall as the square beside it, so rows never leave a hole. */
+    position: relative;
+    aspect-ratio: auto;
+    min-height: min(24vw, 420px);
   }
 
   li:nth-child(10n of :not([hidden])) {
     grid-column: span 12;
     aspect-ratio: 21 / 9;
+  }
+
+  li:is(:nth-child(10n + 6 of :not([hidden])), :nth-child(10n + 9 of :not([hidden]))) > :global(a) {
+    position: absolute;
+    inset: 0;
   }
 
   /* Two across on phones, every fifth photograph full width. */
@@ -72,6 +86,7 @@ const { id, photos } = Astro.props;
 
     ul > li:nth-child(n of :not([hidden])) {
       grid-column: auto;
+      min-height: 0;
       aspect-ratio: 1;
     }
 

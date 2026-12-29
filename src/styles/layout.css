@@ -29,3 +29,9 @@
   height: 100%;
   object-fit: cover;
 }
+
+/* Actions never sit tight against the copy they follow. */
+p + .button,
+h2 + .button {
+  margin-top: 16px;
+}

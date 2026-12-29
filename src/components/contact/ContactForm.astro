@@ -5,6 +5,8 @@
  */
 import { formEndpoints } from '../../config/site';
 import Button from '../ui/Button.astro';
+
+const projectTypes = ['Residential', 'Commercial', 'Other'];
 ---
 
 <form action={formEndpoints.inquiry} method="post" data-contact-form>
@@ -61,22 +63,29 @@ import Button from '../ui/Button.astro';
         <p class="error" id="contact-phone-error" role="alert"></p>
       </div>
     </div>
-    <div class="field">
-      <label for="contact-type">Project type</label>
-      <select id="contact-type" name="projectType">
-        <option value="">Select one</option>
-        <option value="residential">Residential</option>
-        <option value="commercial">Commercial</option>
-        <option value="other">Other</option>
-      </select>
-    </div>
+    <fieldset class="field">
+      <legend>Project type</legend>
+      <div class="choices">
+        {projectTypes.map((type) => (
+          <label class="choice">
+            <input type="radio" name="projectType" value={type.toLowerCase()} />
+            <span>{type}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
     <div class="field">
       <label for="contact-message">About the project</label>
-      <textarea id="contact-message" name="message" rows="5"></textarea>
+      <textarea
+        id="contact-message"
+        name="message"
+        rows="5"
+        placeholder="Location, size, timeline: whatever you know so far."
+      ></textarea>
     </div>
     <p class="error error--form" role="alert" data-form-error></p>
-    <Button type="submit" block data-submit>
-      Send
+    <Button primary type="submit" block data-submit>
+      Send message
     </Button>
   </div>
   <div class="thanks" role="status" tabindex="-1" data-form-success hidden>
@@ -90,55 +99,140 @@ import Button from '../ui/Button.astro';
 </script>
 
 <style>
+  form {
+    padding: clamp(24px, 3.2vw, 48px);
+    border: 1px solid var(--color-line);
+    border-top: 3px solid var(--color-tan);
+    background: var(--color-surface);
+  }
+
   .field {
     flex: 1;
-    margin-bottom: 18px;
+    min-width: 0;
+    margin: 0 0 24px;
+    padding: 0;
+    border: 0;
   }
 
   .pair {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 16px;
+    gap: 0 20px;
   }
 
   .pair .field {
-    min-width: 200px;
+    min-width: 220px;
   }
 
-  label {
+  .field > label,
+  legend {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
+    padding: 0;
     color: var(--color-ink);
     font-size: 16px;
+    font-weight: var(--weight-semibold);
   }
 
   .required {
     color: var(--color-tan-text);
-    font-weight: var(--weight-heavy);
   }
 
-  input,
-  select,
-  textarea {
+  /* Without the reset, Safari draws its own rounded controls. */
+  .field > :is(input, textarea) {
+    display: block;
     width: 100%;
-    min-height: 52px;
-    padding: 12px 14px;
+    min-height: 56px;
+    padding: 14px 16px;
     border: 1px solid var(--color-line-strong);
     border-radius: 0;
     background: #fff;
-    font: 17px var(--font-sans);
+    color: var(--color-ink);
+    font: 17px / 1.45 var(--font-sans);
+    appearance: none;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
   }
 
-  :is(input, select, textarea):focus {
-    border-color: #a8875a;
+  textarea {
+    min-height: 150px;
+    resize: vertical;
   }
 
-  [aria-invalid='true'] {
+  ::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+
+  .field > :is(input, textarea):hover {
+    border-color: var(--color-tan);
+  }
+
+  .field > :is(input, textarea):focus {
+    border-color: var(--color-ink);
+    outline: 0;
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+  }
+
+  .field > [aria-invalid='true'] {
     border-color: var(--color-error);
   }
 
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .choice {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+
+  .choice input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+    opacity: 0;
+  }
+
+  .choice span {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    padding: 8px;
+    border: 1px solid var(--color-line-strong);
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 16px;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .choice:hover span {
+    border-color: var(--color-tan);
+  }
+
+  .choice input:checked + span {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: #fff;
+  }
+
+  .choice input:focus-visible + span {
+    outline: 2px solid var(--color-tan-text);
+    outline-offset: 3px;
+  }
+
   .error:not(:empty) {
-    margin-top: 4px;
+    margin-top: 6px;
     color: var(--color-error);
     font-size: 15px;
   }
@@ -147,12 +241,13 @@ import Button from '../ui/Button.astro';
     margin-bottom: 14px;
   }
 
-  .thanks {
-    padding: 32px;
-    border: 1px solid var(--color-line);
-  }
-
   .thanks h2 {
     margin-bottom: 8px;
+  }
+
+  @media (max-width: 420px) {
+    .choice span {
+      font-size: 14px;
+    }
   }
 </style>

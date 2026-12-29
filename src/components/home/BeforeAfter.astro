@@ -1,5 +1,6 @@
 ---
 /** Drag-to-compare photographs. Drifts on its own until someone takes hold of it. */
+import Icon from '../ui/Icon.astro';
 import Picture from '../ui/Picture.astro';
 
 const sizes = '(min-width: 1760px) 1648px, 100vw';
@@ -31,7 +32,7 @@ const sizes = '(min-width: 1760px) 1648px, 100vw';
   />
   <div class="divider">
     <span class="handle" aria-hidden="true">
-      ◂ ▸
+      <Icon name="compare" size={26} strokeWidth={2} />
     </span>
   </div>
   <span class="tag tag--before">Before</span>
@@ -80,8 +81,8 @@ const sizes = '(min-width: 1760px) 1648px, 100vw';
     display: grid;
     flex: none;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
     background: var(--color-tan);
     box-shadow: 0 6px 20px -8px rgb(20 20 20 / 60%);
     color: var(--color-ink);
@@ -96,8 +97,8 @@ const sizes = '(min-width: 1760px) 1648px, 100vw';
   }
 
   .frame:global(.is-dragging) .handle {
-    width: 56px;
-    height: 56px;
+    width: 64px;
+    height: 64px;
   }
 
   .tag {

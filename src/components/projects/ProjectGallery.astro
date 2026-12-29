@@ -1,5 +1,6 @@
 ---
 import type { Project } from '../../types/project';
+import { fillRows } from '../../utils/gallery-rows';
 import PhotoLink from '../photos/PhotoLink.astro';
 import Button from '../ui/Button.astro';
 
@@ -12,6 +13,10 @@ const INITIAL_PHOTOS = 12;
 
 const { photos } = Astro.props;
 const hasMore = photos.length > INITIAL_PHOTOS + 2;
+// Arranged separately, so rows are complete both before and after "Show all".
+const arranged = hasMore
+  ? [...fillRows(photos.slice(0, INITIAL_PHOTOS)), ...fillRows(photos.slice(INITIAL_PHOTOS))]
+  : fillRows(photos);
 
 const FULL_WIDTH = '(min-width: 1760px) 1648px, 100vw';
 const HALF_WIDTH = '(min-width: 1760px) 822px, (min-width: 760px) 50vw, 100vw';
@@ -19,7 +24,7 @@ const HALF_WIDTH = '(min-width: 1760px) 822px, (min-width: 760px) 50vw, 100vw';
 
 <section aria-label="Photos">
   <ul class="gallery" data-photo-gallery>
-    {photos.map(({ image, alt, shape }, index) => (
+    {arranged.map(({ image, alt, shape }, index) => (
       <li class:list={[shape, hasMore && index >= INITIAL_PHOTOS && 'more']} data-reveal>
         <PhotoLink {image} {alt} sizes={shape === 'wide' ? FULL_WIDTH : HALF_WIDTH} />
       </li>

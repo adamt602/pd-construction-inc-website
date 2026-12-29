@@ -34,7 +34,7 @@ import { homeSections } from '../../data/home';
     gap: 10px;
     align-items: center;
     justify-content: flex-end;
-    padding: 7px 0;
+    padding: 9px 0;
   }
 
   .label {
@@ -42,6 +42,9 @@ import { homeSections } from '../../data/home';
     font-weight: var(--weight-semibold);
     letter-spacing: 0.14em;
     text-transform: uppercase;
+    padding: 4px 8px;
+    background: #fff;
+    color: var(--color-ink);
     opacity: 0;
     transform: translateX(8px);
     transition:
@@ -58,7 +61,7 @@ import { homeSections } from '../../data/home';
       background 0.3s ease;
   }
 
-  a:is([aria-current], :focus-visible) .label {
+  a:is(:hover, :focus-visible) .label {
     opacity: 1;
     transform: none;
   }

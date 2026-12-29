@@ -7,7 +7,10 @@ const observer = new IntersectionObserver(
       observer.unobserve(target);
     }
   },
-  { rootMargin: '0px 0px -40px 0px' },
+  // The tall top margin also reveals whatever a fast scroll jumped past.
+  { rootMargin: '100000px 0px -40px 0px' },
 );
 
 document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+
+export {};

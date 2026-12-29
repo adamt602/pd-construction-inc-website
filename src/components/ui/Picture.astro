@@ -1,23 +1,22 @@
 ---
-/** A processed photograph: the right WebP size per screen, reserved space, blurred preview. */
+/** A processed photograph: the right WebP size per screen, reserved space, loading shimmer. */
 import type { HTMLAttributes } from 'astro/types';
 import { resolveImage } from '../../utils/images';
 
-interface Props extends Omit<
-  HTMLAttributes<'img'>,
-  'src' | 'srcset' | 'width' | 'height' | 'style'
-> {
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'width' | 'height'> {
   /** Image key, e.g. `homepage/photo-hero-dusk`. */
   image: string;
   alt: string;
   /** Rendered width per viewport; decides which file the browser downloads. */
   sizes: string;
+  /** Leaves out files wider than this, for tiles that never need them. */
+  maxWidth?: number;
   /** Set on the one image that dominates the first screen. */
   priority?: boolean;
 }
 
-const { image, priority = false, ...attributes } = Astro.props;
-const { src, srcset, width, height, placeholder } = resolveImage(image);
+const { image, priority = false, maxWidth, ...attributes } = Astro.props;
+const { src, srcset, width, height } = resolveImage(image, { maxWidth });
 ---
 
 <img
@@ -28,6 +27,6 @@ const { src, srcset, width, height, placeholder } = resolveImage(image);
   loading={priority ? 'eager' : 'lazy'}
   fetchpriority={priority ? 'high' : undefined}
   decoding="async"
-  style={`background: url(${placeholder}) center / cover`}
+  data-photo={priority ? undefined : ''}
   {...attributes}
 />

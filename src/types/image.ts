@@ -5,8 +5,6 @@ export interface ImageManifestEntry {
   height: number;
   /** Widths available on disk, ascending. */
   widths: number[];
-  /** Blurred preview as a data URL. */
-  placeholder: string;
   /** Key whose files are served instead, when this photograph is an exact copy. */
   duplicateOf?: string;
   /** Fingerprint of the source and settings; lets unchanged photographs be skipped. */

@@ -1,10 +1,11 @@
 ---
-/** Outlined brand button. Renders a link when given `href`, otherwise a button. */
+/** Brand button. `primary` marks the one main action of a view. Renders a link when given `href`, otherwise a button. */
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = {
   /** `light` is for use over photographs. */
   tone?: 'dark' | 'light';
+  primary?: boolean;
   arrow?: boolean;
   /** Fill the width of the container. */
   block?: boolean;
@@ -12,6 +13,7 @@ type Props = {
 
 const {
   tone = 'dark',
+  primary = false,
   arrow = false,
   block = false,
   class: className,
@@ -22,7 +24,13 @@ const Tag = ('href' in attributes ? 'a' : 'button') as 'a';
 ---
 
 <Tag
-  class:list={['button', tone === 'light' && 'button--light', block && 'button--block', className]}
+  class:list={[
+    'button',
+    tone === 'light' && 'button--light',
+    primary && 'button--primary',
+    block && 'button--block',
+    className,
+  ]}
   {...(attributes as HTMLAttributes<'a'>)}
 >
   <slot />
@@ -38,7 +46,8 @@ const Tag = ('href' in attributes ? 'a' : 'button') as 'a';
     display: inline-flex;
     gap: 11px;
     align-items: center;
-    padding: 13px 22px;
+    min-height: 48px;
+    padding: 13px 24px;
     border: 2px solid var(--color-tan-light);
     color: var(--color-ink);
     font-size: 13px;
@@ -55,6 +64,27 @@ const Tag = ('href' in attributes ? 'a' : 'button') as 'a';
   .button--light {
     border-color: rgb(255 255 255 / 65%);
     color: #fff;
+  }
+
+  .button--primary {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: #fff;
+    font-weight: var(--weight-semibold);
+  }
+
+  .button--light.button--primary {
+    border-color: #fff;
+    background: #fff;
+    color: var(--color-ink);
+  }
+
+  .symbol {
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  .button:hover .symbol {
+    transform: translateX(4px);
   }
 
   .button--block {

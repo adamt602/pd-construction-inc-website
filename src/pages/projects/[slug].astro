@@ -65,7 +65,7 @@ const details = [
   </section>
 
   <section class="story">
-    <h2 class="title-section title-section--serif">The Project</h2>
+    <h2 class="title-section">The Project</h2>
     <hr class="rule" />
     <p>{project.summary}</p>
     <Accordion name="details" items={details} startOpen={false} />
@@ -82,7 +82,9 @@ const details = [
       </span>{' '}
       &nbsp;{previous.name}
     </a>
-    <Button href={routes.contact}>Want something like this?</Button>
+    <Button primary href={routes.contact}>
+      Want something like this?
+    </Button>
     <a class="next" href={projectPath(next.slug)} rel="next">
       {next.name}&nbsp;{' '}
       <span class="symbol" aria-hidden="true">

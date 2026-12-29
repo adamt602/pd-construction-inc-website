@@ -48,7 +48,12 @@ function checkReference(page: string, reference: string) {
   const target = fileFor(url.pathname);
   if (!published.has(target)) problems.push(`${page}: broken reference ${reference}`);
   const html = pages.get(target);
-  if (url.hash && html && !html.includes(`id="${url.hash.slice(1)}"`)) {
+  const name = url.hash.slice(1);
+  // A hash names an element, or a filter to open with (src/scripts/filter.ts).
+  const isFilter = () =>
+    html!.includes('data-filter-target') &&
+    new RegExp(`<button[^>]* value="${name}"`, 'i').test(html!);
+  if (name && html && !html.includes(`id="${name}"`) && !isFilter()) {
     problems.push(`${page}: no element for ${reference}`);
   }
 }

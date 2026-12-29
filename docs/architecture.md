@@ -23,9 +23,13 @@ Everything is rendered to HTML at build time. Browser code only adds behaviour t
 The original visual design is the brand: outlined page titles, serif headings, staggered project
 rows, numbered boxes, tickers and the moving client reviews. Changes keep it.
 
+Review portraits are drawings until a client supplies a photograph (`photo` in `testimonials.ts`). Stock
+photographs are not used, because they would present strangers as clients.
+
 Words and navigation follow Steve Krug's _Don't Make Me Think_:
 
 - Each page says what it is in one line. Each section has one job and a plain heading.
+- One solid button per view marks the main action; other actions are outlined or text links.
 - The phone number and "Contact us" are in the header of every page.
 - Copy is cut until removing another word would lose a fact. Long project stories are one click away.
 - Nothing is smaller than 12px, and body text is at least 16px.
@@ -54,8 +58,9 @@ so a framework would add weight without removing code.
 now has an address that can be shared, bookmarked and indexed. The only public address before was
 `/`, which is unchanged, so no redirects are needed.
 
-**Every photograph ships in up to seven sizes.** Browsers pick from 320 to 2560 px for their screen, and
-a blurred preview of about 150 bytes is inlined so no space is ever blank.
+**Every photograph ships in up to seven sizes.** Browsers pick from 320 to 2560 px for their screen.
+Photographs shimmer while they download and fade in when ready (`styles/photo-loading.css`). The
+gallery requests each one at the width of its tile, four screens ahead (`scripts/gallery-loading.ts`).
 
 **Generated images are committed.** The originals total almost 700 MB and some contain GPS
 coordinates, so they stay out of the repository and CI cannot regenerate variants. The cost is about
