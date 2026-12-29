@@ -12,11 +12,15 @@ const { as: Tag = 'h1' } = Astro.props;
 </Tag>
 
 <style>
+  h2.watermark {
+    margin-top: clamp(32px, 6vw, 96px);
+  }
+
   .watermark {
     position: relative;
     z-index: 1;
     max-width: 100%;
-    margin: 0 0 -18px;
+    margin-bottom: -18px;
     padding-bottom: 0.12em;
     color: transparent;
     font-size: clamp(32px, 8.5vw, 124px);

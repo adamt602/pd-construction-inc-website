@@ -2,7 +2,7 @@
 /** Closing band: a photograph behind a headline, a button and a secondary link. */
 import { routes } from '../../config/navigation';
 import { site } from '../../config/site';
-import { mailHref } from '../../utils/format';
+import { formatPhone, telHref } from '../../utils/format';
 import Button from '../ui/Button.astro';
 import Picture from '../ui/Picture.astro';
 
@@ -12,7 +12,7 @@ interface Props {
   title: string;
   body: string;
   action?: string;
-  /** Defaults to the office email address. */
+  /** Defaults to calling the office. */
   link?: { label: string; href: string };
 }
 
@@ -22,7 +22,7 @@ const {
   title,
   body,
   action = 'Contact us',
-  link = { label: site.email, href: mailHref(site.email) },
+  link = { label: `Call ${formatPhone(site.phone)}`, href: telHref(site.phone) },
 } = Astro.props;
 ---
 
@@ -39,7 +39,7 @@ const {
     <h2>{title}</h2>
     <p>{body}</p>
     <div class="actions">
-      <Button tone="light" href={routes.contact}>
+      <Button primary tone="light" href={routes.contact}>
         {action}
       </Button>
       <a class="link" href={link.href}>
@@ -98,8 +98,9 @@ const {
   }
 
   .link {
+    padding: 12px 0;
     color: #fff;
-    font-size: 16px;
+    font-size: 17px;
     text-decoration: underline;
     text-underline-offset: 3px;
   }

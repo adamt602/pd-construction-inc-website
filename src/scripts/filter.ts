@@ -26,13 +26,21 @@ document.querySelectorAll<HTMLElement>('[data-filter-target]').forEach((bar) => 
   const count = document.querySelector(`[data-filter-count="${bar.dataset.filterTarget}"]`);
   const canGlide = !prefersReducedMotion() && items.every((item) => item.dataset.flipId);
 
+  const buttons = [...bar.querySelectorAll('button')];
+
   bar.addEventListener('click', (event) => {
     const selected = (event.target as Element).closest('button');
     if (!selected) return;
-    for (const button of bar.querySelectorAll('button')) {
+    for (const button of buttons) {
       button.setAttribute('aria-pressed', String(button === selected));
     }
-    selected.scrollIntoView({ block: 'nearest', inline: 'center' });
+    bar.scrollTo({ left: selected.offsetLeft - bar.clientWidth / 2 + selected.offsetWidth / 2 });
+    // Keeps the choice when sharing the address or coming back from a project.
+    history.replaceState(
+      history.state,
+      '',
+      selected.value === ALL ? location.pathname : `#${selected.value.toLowerCase()}`,
+    );
 
     if (canGlide) {
       // Finish anything in flight so positions are measured at rest.
@@ -53,4 +61,12 @@ document.querySelectorAll<HTMLElement>('[data-filter-target]').forEach((bar) => 
     // The page height changed, so animations further down start elsewhere.
     ScrollTrigger.refresh();
   });
+
+  // Links such as /projects/#residential open with that filter applied.
+  const requested = buttons.find(({ value }) => `#${value.toLowerCase()}` === location.hash);
+  if (requested) {
+    requested.click();
+    const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    if (visit?.type === 'navigate') bar.scrollIntoView({ behavior: 'instant' });
+  }
 });

@@ -75,3 +75,17 @@ test('project photographs leave no empty space beneath them', async ({ page }) =
     );
   for (const gap of gaps) expect(gap).toBeLessThanOrEqual(8);
 });
+
+test('links can open a filtered list, which survives going back', async ({ page }) => {
+  await page.goto('/services/');
+  await page.getByRole('link', { name: 'See homes' }).click();
+  await expect(page.getByRole('button', { name: /^Residential/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(page.locator(visibleProjects)).toHaveCount(8);
+  await page.getByRole('link', { name: 'View Project: Malibu Ranch House' }).click();
+  await expect(page).toHaveURL('/projects/malibu-ranch-house/');
+  await page.goBack();
+  await expect(page.locator(visibleProjects)).toHaveCount(8);
+});

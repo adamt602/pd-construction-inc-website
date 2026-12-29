@@ -33,7 +33,7 @@ const phone = formatPhone(site.phone);
     <Icon name="phone" size={20} strokeWidth={1.7} />
     <span>{phone}</span>
   </a>
-  <Button class="contact" href={routes.contact}>
+  <Button primary class="contact" href={routes.contact}>
     Contact us
   </Button>
   <button class="menu-button" type="button" aria-label="Menu" aria-haspopup="dialog" data-menu-open>
@@ -89,10 +89,10 @@ const phone = formatPhone(site.phone);
   }
 
   nav a {
-    padding-bottom: 4px;
+    padding: 12px 0 4px;
     border-bottom: 2px solid transparent;
-    color: var(--color-muted);
-    font-size: 16px;
+    color: var(--color-ink);
+    font-size: 17px;
     white-space: nowrap;
     transition:
       color 0.2s ease,

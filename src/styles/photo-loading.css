@@ -1,0 +1,35 @@
+/*
+ * Photographs shimmer while they download and fade in when ready. The script in
+ * BaseLayout marks finished ones; without scripts they simply appear.
+ */
+.js [data-photo]:not(.is-loaded) {
+  background: linear-gradient(100deg, #e6e1d3 30%, #f8f6ef 50%, #e6e1d3 70%) 0 0 / 300% 100%;
+  color: transparent;
+  animation: shimmer 1.5s linear infinite;
+}
+
+.js [data-photo].is-loaded {
+  animation: photo-in 0.55s var(--ease-out);
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-photo] {
+    animation: none !important;
+  }
+}

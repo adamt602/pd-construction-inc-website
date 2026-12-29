@@ -1,20 +1,24 @@
 ---
 /** Slow, endless belt of client quotes. Pauses while pointed at or focused. */
 import { testimonials } from '../../data/testimonials';
+import Picture from '../ui/Picture.astro';
+import Portrait from '../ui/Portrait.astro';
 ---
 
 <div class="belt" role="region" aria-label="Client reviews" tabindex="0">
   <div class="track">
     {[false, true].map((isCopy) => (
       <ul aria-hidden={isCopy ? 'true' : undefined}>
-        {testimonials.map(({ text, name, role }) => (
+        {testimonials.map(({ text, name, role, portrait, photo }) => (
           <li>
             <figure>
               <blockquote>“{text}”</blockquote>
               <figcaption>
-                <span class="initial" aria-hidden="true">
-                  {name[0]}
-                </span>
+                {photo ? (
+                  <Picture image={photo} alt="" sizes="64px" class="photo" />
+                ) : (
+                  <Portrait style={portrait} />
+                )}
                 <span>
                   <span class="name">{name}</span>
                   <span class="role">{role}</span>
@@ -53,7 +57,7 @@ import { testimonials } from '../../data/testimonials';
   li {
     display: flex;
     flex: none;
-    width: 372px;
+    width: 420px;
   }
 
   figure {
@@ -83,15 +87,11 @@ import { testimonials } from '../../data/testimonials';
     font-size: 14px;
   }
 
-  .initial {
-    display: grid;
+  .photo {
     flex: none;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    background: var(--color-placeholder);
-    color: var(--color-tan-text);
-    font: 22px var(--font-serif);
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
   }
 
   .name,
@@ -110,7 +110,7 @@ import { testimonials } from '../../data/testimonials';
 
   @media (max-width: 899px) {
     li {
-      width: 300px;
+      width: min(320px, 82vw);
     }
 
     blockquote {

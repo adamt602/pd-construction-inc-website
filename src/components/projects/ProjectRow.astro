@@ -62,7 +62,7 @@ const isDetailed = variant === 'detailed';
         ))}
       </dl>
     )}
-    <p class="text-body">{teaser}</p>
+    <p class="text-body teaser">{teaser}</p>
     <Button {href} aria-label={`View Project: ${name}`} arrow>
       View Project
     </Button>
@@ -80,6 +80,17 @@ const isDetailed = variant === 'detailed';
     background: #fff;
   }
 
+  /* The button's hit area covers the row; the photograph keeps its own link and hover. */
+  .row :global(.button)::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  .row:hover h3 {
+    color: var(--color-tan-text);
+  }
+
   /* Alternation and numbering count visible rows only, so they survive filtering. */
   .row:nth-child(even of :not([hidden])) {
     flex-direction: row-reverse;
@@ -87,6 +98,7 @@ const isDetailed = variant === 'detailed';
 
   .media {
     position: relative;
+    z-index: 1;
     flex: 1 1 500px;
     align-self: center;
     min-width: min(280px, 100%);
@@ -113,6 +125,7 @@ const isDetailed = variant === 'detailed';
   h3 {
     margin-top: 6px;
     font-family: var(--font-serif);
+    transition: color 0.25s ease;
     font-size: clamp(26px, 2.6vw, 38px);
   }
 
@@ -170,7 +183,7 @@ const isDetailed = variant === 'detailed';
   }
 
   .row--detailed h3 {
-    font-family: var(--font-sans);
+    font-family: var(--font-serif);
     font-size: clamp(22px, 2.4vw, 30px);
   }
 
@@ -210,6 +223,13 @@ const isDetailed = variant === 'detailed';
     opacity: 1;
   }
 
+  .teaser {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
   dl {
     display: flex;
     flex-wrap: wrap;
@@ -232,7 +252,30 @@ const isDetailed = variant === 'detailed';
     .row:nth-child(even of :not([hidden])) {
       flex-direction: column;
       flex-wrap: nowrap;
-      gap: 34px;
+      gap: 20px;
+    }
+
+    /* One quiet line instead of a table: type, scope, year. */
+    dl {
+      display: block;
+      margin: 0 0 4px;
+    }
+
+    dl > div {
+      display: inline;
+    }
+
+    dl > div + div::before {
+      content: ' · ';
+    }
+
+    dt {
+      display: none;
+    }
+
+    dd {
+      display: inline;
+      color: var(--color-muted);
     }
 
     .row .media,

@@ -13,17 +13,21 @@ interface Props {
       <div class="row" data-reveal>
         <span class="number">{padIndex(index + 1)}</span>
         <div class="content">
-          <div class="heading">
-            <h2>{title}</h2>
-            <span class="duration">{duration}</span>
+          <div class="copy">
+            <div class="heading">
+              <h2>{title}</h2>
+              <span class="duration">{duration}</span>
+            </div>
+            <p class="text-body">{body}</p>
           </div>
-          <p class="text-body">{body}</p>
-          <h3>Deliverables</h3>
-          <ul>
-            {deliverables.map((deliverable) => (
-              <li>{deliverable}</li>
-            ))}
-          </ul>
+          <div>
+            <h3>What you get</h3>
+            <ul>
+              {deliverables.map((deliverable) => (
+                <li>{deliverable}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </li>
@@ -33,7 +37,6 @@ interface Props {
 <style>
   ol {
     position: relative;
-    max-width: 1080px;
     padding: 52px var(--gutter) 110px calc(var(--gutter) + 96px);
   }
 
@@ -109,11 +112,17 @@ interface Props {
   }
 
   .content {
-    display: flex;
+    display: grid;
     flex: 1;
-    flex-direction: column;
-    gap: 10px;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 64px;
     min-width: 0;
+  }
+
+  .copy {
+    display: grid;
+    gap: 12px;
+    align-content: start;
   }
 
   .heading {
@@ -124,7 +133,7 @@ interface Props {
   }
 
   h2 {
-    font-size: 22px;
+    font-size: 26px;
   }
 
   .duration {
@@ -138,7 +147,7 @@ interface Props {
   }
 
   h3 {
-    margin-top: 6px;
+    margin: 6px 0 12px;
     color: var(--color-muted);
     font-size: 12px;
     font-weight: var(--weight-regular);
@@ -183,6 +192,10 @@ interface Props {
       left: -42px;
       width: 24px;
       height: 24px;
+    }
+
+    .content {
+      grid-template-columns: 1fr;
     }
 
     .row {

@@ -29,12 +29,16 @@ const mapUrl =
   >
     <span>{shortAddress}</span>
   </a>
+  <small>© OpenStreetMap</small>
 </div>
 
 <style>
   .map {
     position: relative;
     aspect-ratio: 16 / 9;
+    /* Leaves room for the address under the pin on phones. */
+    width: 100%;
+    min-height: 280px;
     overflow: hidden;
     border-radius: 2px;
     background: #e6e0da;
@@ -44,11 +48,11 @@ const mapUrl =
   /* Oversized so the embed's own controls fall outside the frame. */
   iframe {
     position: absolute;
-    top: -9%;
-    left: -2%;
-    width: 104%;
+    top: -80px;
+    left: -50px;
+    width: calc(100% + 100px);
     max-width: none;
-    height: 128%;
+    height: calc(100% + 220px);
     filter: grayscale(1) sepia(0.16) saturate(0.55) contrast(0.86) brightness(1.08);
     pointer-events: none;
   }
@@ -82,6 +86,16 @@ const mapUrl =
     color: var(--color-ink);
     font-size: 15px;
     letter-spacing: 0.02em;
+  }
+
+  /* Credit required by the map's license; the embed's own is cropped away. */
+  small {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    z-index: 2;
+    color: var(--color-ink);
+    font-size: 12px;
   }
 
   a:hover span {

@@ -2,7 +2,7 @@
 import { stats } from '../../data/company';
 ---
 
-<section id="numbers" aria-label="Company figures" data-rail-section>
+<section id="numbers" aria-label="Company figures">
   <dl data-count-up-group>
     {stats.map(({ value, suffix, label }, index) => (
       <div data-reveal style={`--reveal-delay: ${index * 80}ms`}>

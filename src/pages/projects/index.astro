@@ -12,7 +12,8 @@ import { projectCategories } from '../../types/project';
 const LIST_ID = 'project-list';
 
 const projects = await getProjects();
-const [featuredProject] = projects;
+// Not the first in the list, which would repeat it directly below.
+const featuredProject = projects.find(({ slug }) => slug === 'westridge-residence');
 const filters = [
   { value: 'all', label: 'All', count: projects.length },
   ...projectCategories.map((category) => ({
@@ -31,7 +32,7 @@ const filters = [
   <section class="intro">
     <div class="statement">
       <span class="text-eyebrow">Selected work</span>
-      <h2 class="title-lead">Homes, commercial spaces and museum installations.</h2>
+      <h2 class="title-lead">Homes, commercial spaces and museum installations</h2>
       <hr class="rule" />
       <p class="text-lead">One schedule, one budget, one team.</p>
     </div>
@@ -81,7 +82,7 @@ const filters = [
   <CallToAction
     image="projects/malibu-ranch-house/pardo-04-living"
     alt="Malibu Ranch House: sunken living room under a patterned CNC-engraved ceiling"
-    title="Your project could be next."
+    title="Your project could be next"
     body="Send drawings or an address. We’ll tell you what it takes."
   />
 </BaseLayout>

@@ -1,7 +1,7 @@
 ---
-import { routes } from '../../config/navigation';
+import { primaryNavigation, routes } from '../../config/navigation';
 import { site } from '../../config/site';
-import { formatPhone, telHref } from '../../utils/format';
+import { formatPhone, mailHref, telHref } from '../../utils/format';
 import Icon from '../ui/Icon.astro';
 import NewsletterForm from './NewsletterForm.astro';
 import SocialLink from './SocialLink.astro';
@@ -26,25 +26,21 @@ import SocialLink from './SocialLink.astro';
       />
       <p class="blurb">
         Licensed general contractor in {site.region} since {site.foundingYear}.
+        <br />
+        {site.license}. Bonded and insured.
       </p>
     </div>
+    <nav class="column" aria-label="Footer">
+      <h2>Explore</h2>
+      {primaryNavigation.map(({ label, href }) => (
+        <a {href}>{label}</a>
+      ))}
+    </nav>
     <div class="column">
       <h2>Contact</h2>
-      <a href={telHref(site.phone)}>{formatPhone(site.phone, '-')}</a>
-      <a class="project-link" href={routes.contact}>
-        Start a project &nbsp;
-        <span class="symbol" aria-hidden="true">
-          →
-        </span>
-      </a>
-    </div>
-    <div class="column">
-      <h2>Credentials</h2>
-      <ul class="facts">
-        <li>{site.license}</li>
-        <li>Licensed, bonded &amp; insured</li>
-        <li>{site.region}</li>
-      </ul>
+      <a href={telHref(site.phone)}>{formatPhone(site.phone)}</a>
+      <a href={mailHref(site.email)}>{site.email}</a>
+      <a href={routes.contact}>Start a project</a>
     </div>
     <div class="column column--follow">
       <h2>Follow</h2>
@@ -70,7 +66,8 @@ import SocialLink from './SocialLink.astro';
   .wordmark {
     margin-bottom: 40px;
     color: transparent;
-    font-size: clamp(38px, 11vw, 150px);
+    font-size: min(8.6vw, 156px);
+    white-space: nowrap;
     font-weight: var(--weight-heavy);
     line-height: 0.9;
     letter-spacing: -0.02em;
@@ -94,7 +91,7 @@ import SocialLink from './SocialLink.astro';
 
   .columns,
   .legal {
-    max-width: 1100px;
+    max-width: 1320px;
     margin: 0 auto;
     border-top: 1px solid var(--color-line);
   }
@@ -136,27 +133,12 @@ import SocialLink from './SocialLink.astro';
     text-wrap: pretty;
   }
 
-  .project-link {
-    color: var(--color-muted);
-    font-size: 12px;
-    font-weight: var(--weight-semibold);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    transition: color 0.3s ease;
-  }
-
-  .project-link:hover {
+  .column > a {
     color: var(--color-ink);
   }
 
-  .facts {
-    display: grid;
-    gap: 12px;
-    color: var(--color-muted);
-    font-size: 13px;
-    line-height: 1.5;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .column > a:hover {
+    color: var(--color-tan-text);
   }
 
   .legal {
@@ -185,12 +167,6 @@ import SocialLink from './SocialLink.astro';
   .legal a:hover {
     border-color: var(--color-tan);
     color: var(--color-ink);
-  }
-
-  @media (max-width: 760px) {
-    .wordmark {
-      font-size: 10.4vw;
-    }
   }
 
   @media (max-width: 899px) {
