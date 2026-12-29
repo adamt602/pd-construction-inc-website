@@ -60,7 +60,7 @@ now has an address that can be shared, bookmarked and indexed. The only public a
 
 **Every photograph ships in up to seven sizes.** Browsers pick from 320 to 2560 px for their screen.
 Photographs shimmer while they download and fade in when ready (`styles/photo-loading.css`). The
-gallery requests each one at the width of its tile, four screens ahead (`scripts/gallery-loading.ts`).
+gallery states the width of each tile in `sizes` and loads four screens ahead (`scripts/gallery-loading.ts`).
 
 **Generated images are committed.** The originals total almost 700 MB and some contain GPS
 coordinates, so they stay out of the repository and CI cannot regenerate variants. The cost is about

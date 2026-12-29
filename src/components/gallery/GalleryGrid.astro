@@ -8,20 +8,37 @@ interface Props {
 }
 
 const { id, photos } = Astro.props;
+
+/** Widths of the mosaic below, in percent of the screen. */
+const DESKTOP_WIDTHS = [50, 50, 33, 33, 33, 66, 33, 33, 66, 100];
+/** Sharp screens need less than their full density at tile size; the viewer has the large files. */
+const SHARP_SCREEN_SHARE = 0.75;
+const overview = photos.filter(({ inOverview }) => inOverview);
+
+function sizesFor(photo: GalleryPhoto) {
+  const position = Math.max(overview.indexOf(photo), 0);
+  const desktop = DESKTOP_WIDTHS[position % 10]!;
+  const phone = position % 5 === 0 ? 100 : 50;
+  return [
+    `(min-width: 760px) and (min-resolution: 1.5dppx) ${desktop * SHARP_SCREEN_SHARE}vw`,
+    `(min-width: 760px) ${desktop}vw`,
+    `${phone * SHARP_SCREEN_SHARE}vw`,
+  ].join(', ');
+}
 ---
 
 <ul {id} data-photo-gallery>
-  {photos.map(({ image, alt, projectSlug, projectName, inOverview }) => (
+  {photos.map((photo) => (
     <li
-      data-category={projectSlug}
-      data-overview={inOverview ? '' : undefined}
-      hidden={!inOverview}
+      data-category={photo.projectSlug}
+      data-overview={photo.inOverview ? '' : undefined}
+      hidden={!photo.inOverview}
     >
       <PhotoLink
-        {image}
-        {alt}
-        label={projectName}
-        sizes="(min-width: 760px) 33vw, 50vw"
+        image={photo.image}
+        alt={photo.alt}
+        label={photo.projectName}
+        sizes={sizesFor(photo)}
         maxWidth={1280}
       />
     </li>
