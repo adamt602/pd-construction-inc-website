@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 
 test('hero photographs rotate without loading up front', async ({ page }) => {
@@ -90,26 +91,60 @@ test('client reviews move by themselves and pause for reading', async ({ page, i
   await expect(track).toHaveCSS('animation-play-state', 'paused');
 });
 
-test('the house goes up with the scroll and ends finished', async ({ page }) => {
-  await page.goto('/');
-  const house = page.locator('[data-house]');
-  const upcoming = page.locator('[data-house-phases] > .is-upcoming');
-  const unfinished = () =>
-    house.evaluate(
-      (element) =>
-        [...element.querySelectorAll('[data-build]:not([data-until])')].filter(
-          (part) => getComputedStyle(part).opacity !== '1',
-        ).length,
-    );
-  await expect(upcoming).toHaveCount(5);
-  expect(await unfinished()).toBeGreaterThan(5);
+test.describe('house animation', () => {
+  const title = '[data-house-phase]';
+  const seeHouse = (page: Page) =>
+    page
+      .locator('[data-house]')
+      .evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
 
-  await house.evaluate((element) =>
-    element.scrollIntoView({ block: 'center', behavior: 'instant' }),
-  );
-  await page.evaluate(() => window.scrollBy({ top: 40, behavior: 'instant' }));
-  await expect(upcoming).toHaveCount(0);
-  await expect.poll(unfinished).toBe(0);
+  test('waits to be seen, then plays by itself to the finished house', async ({ page }) => {
+    await page.clock.install();
+    await page.goto('/');
+    const upcoming = page.locator('[data-house-phases] > .is-upcoming');
+    await page.clock.runFor(5000);
+    await expect(page.locator(title)).toHaveText('01 Discovery');
+
+    await seeHouse(page);
+    await expect(async () => {
+      await page.clock.runFor(1000);
+      await expect(page.locator(title)).toHaveText('02 Preconstruction', { timeout: 50 });
+    }).toPass();
+    await expect(upcoming).toHaveCount(4);
+
+    await page.clock.runFor(46_000);
+    await expect(page.getByRole('button', { name: 'Replay' })).toBeVisible();
+    await expect(upcoming).toHaveCount(0);
+    const unfinished = await page
+      .locator('[data-house] [data-build]:not([data-until])')
+      .evaluateAll(
+        (parts) => parts.filter((part) => getComputedStyle(part).opacity !== '1').length,
+      );
+    expect(unfinished).toBe(0);
+    const leftovers = await page
+      .locator('[data-house] :is([data-until], [data-machine])')
+      .evaluateAll(
+        (parts) => parts.filter((part) => getComputedStyle(part).opacity !== '0').length,
+      );
+    expect(leftovers).toBe(0);
+
+    await page.getByRole('button', { name: 'Replay' }).click();
+    await page.clock.runFor(500);
+    await expect(page.locator(title)).toHaveText('01 Discovery');
+  });
+
+  test('can be paused', async ({ page }) => {
+    await page.goto('/');
+    await seeHouse(page);
+    const progress = page.locator('[data-house-progress]');
+    const start = await progress.getAttribute('style');
+    await expect(progress).not.toHaveAttribute('style', start!);
+    await page.getByRole('button', { name: 'Pause' }).click();
+    const paused = await progress.getAttribute('style');
+    await page.waitForTimeout(400);
+    await expect(progress).toHaveAttribute('style', paused!);
+    await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible();
+  });
 });
 
 test('reduced motion shows the finished house at once', async ({ page }) => {
