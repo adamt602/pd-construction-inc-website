@@ -4,7 +4,7 @@
  * can be paused or replayed. With reduced motion nothing runs and the finished house shows.
  */
 import { gsap } from 'gsap';
-import { HOUSE_DURATION, houseSteps } from '../data/house-build';
+import { BUILD_SPEED, HOUSE_DURATION, houseSteps } from '../data/house-build';
 import { requireElement } from './dom';
 
 /** Share of the scene that must be on screen before it plays. */
@@ -264,6 +264,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const { phase, label } = houseSteps[index]!;
     phaseLabel.textContent = `0${phase + 1} ${phaseTitles[phase]}`;
     stepLabel.textContent = label;
+    timeline.timeScale(index === houseSteps.length - 1 ? 1 : BUILD_SPEED);
     phaseItems.forEach((item, position) => item.classList.toggle('is-upcoming', position > phase));
   };
 
