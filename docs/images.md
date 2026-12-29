@@ -41,9 +41,10 @@ project then appears on the projects page, in the gallery, in the filters and in
 ## What the pipeline does
 
 - Applies the camera's rotation, then removes all metadata, including GPS coordinates.
-- Creates 640, 960, 1280 and 1920 px variants, plus 2560 px for full-screen photographs. Smaller
+- Creates 320, 480, 640, 960, 1280 and 1920 px variants, plus 2560 px for full-screen photographs. Smaller
   originals keep their own width; nothing is cropped or enlarged.
-- Skips unchanged photographs, publishes exact copies once and reports files it cannot read.
+- Inlines a tiny blurred preview of each photograph, shown until the real one arrives.
+- Skips unchanged photographs and existing sizes, publishes exact copies once and reports files it cannot read.
 - Encodes WebP at quality 80, chosen by comparing 1:1 crops with the originals. After changing the
   settings in `scripts/images/config.ts`, increase `PIPELINE_VERSION`.
 
